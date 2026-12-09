@@ -1,0 +1,8 @@
+# Raw photos contain GPS/EXIF metadata - NEVER commit
+raw_photos/*
+!raw_photos/README.txt
+
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
