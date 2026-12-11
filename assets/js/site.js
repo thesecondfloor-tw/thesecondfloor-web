@@ -1,5 +1,6 @@
 (function () {
   const isEn = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+  const isDark = document.documentElement.dataset.theme === 'dark';
 
   if (window.lucide) {
     window.lucide.createIcons();
@@ -59,9 +60,15 @@
     guestBtns.forEach((btn) => {
       const val = Number(btn.dataset.guests);
       const active = val === guests;
-      btn.className = active
-        ? 'guest-btn py-2 rounded-xl border border-charcoal bg-charcoal text-warmwhite text-sm font-medium transition-colors'
-        : 'guest-btn py-2 rounded-xl border border-concrete bg-white text-charcoal hover:bg-stonecard text-sm font-medium transition-colors';
+      if (isDark) {
+        btn.className = active
+          ? 'guest-btn py-2 rounded-xl border border-[#EFECE6] bg-[#EFECE6] text-[#1B1B1B] text-sm font-medium transition-colors'
+          : 'guest-btn py-2 rounded-xl border border-[rgba(239,236,230,0.18)] bg-[#242422] text-[#EFECE6] hover:bg-[#2E2E2B] text-sm font-medium transition-colors';
+      } else {
+        btn.className = active
+          ? 'guest-btn py-2 rounded-xl border border-charcoal bg-charcoal text-warmwhite text-sm font-medium transition-colors'
+          : 'guest-btn py-2 rounded-xl border border-concrete bg-white text-charcoal hover:bg-stonecard text-sm font-medium transition-colors';
+      }
     });
   }
 

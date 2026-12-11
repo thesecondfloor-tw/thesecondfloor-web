@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" class="scroll-smooth">
+<html lang="zh-Hant" data-theme="light" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,6 +14,9 @@
   <meta property="og:description" content="台南善化合法立案民宿（台南民宿525號），距南科 10–15 分鐘。單間雙人接待不包棟，24H 警衛室自助入住。" />
   <meta property="og:url" content="https://secondfloorstay.com/" />
   <meta property="og:image" content="https://secondfloorstay.com/assets/img/hero-main.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
@@ -21,29 +24,53 @@
       theme: {
         extend: {
           colors: {
-            warmwhite: '#F8F8F6',
-            concrete: '#E5E4E0',
-            stonecard: '#F1F0EC',
-            charcoal: '#1F1F1D',
-            muted: '#63625E',
-            oak: '#8B7355',
+            warmwhite: '#F6F3EC',
+            concrete: 'rgba(28, 28, 27, 0.11)',
+            stonecard: '#EAE5DC',
+            cardbg: '#FAF8F4',
+            charcoal: '#1C1C1B',
+            muted: '#5C5852',
+            oak: '#8C7E6A',
             linegreen: '#06C755',
             linegreenhover: '#05B34C'
           },
           fontFamily: {
-            sans: ['Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'system-ui', 'sans-serif']
+            sans: ['Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'system-ui', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'Noto Serif TC', 'Georgia', 'serif'],
+            serifzh: ['Noto Serif TC', 'Cormorant Garamond', 'PingFang TC', 'serif']
           }
         }
       }
     };
   </script>
   <style>
-    body { background-color: #F8F8F6; color: #1F1F1D; -webkit-font-smoothing: antialiased; }
+    :root {
+      --bg-primary: #F6F3EC;
+      --bg-secondary: #EAE5DC;
+      --bg-card: #FAF8F4;
+      --text-primary: #1C1C1B;
+      --text-secondary: #5C5852;
+      --accent: #8C7E6A;
+      --border-subtle: rgba(28, 28, 27, 0.11);
+      --frame-outer: #D8D1C5;
+      --frame-inner: rgba(28, 28, 27, 0.28);
+    }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
     details summary::-webkit-details-marker { display: none; }
     details[open] .faq-chevron { transform: rotate(180deg); }
     .room-img-wrap { aspect-ratio: 4 / 3; }
-    .hero-img-wrap { aspect-ratio: 16 / 10; }
-    @media (min-width: 768px) { .hero-img-wrap { aspect-ratio: 16 / 9; } }
+    .hero-frame-outer {
+      background-color: var(--frame-outer);
+      padding: 12px;
+    }
+    .hero-frame-inner {
+      border: 1px solid var(--frame-inner);
+      padding: 6px;
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -146,11 +173,11 @@
   </script>
 </head>
 <body class="font-sans antialiased pb-24 md:pb-0">
-  <header class="sticky top-0 z-40 bg-warmwhite/95 backdrop-blur border-b border-concrete">
+  <header class="sticky top-0 z-40 bg-[#F6F3EC]/95 backdrop-blur border-b border-concrete">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-baseline gap-2.5 shrink-0">
-        <span class="text-lg sm:text-xl font-semibold tracking-wider text-charcoal">貳樓居</span>
-        <span class="text-[11px] uppercase tracking-[0.2em] text-muted hidden sm:inline">The Second Floor</span>
+      <a href="#top" class="flex items-center gap-3 shrink-0">
+        <img src="/assets/img/logo-light.png" alt="貳樓居 THE SECOND FLOOR" class="h-7 sm:h-8 w-auto" />
+        <span class="font-serifzh text-sm tracking-[0.22em] text-muted border-l border-concrete pl-3 hidden sm:inline">貳樓居</span>
       </a>
       <nav class="hidden md:flex items-center gap-7 text-sm text-muted">
         <a href="#concept" class="hover:text-charcoal transition-colors">空間理念</a>
@@ -159,7 +186,7 @@
         <a href="#faq" class="hover:text-charcoal transition-colors">住宿須知</a>
       </nav>
       <div class="flex items-center gap-2 sm:gap-3">
-        <a href="/en/" class="px-3 py-1.5 text-xs font-medium rounded-full border border-concrete bg-white hover:bg-stonecard text-charcoal transition-colors" hreflang="en">EN</a>
+        <a href="/en/" class="px-3 py-1.5 text-xs font-medium rounded-full border border-concrete bg-cardbg hover:bg-stonecard text-charcoal transition-colors" hreflang="en">EN</a>
         <button type="button" data-open-line data-room="any" class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-charcoal hover:bg-oak text-warmwhite text-xs font-medium tracking-wide transition-colors">
           <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
           <span>LINE 查空房</span>
@@ -178,14 +205,18 @@
   </header>
 
   <main id="top">
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12 sm:pt-12 sm:pb-16">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <div class="lg:col-span-5 space-y-5">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12 sm:pt-14 sm:pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <div class="space-y-2.5">
+            <img src="/assets/img/logo-light.png" alt="貳樓居 THE SECOND FLOOR" class="h-12 sm:h-14 lg:h-16 w-auto" />
+            <p class="font-serifzh text-lg sm:text-xl tracking-[0.35em] text-muted">貳樓居</p>
+          </div>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stonecard border border-concrete text-xs text-muted">
             <span class="w-1.5 h-1.5 rounded-full bg-oak"></span>
             <span>台南善化合法民宿 525 號・距南科 10–15 分鐘</span>
           </div>
-          <h1 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-semibold leading-[1.22] tracking-tight text-charcoal">
+          <h1 class="font-serifzh text-2xl sm:text-3xl lg:text-[2.35rem] font-semibold leading-[1.32] tracking-tight text-charcoal">
             靜巷裡的極簡建築，留給南科旅人的安靜節奏。
           </h1>
           <p class="text-sm sm:text-base text-muted leading-relaxed">
@@ -196,45 +227,49 @@
               <i data-lucide="message-circle" class="w-4 h-4"></i>
               <span>LINE 查詢空房與直訂</span>
             </button>
-            <a href="#rooms" class="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-full border border-concrete bg-white hover:bg-stonecard text-charcoal text-sm font-medium transition-colors">
+            <a href="#rooms" class="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-full border border-concrete bg-cardbg hover:bg-stonecard text-charcoal text-sm font-medium transition-colors">
               <span>瀏覽三間客房</span>
               <i data-lucide="arrow-down" class="w-4 h-4 text-muted"></i>
             </a>
           </div>
           <p class="text-xs text-muted pt-1">官方 LINE：@tgg6256b ・ 入住 15:00 後 / 退房 11:00 前 ・ 單間雙人接待</p>
         </div>
-        <div class="lg:col-span-7">
-          <div class="hero-img-wrap relative rounded-2xl overflow-hidden border border-concrete bg-stonecard shadow-sm">
-            <img src="/assets/img/hero-main.webp" alt="貳樓居現代極簡建築空間主視覺" class="w-full h-full object-cover" />
+        <div class="lg:col-span-6">
+          <div class="hero-frame-outer shadow-sm">
+            <div class="hero-frame-inner">
+              <div class="aspect-square overflow-hidden bg-stonecard">
+                <img src="/assets/img/hero-main.webp" alt="貳樓居現代極簡建築空間主視覺" class="w-full h-full object-cover" />
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-10 pt-8 border-t border-concrete">
-        <div class="p-4 rounded-xl bg-white border border-concrete/80">
+        <div class="p-4 rounded-xl bg-cardbg border border-concrete">
           <p class="text-xs text-muted mb-1">商務首選位置</p>
           <p class="text-sm sm:text-base font-semibold text-charcoal">南科車程 10–15 分鐘</p>
         </div>
-        <div class="p-4 rounded-xl bg-white border border-concrete/80">
+        <div class="p-4 rounded-xl bg-cardbg border border-concrete">
           <p class="text-xs text-muted mb-1">高隱私接待模式</p>
           <p class="text-sm sm:text-base font-semibold text-charcoal">僅單間雙人・不包棟</p>
         </div>
-        <div class="p-4 rounded-xl bg-white border border-concrete/80">
+        <div class="p-4 rounded-xl bg-cardbg border border-concrete">
           <p class="text-xs text-muted mb-1">彈性自助入住</p>
           <p class="text-sm sm:text-base font-semibold text-charcoal">24H 警衛室領卡</p>
         </div>
-        <div class="p-4 rounded-xl bg-white border border-concrete/80">
+        <div class="p-4 rounded-xl bg-cardbg border border-concrete">
           <p class="text-xs text-muted mb-1">合法立案保障</p>
           <p class="text-sm sm:text-base font-semibold text-charcoal">台南民宿 525 號</p>
         </div>
       </div>
     </section>
 
-    <section id="concept" class="bg-stonecard/70 border-y border-concrete py-14 sm:py-16">
+    <section id="concept" class="bg-stonecard border-y border-concrete py-14 sm:py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         <div class="md:col-span-4">
-          <p class="text-xs uppercase tracking-[0.2em] text-oak font-medium mb-2">CONCEPT</p>
-          <h2 class="text-2xl sm:text-3xl font-semibold text-charcoal leading-snug">少即是多，回到純粹的休息。</h2>
+          <p class="font-serif text-xs uppercase tracking-[0.22em] text-oak font-medium mb-2">CONCEPT</p>
+          <h2 class="font-serifzh text-2xl sm:text-3xl font-semibold text-charcoal leading-snug">少即是多，回到純粹的休息。</h2>
         </div>
         <div class="md:col-span-8 space-y-4 text-sm sm:text-base text-muted leading-relaxed">
           <p>貳樓居坐落於台南善化靜巷住宅區，以暖白牆面與清水模灰語彙，打造沒有過多裝飾的現代極簡居所。不同於喧鬧的觀光包棟民宿，我們刻意只受理「單間雙人客房」預訂，讓南科商務出差、短期駐點或喜愛靜謐的旅人，晚上回到房間就能真正放鬆。</p>
@@ -246,13 +281,13 @@
     <section id="rooms" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
-          <p class="text-xs uppercase tracking-[0.2em] text-oak font-medium mb-2">ROOMS</p>
-          <h2 class="text-2xl sm:text-3xl font-semibold text-charcoal">三間獨立雙人客房</h2>
+          <p class="font-serif text-xs uppercase tracking-[0.22em] text-oak font-medium mb-2">ROOMS</p>
+          <h2 class="font-serifzh text-2xl sm:text-3xl font-semibold text-charcoal">三間獨立雙人客房</h2>
         </div>
         <p class="text-xs sm:text-sm text-muted max-w-md">均位於二樓並配備獨立衛浴，每房限住 1–2 人。實際可訂日期與直訂房價由官方 LINE 即時回覆。</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <article class="bg-white rounded-2xl border border-concrete overflow-hidden flex flex-col">
+        <article class="bg-cardbg rounded-2xl border border-concrete overflow-hidden flex flex-col">
           <div class="room-img-wrap bg-stonecard overflow-hidden">
             <img src="/assets/img/room-twin.webp" alt="豪華陽台雙人雙床房" loading="lazy" class="w-full h-full object-cover" />
           </div>
@@ -274,7 +309,7 @@
           </div>
         </article>
 
-        <article class="bg-white rounded-2xl border border-concrete overflow-hidden flex flex-col">
+        <article class="bg-cardbg rounded-2xl border border-concrete overflow-hidden flex flex-col">
           <div class="room-img-wrap bg-stonecard overflow-hidden">
             <img src="/assets/img/room-deluxe.webp" alt="豪華陽台雙人大床房" loading="lazy" class="w-full h-full object-cover" />
           </div>
@@ -296,7 +331,7 @@
           </div>
         </article>
 
-        <article class="bg-white rounded-2xl border border-concrete overflow-hidden flex flex-col">
+        <article class="bg-cardbg rounded-2xl border border-concrete overflow-hidden flex flex-col">
           <div class="room-img-wrap bg-stonecard overflow-hidden">
             <img src="/assets/img/room-double.webp" alt="豪華雙人大床房" loading="lazy" class="w-full h-full object-cover" />
           </div>
@@ -320,14 +355,14 @@
       </div>
     </section>
 
-    <section id="location" class="bg-stonecard/70 border-y border-concrete py-14 sm:py-16">
+    <section id="location" class="bg-stonecard border-y border-concrete py-14 sm:py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="mb-8">
-          <p class="text-xs uppercase tracking-[0.2em] text-oak font-medium mb-2">ACCESS &amp; PARKING</p>
-          <h2 class="text-2xl sm:text-3xl font-semibold text-charcoal">交通位置與免費停車</h2>
+          <p class="font-serif text-xs uppercase tracking-[0.22em] text-oak font-medium mb-2">ACCESS &amp; PARKING</p>
+          <h2 class="font-serifzh text-2xl sm:text-3xl font-semibold text-charcoal">交通位置與免費停車</h2>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-7 bg-white rounded-2xl border border-concrete p-6 space-y-5">
+          <div class="lg:col-span-7 bg-cardbg rounded-2xl border border-concrete p-6 space-y-5">
             <div class="flex items-start gap-3">
               <div class="w-9 h-9 rounded-lg bg-stonecard flex items-center justify-center shrink-0 text-oak">
                 <i data-lucide="map-pin" class="w-4 h-4"></i>
@@ -357,7 +392,7 @@
               </button>
             </div>
           </div>
-          <div class="lg:col-span-5 bg-white rounded-2xl border border-concrete p-6 space-y-4">
+          <div class="lg:col-span-5 bg-cardbg rounded-2xl border border-concrete p-6 space-y-4">
             <h3 class="text-sm font-semibold text-charcoal">周邊參考車程</h3>
             <ul class="divide-y divide-concrete text-sm">
               <li class="py-3 flex items-center justify-between gap-2"><span class="text-muted">台南科學園區（南科）</span><span class="font-medium text-charcoal">開車約 10–15 分鐘</span></li>
@@ -372,53 +407,56 @@
 
     <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
       <div class="mb-8">
-        <p class="text-xs uppercase tracking-[0.2em] text-oak font-medium mb-2">FAQ &amp; HOUSE RULES</p>
-        <h2 class="text-2xl sm:text-3xl font-semibold text-charcoal">常見問題與住宿須知</h2>
+        <p class="font-serif text-xs uppercase tracking-[0.22em] text-oak font-medium mb-2">FAQ &amp; HOUSE RULES</p>
+        <h2 class="font-serifzh text-2xl sm:text-3xl font-semibold text-charcoal">常見問題與住宿須知</h2>
       </div>
       <div class="space-y-3">
-        <details class="group bg-white rounded-xl border border-concrete px-5 py-4" open>
+        <details class="group bg-cardbg rounded-xl border border-concrete px-5 py-4" open>
           <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-charcoal">
             <span>可以整棟包棟嗎？</span>
             <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-muted transition-transform shrink-0"></i>
           </summary>
-          <p class="text-xs sm:text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-concrete/70">貳樓居採私人接待居所模式，僅提供「單間雙人客房」接待，不提供整棟包棟服務，以維護每位商務與休憩旅人安靜不受打擾的環境。</p>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-concrete">貳樓居採私人接待居所模式，僅提供「單間雙人客房」接待，不提供整棟包棟服務，以維護每位商務與休憩旅人安靜不受打擾的環境。</p>
         </details>
-        <details class="group bg-white rounded-xl border border-concrete px-5 py-4">
+        <details class="group bg-cardbg rounded-xl border border-concrete px-5 py-4">
           <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-charcoal">
             <span>入住、退房時間與晚間自助入住方式？</span>
             <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-muted transition-transform shrink-0"></i>
           </summary>
-          <p class="text-xs sm:text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-concrete/70">入住時間為下午 15:00 後，退房時間為上午 11:00 前。社區設有 24 小時警衛室，入住日 15:00 後向警衛報上訂房姓名即可領取感應卡自助入住，多晚抵達都沒問題（若預計 21:00 後抵達或有寄放行李需求，請提前透過 LINE 告知）。延後退房收費為每小時 NT$100，須事前透過 LINE 確認當日房況允許。</p>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-concrete">入住時間為下午 15:00 後，退房時間為上午 11:00 前。社區設有 24 小時警衛室，入住日 15:00 後向警衛報上訂房姓名即可領取感應卡自助入住，多晚抵達都沒問題（若預計 21:00 後抵達或有寄放行李需求，請提前透過 LINE 告知）。延後退房收費為每小時 NT$100，須事前透過 LINE 確認當日房況允許。</p>
         </details>
-        <details class="group bg-white rounded-xl border border-concrete px-5 py-4">
+        <details class="group bg-cardbg rounded-xl border border-concrete px-5 py-4">
           <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-charcoal">
             <span>如何透過 LINE 直訂與確認付款？</span>
             <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-muted transition-transform shrink-0"></i>
           </summary>
-          <p class="text-xs sm:text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-concrete/70">點擊頁面上任一「LINE 查詢空房」按鈕加入官方 LINE（@tgg6256b），提供入住日期、退房日期與人數即可即時確認空房與直訂報價。確認建單後保留 24 小時，期限內完成付款並經主理人核對後即正式成立；逾期系統將自動釋放房況。</p>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-concrete">點擊頁面上任一「LINE 查詢空房」按鈕加入官方 LINE（@tgg6256b），提供入住日期、退房日期與人數即可即時確認空房與直訂報價。確認建單後保留 24 小時，期限內完成付款並經主理人核對後即正式成立；逾期系統將自動釋放房況。</p>
         </details>
-        <details class="group bg-white rounded-xl border border-concrete px-5 py-4">
+        <details class="group bg-cardbg rounded-xl border border-concrete px-5 py-4">
           <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-charcoal">
             <span>是否有提供早餐、備品與續住打掃？</span>
             <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-muted transition-transform shrink-0"></i>
           </summary>
-          <p class="text-xs sm:text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-concrete/70">館內不提供制式早餐（善化市區車程約 5 分鐘有豐富在地早午餐與小吃）。響應台南市環保旅宿政策，房內不提供一次性牙刷與牙膏，其餘基本盥洗用品皆已備妥。續住期間預設不主動進房打掃以維護隱私，若有更換毛巾或垃圾清運需求可透過 LINE 告知。</p>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-concrete">館內不提供制式早餐（善化市區車程約 5 分鐘有豐富在地早午餐與小吃）。響應台南市環保旅宿政策，房內不提供一次性牙刷與牙膏，其餘基本盥洗用品皆已備妥。續住期間預設不主動進房打掃以維護隱私，若有更換毛巾或垃圾清運需求可透過 LINE 告知。</p>
         </details>
-        <details class="group bg-white rounded-xl border border-concrete px-5 py-4">
+        <details class="group bg-cardbg rounded-xl border border-concrete px-5 py-4">
           <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-charcoal">
             <span>館內公約與合法民宿保障？</span>
             <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-muted transition-transform shrink-0"></i>
           </summary>
-          <p class="text-xs sm:text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-concrete/70">全館室內與浴室全面禁菸，禁止派對與攜帶寵物，晚間 22:00 後請放低音量。貳樓居為合法立案民宿（台南民宿 525 號），依《民宿管理辦法》投保總保額 NT$2,400 萬元責任保險，並依法辦理住宿登記（不保存證件影像）。</p>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-concrete">全館室內與浴室全面禁菸，禁止派對與攜帶寵物，晚間 22:00 後請放低音量。貳樓居為合法立案民宿（台南民宿 525 號），依《民宿管理辦法》投保總保額 NT$2,400 萬元責任保險，並依法辦理住宿登記（不保存證件影像）。</p>
         </details>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-concrete bg-stonecard/60">
+  <footer class="border-t border-concrete bg-stonecard">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row justify-between gap-6 text-xs text-muted">
-      <div class="space-y-1.5">
-        <p class="text-sm font-semibold text-charcoal">貳樓居 The Second Floor</p>
+      <div class="space-y-2">
+        <div class="flex items-center gap-3 pb-1">
+          <img src="/assets/img/logo-light.png" alt="貳樓居 THE SECOND FLOOR" class="h-7 w-auto" />
+          <span class="font-serifzh text-sm font-semibold tracking-[0.2em] text-charcoal">貳樓居</span>
+        </div>
         <p>台南市合法立案民宿：台南民宿 525 號（登記證號 88900174）｜依法投保責任保險（總保額 NT$2,400 萬）</p>
         <p>地址：台南市善化區陽明路142巷39之85號 ｜ 電話：0955-100-010 ｜ 官方 LINE：@tgg6256b</p>
       </div>
@@ -433,9 +471,9 @@
   </footer>
 
   <!-- Mobile Sticky Bottom CTA Bar -->
-  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-warmwhite/95 backdrop-blur border-t border-concrete px-3 py-2.5 shadow-lg">
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#F6F3EC]/95 backdrop-blur border-t border-concrete px-3 py-2.5 shadow-lg">
     <div class="grid grid-cols-5 gap-2 max-w-md mx-auto">
-      <a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8D%97%E5%B8%82%E5%96%84%E5%8C%96%E5%8D%80%E9%99%BD%E6%98%8E%E8%B7%AF142%E5%B7%B739%E4%B9%8B85%E8%99%9F" target="_blank" rel="noopener noreferrer" class="col-span-2 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-concrete bg-white text-charcoal text-xs font-medium">
+      <a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8D%97%E5%B8%82%E5%96%84%E5%8C%96%E5%8D%80%E9%99%BD%E6%98%8E%E8%B7%AF142%E5%B7%B739%E4%B9%8B85%E8%99%9F" target="_blank" rel="noopener noreferrer" class="col-span-2 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-concrete bg-cardbg text-charcoal text-xs font-medium">
         <i data-lucide="map-pin" class="w-4 h-4 text-oak"></i>
         <span>地圖導航</span>
       </a>
@@ -461,7 +499,7 @@
       <div class="p-5 space-y-4 overflow-y-auto">
         <div>
           <label for="inqRoom" class="block text-xs font-medium text-charcoal mb-1.5">偏好房型</label>
-          <select id="inqRoom" class="w-full rounded-xl border border-concrete bg-white px-3.5 py-2.5 text-sm text-charcoal">
+          <select id="inqRoom" class="w-full rounded-xl border border-concrete bg-cardbg px-3.5 py-2.5 text-sm text-charcoal">
             <option value="any">尚未指定（查詢所有可訂房型）</option>
             <option value="twin">豪華陽台雙人雙床房</option>
             <option value="deluxe">豪華陽台雙人大床房</option>
@@ -471,11 +509,11 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label for="inqCheckin" class="block text-xs font-medium text-charcoal mb-1.5">預計入住日</label>
-            <input id="inqCheckin" type="date" class="w-full rounded-xl border border-concrete bg-white px-3 py-2.5 text-sm text-charcoal" />
+            <input id="inqCheckin" type="date" class="w-full rounded-xl border border-concrete bg-cardbg px-3 py-2.5 text-sm text-charcoal" />
           </div>
           <div>
             <label for="inqCheckout" class="block text-xs font-medium text-charcoal mb-1.5">預計退房日</label>
-            <input id="inqCheckout" type="date" class="w-full rounded-xl border border-concrete bg-white px-3 py-2.5 text-sm text-charcoal" />
+            <input id="inqCheckout" type="date" class="w-full rounded-xl border border-concrete bg-cardbg px-3 py-2.5 text-sm text-charcoal" />
           </div>
         </div>
         <div>
@@ -490,10 +528,10 @@
             <span class="text-xs font-medium text-charcoal">將預帶給 @tgg6256b 的訊息</span>
             <span class="text-[11px] text-muted">直訂保留 24 小時付款確認</span>
           </div>
-          <textarea id="inqPreview" rows="3" readonly class="w-full rounded-xl border border-concrete bg-stonecard/70 px-3.5 py-2.5 text-xs sm:text-sm text-charcoal leading-relaxed resize-none"></textarea>
+          <textarea id="inqPreview" rows="3" readonly class="w-full rounded-xl border border-concrete bg-stonecard px-3.5 py-2.5 text-xs sm:text-sm text-charcoal leading-relaxed resize-none"></textarea>
         </div>
       </div>
-      <div class="px-5 py-4 border-t border-concrete bg-white flex flex-col sm:flex-row gap-2.5">
+      <div class="px-5 py-4 border-t border-concrete bg-cardbg flex flex-col sm:flex-row gap-2.5">
         <button id="copyInqBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl border border-concrete bg-warmwhite hover:bg-stonecard text-charcoal text-sm font-medium transition-colors">
           <i data-lucide="copy" class="w-4 h-4"></i>
           <span>複製訊息</span>
