@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" data-theme="dark" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,6 +14,9 @@
   <meta property="og:description" content="Licensed Tainan Homestay No. 525, 10–15 min drive to Tainan Science Park. Single-room stays only, 24/7 self check-in." />
   <meta property="og:url" content="https://secondfloorstay.com/en/" />
   <meta property="og:image" content="https://secondfloorstay.com/assets/img/hero-main.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
@@ -21,29 +24,54 @@
       theme: {
         extend: {
           colors: {
-            warmwhite: '#F8F8F6',
-            concrete: '#E5E4E0',
-            stonecard: '#F1F0EC',
-            charcoal: '#1F1F1D',
-            muted: '#63625E',
-            oak: '#8B7355',
+            bgbase: '#1B1B1B',
+            secondary: '#222220',
+            card: '#242422',
+            primary: '#EFECE6',
+            muted: '#B5AFA5',
+            accent: '#9E9689',
+            subtle: 'rgba(239, 236, 230, 0.12)',
             linegreen: '#06C755',
             linegreenhover: '#05B34C'
           },
           fontFamily: {
-            sans: ['Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'system-ui', 'sans-serif']
+            sans: ['Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'system-ui', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'Noto Serif TC', 'Georgia', 'serif'],
+            serifzh: ['Noto Serif TC', 'Cormorant Garamond', 'PingFang TC', 'serif']
           }
         }
       }
     };
   </script>
   <style>
-    body { background-color: #F8F8F6; color: #1F1F1D; -webkit-font-smoothing: antialiased; }
+    :root {
+      --bg-primary: #1B1B1B;
+      --bg-secondary: #222220;
+      --bg-card: #242422;
+      --text-primary: #EFECE6;
+      --text-secondary: #B5AFA5;
+      --accent: #9E9689;
+      --border-subtle: rgba(239, 236, 230, 0.12);
+      --frame-outer: #9E9689;
+      --frame-inner: rgba(239, 236, 230, 0.55);
+    }
+    html { color-scheme: dark; }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
     details summary::-webkit-details-marker { display: none; }
     details[open] .faq-chevron { transform: rotate(180deg); }
     .room-img-wrap { aspect-ratio: 4 / 3; }
-    .hero-img-wrap { aspect-ratio: 16 / 10; }
-    @media (min-width: 768px) { .hero-img-wrap { aspect-ratio: 16 / 9; } }
+    .hero-frame-outer {
+      background-color: var(--frame-outer);
+      padding: 12px;
+    }
+    .hero-frame-inner {
+      border: 1px solid var(--frame-inner);
+      padding: 6px;
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -145,46 +173,50 @@
   </script>
 </head>
 <body class="font-sans antialiased pb-24 md:pb-0">
-  <header class="sticky top-0 z-40 bg-warmwhite/95 backdrop-blur border-b border-concrete">
+  <header class="sticky top-0 z-40 bg-[#1B1B1B]/95 backdrop-blur border-b border-subtle">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-baseline gap-2.5 shrink-0">
-        <span class="text-lg sm:text-xl font-semibold tracking-wider text-charcoal">The Second Floor</span>
-        <span class="text-xs text-muted hidden sm:inline">貳樓居</span>
+      <a href="#top" class="flex items-center gap-3 shrink-0">
+        <img src="/assets/img/logo-dark.png" alt="貳樓居 THE SECOND FLOOR" class="h-7 sm:h-8 w-auto" />
+        <span class="font-serifzh text-xs sm:text-sm tracking-[0.22em] text-muted border-l border-subtle pl-3 hidden sm:inline">貳樓居</span>
       </a>
       <nav class="hidden md:flex items-center gap-7 text-sm text-muted">
-        <a href="#concept" class="hover:text-charcoal transition-colors">Concept</a>
-        <a href="#rooms" class="hover:text-charcoal transition-colors">Rooms</a>
-        <a href="#location" class="hover:text-charcoal transition-colors">Access &amp; Parking</a>
-        <a href="#faq" class="hover:text-charcoal transition-colors">House Rules</a>
+        <a href="#concept" class="hover:text-primary transition-colors">Concept</a>
+        <a href="#rooms" class="hover:text-primary transition-colors">Rooms</a>
+        <a href="#location" class="hover:text-primary transition-colors">Access &amp; Parking</a>
+        <a href="#faq" class="hover:text-primary transition-colors">House Rules</a>
       </nav>
       <div class="flex items-center gap-2 sm:gap-3">
-        <a href="/" class="px-3 py-1.5 text-xs font-medium rounded-full border border-concrete bg-white hover:bg-stonecard text-charcoal transition-colors" hreflang="zh-Hant">中文</a>
-        <button type="button" data-open-line data-room="any" class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-charcoal hover:bg-oak text-warmwhite text-xs font-medium tracking-wide transition-colors">
+        <a href="/" class="px-3 py-1.5 text-xs font-medium rounded-full border border-subtle bg-card hover:bg-secondary text-primary transition-colors" hreflang="zh-Hant">中文</a>
+        <button type="button" data-open-line data-room="any" class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary hover:bg-accent text-bgbase text-xs font-medium tracking-wide transition-colors">
           <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
           <span>Check via LINE</span>
         </button>
-        <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg border border-concrete text-charcoal hover:bg-stonecard transition-colors" aria-label="Toggle menu" aria-expanded="false">
+        <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg border border-subtle text-primary hover:bg-secondary transition-colors" aria-label="Toggle menu" aria-expanded="false">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
-    <div id="mobileMenu" class="hidden md:hidden border-t border-concrete bg-warmwhite px-4 py-3 space-y-1">
-      <a href="#concept" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm text-charcoal hover:bg-stonecard">Concept</a>
-      <a href="#rooms" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm text-charcoal hover:bg-stonecard">Rooms</a>
-      <a href="#location" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm text-charcoal hover:bg-stonecard">Access &amp; Parking</a>
-      <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm text-charcoal hover:bg-stonecard">House Rules</a>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-subtle bg-bgbase px-4 py-3 space-y-1">
+      <a href="#concept" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm text-primary hover:bg-secondary">Concept</a>
+      <a href="#rooms" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm text-primary hover:bg-secondary">Rooms</a>
+      <a href="#location" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm text-primary hover:bg-secondary">Access &amp; Parking</a>
+      <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm text-primary hover:bg-secondary">House Rules</a>
     </div>
   </header>
 
   <main id="top">
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12 sm:pt-12 sm:pb-16">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <div class="lg:col-span-5 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stonecard border border-concrete text-xs text-muted">
-            <span class="w-1.5 h-1.5 rounded-full bg-oak"></span>
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12 sm:pt-14 sm:pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <div class="space-y-2.5">
+            <img src="/assets/img/logo-dark.png" alt="貳樓居 THE SECOND FLOOR" class="h-12 sm:h-14 lg:h-16 w-auto" />
+            <p class="font-serifzh text-lg sm:text-xl tracking-[0.35em] text-muted">貳樓居</p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary border border-subtle text-xs text-muted">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
             <span>Licensed Tainan Homestay No. 525 · 10–15 min to Tainan Science Park</span>
           </div>
-          <h1 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-semibold leading-[1.2] tracking-tight text-charcoal">
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-[2.8rem] font-medium leading-[1.15] tracking-tight text-primary">
             Minimalist architecture in a quiet lane, crafted for restful stays.
           </h1>
           <p class="text-sm sm:text-base text-muted leading-relaxed">
@@ -195,45 +227,49 @@
               <i data-lucide="message-circle" class="w-4 h-4"></i>
               <span>Check Availability on LINE</span>
             </button>
-            <a href="#rooms" class="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-full border border-concrete bg-white hover:bg-stonecard text-charcoal text-sm font-medium transition-colors">
+            <a href="#rooms" class="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-full border border-subtle bg-card hover:bg-secondary text-primary text-sm font-medium transition-colors">
               <span>Explore 3 Rooms</span>
               <i data-lucide="arrow-down" class="w-4 h-4 text-muted"></i>
             </a>
           </div>
           <p class="text-xs text-muted pt-1">Official LINE: @tgg6256b · Check-in 15:00+ / Check-out 11:00 · Single-room stays</p>
         </div>
-        <div class="lg:col-span-7">
-          <div class="hero-img-wrap relative rounded-2xl overflow-hidden border border-concrete bg-stonecard shadow-sm">
-            <img src="/assets/img/hero-main.webp" alt="The Second Floor minimalist guesthouse in Shanhua, Tainan" class="w-full h-full object-cover" />
+        <div class="lg:col-span-6">
+          <div class="hero-frame-outer shadow-sm">
+            <div class="hero-frame-inner">
+              <div class="aspect-square overflow-hidden bg-secondary">
+                <img src="/assets/img/hero-main.webp" alt="The Second Floor minimalist guesthouse in Shanhua, Tainan" class="w-full h-full object-cover" />
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-10 pt-8 border-t border-concrete">
-        <div class="p-4 rounded-xl bg-white border border-concrete/80">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-10 pt-8 border-t border-subtle">
+        <div class="p-4 rounded-xl bg-card border border-subtle">
           <p class="text-xs text-muted mb-1">Prime Business Access</p>
-          <p class="text-sm sm:text-base font-semibold text-charcoal">10–15 min to Science Park</p>
+          <p class="text-sm sm:text-base font-semibold text-primary">10–15 min to Science Park</p>
         </div>
-        <div class="p-4 rounded-xl bg-white border border-concrete/80">
+        <div class="p-4 rounded-xl bg-card border border-subtle">
           <p class="text-xs text-muted mb-1">Quiet &amp; Private</p>
-          <p class="text-sm sm:text-base font-semibold text-charcoal">Single-Room Only</p>
+          <p class="text-sm sm:text-base font-semibold text-primary">Single-Room Only</p>
         </div>
-        <div class="p-4 rounded-xl bg-white border border-concrete/80">
+        <div class="p-4 rounded-xl bg-card border border-subtle">
           <p class="text-xs text-muted mb-1">Flexible Arrival</p>
-          <p class="text-sm sm:text-base font-semibold text-charcoal">24/7 Self Check-in</p>
+          <p class="text-sm sm:text-base font-semibold text-primary">24/7 Self Check-in</p>
         </div>
-        <div class="p-4 rounded-xl bg-white border border-concrete/80">
+        <div class="p-4 rounded-xl bg-card border border-subtle">
           <p class="text-xs text-muted mb-1">Legally Licensed</p>
-          <p class="text-sm sm:text-base font-semibold text-charcoal">Tainan Homestay #525</p>
+          <p class="text-sm sm:text-base font-semibold text-primary">Tainan Homestay #525</p>
         </div>
       </div>
     </section>
 
-    <section id="concept" class="bg-stonecard/70 border-y border-concrete py-14 sm:py-16">
+    <section id="concept" class="bg-secondary border-y border-subtle py-14 sm:py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         <div class="md:col-span-4">
-          <p class="text-xs uppercase tracking-[0.2em] text-oak font-medium mb-2">CONCEPT</p>
-          <h2 class="text-2xl sm:text-3xl font-semibold text-charcoal leading-snug">Less noise, deeper rest.</h2>
+          <p class="font-serif text-xs uppercase tracking-[0.22em] text-accent font-medium mb-2">CONCEPT</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-primary leading-snug">Less noise, deeper rest.</h2>
         </div>
         <div class="md:col-span-8 space-y-4 text-sm sm:text-base text-muted leading-relaxed">
           <p>Tucked in a quiet residential lane in Shanhua, Tainan, The Second Floor pairs warm white plaster with architectural concrete grey. Unlike party-oriented whole-house rentals, we accept single-room bookings only—preserving a calm rhythm for Tainan Science Park engineers, business travelers, and quiet getaways.</p>
@@ -245,124 +281,124 @@
     <section id="rooms" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
-          <p class="text-xs uppercase tracking-[0.2em] text-oak font-medium mb-2">ROOMS</p>
-          <h2 class="text-2xl sm:text-3xl font-semibold text-charcoal">Three Private Double Rooms</h2>
+          <p class="font-serif text-xs uppercase tracking-[0.22em] text-accent font-medium mb-2">ROOMS</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-primary">Three Private Double Rooms</h2>
         </div>
         <p class="text-xs sm:text-sm text-muted max-w-md">All located on 2F with private bathrooms (max 2 guests per room). Live availability and direct rates are confirmed via LINE.</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <article class="bg-white rounded-2xl border border-concrete overflow-hidden flex flex-col">
-          <div class="room-img-wrap bg-stonecard overflow-hidden">
+        <article class="bg-card rounded-2xl border border-subtle overflow-hidden flex flex-col">
+          <div class="room-img-wrap bg-secondary overflow-hidden">
             <img src="/assets/img/room-twin.webp" alt="Twin Room with Balcony" loading="lazy" class="w-full h-full object-cover" />
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
             <div class="space-y-3">
               <div>
-                <h3 class="text-base font-semibold text-charcoal">Twin Room with Balcony</h3>
+                <h3 class="text-base font-semibold text-primary">Twin Room with Balcony</h3>
                 <p class="text-xs text-muted mt-0.5">豪華陽台雙人雙床房</p>
               </div>
-              <div class="flex flex-wrap gap-1.5 text-[11px] text-charcoal">
-                <span class="px-2.5 py-1 rounded-full bg-stonecard">2F Private Bath</span>
-                <span class="px-2.5 py-1 rounded-full bg-stonecard">2 Single Beds</span>
-                <span class="px-2.5 py-1 rounded-full bg-stonecard">Private Balcony</span>
-                <span class="px-2.5 py-1 rounded-full bg-stonecard">Max 2 Guests</span>
+              <div class="flex flex-wrap gap-1.5 text-[11px] text-primary">
+                <span class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">2F Private Bath</span>
+                <span class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">2 Single Beds</span>
+                <span class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">Private Balcony</span>
+                <span class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">Max 2 Guests</span>
               </div>
               <p class="text-xs sm:text-sm text-muted leading-relaxed">Two separate single beds with a sunlit private balcony—ideal for colleagues on Tainan Science Park business trips or friends who prefer independent beds.</p>
             </div>
-            <button type="button" data-open-line data-room="twin" class="w-full py-2.5 px-4 rounded-xl border border-concrete bg-warmwhite hover:bg-charcoal hover:text-warmwhite text-charcoal text-xs font-medium transition-colors">Inquire This Room on LINE</button>
+            <button type="button" data-open-line data-room="twin" class="w-full py-2.5 px-4 rounded-xl border border-subtle bg-bgbase hover:bg-primary hover:text-bgbase text-primary text-xs font-medium transition-colors">Inquire This Room on LINE</button>
           </div>
         </article>
 
-        <article class="bg-white rounded-2xl border border-concrete overflow-hidden flex flex-col">
-          <div class="room-img-wrap bg-stonecard overflow-hidden">
+        <article class="bg-card rounded-2xl border border-subtle overflow-hidden flex flex-col">
+          <div class="room-img-wrap bg-secondary overflow-hidden">
             <img src="/assets/img/room-deluxe.webp" alt="Deluxe Double Room with Balcony" loading="lazy" class="w-full h-full object-cover" />
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
             <div class="space-y-3">
               <div>
-                <h3 class="text-base font-semibold text-charcoal">Deluxe Double Room with Balcony</h3>
+                <h3 class="text-base font-semibold text-primary">Deluxe Double Room with Balcony</h3>
                 <p class="text-xs text-muted mt-0.5">豪華陽台雙人大床房</p>
               </div>
-              <div class="flex flex-wrap gap-1.5 text-[11px] text-charcoal">
-                <span class="px-2.5 py-1 rounded-full bg-stonecard">2F Private Bath</span>
-                <span class="px-2.5 py-1 rounded-full bg-stonecard">1 Queen Bed</span>
-                <span class="px-2.5 py-1 rounded-full bg-stonecard">Private Balcony</span>
-                <span class="px-2.5 py-1 rounded-full bg-stonecard">Max 2 Guests</span>
+              <div class="flex flex-wrap gap-1.5 text-[11px] text-primary">
+                <span class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">2F Private Bath</span>
+                <span class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">1 Queen Bed</span>
+                <span class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">Private Balcony</span>
+                <span class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">Max 2 Guests</span>
               </div>
               <p class="text-xs sm:text-sm text-muted leading-relaxed">Expansive daylight opening onto a private balcony, framed in warm oak and minimalist stone tones for a restorative stay.</p>
             </div>
-            <button type="button" data-open-line data-room="deluxe" class="w-full py-2.5 px-4 rounded-xl border border-concrete bg-warmwhite hover:bg-charcoal hover:text-warmwhite text-charcoal text-xs font-medium transition-colors">Inquire This Room on LINE</button>
+            <button type="button" data-open-line data-room="deluxe" class="w-full py-2.5 px-4 rounded-xl border border-subtle bg-bgbase hover:bg-primary hover:text-bgbase text-primary text-xs font-medium transition-colors">Inquire This Room on LINE</button>
           </div>
         </article>
 
-        <article class="bg-white rounded-2xl border border-concrete overflow-hidden flex flex-col">
-          <div class="room-img-wrap bg-stonecard overflow-hidden">
+        <article class="bg-card rounded-2xl border border-subtle overflow-hidden flex flex-col">
+          <div class="room-img-wrap bg-secondary overflow-hidden">
             <img src="/assets/img/room-double.webp" alt="Double Room with Private Bathroom" loading="lazy" class="w-full h-full object-cover" />
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
             <div class="space-y-3">
               <div>
-                <h3 class="text-base font-semibold text-charcoal">Double Room with Private Bathroom</h3>
+                <h3 class="text-base font-semibold text-primary">Double Room with Private Bathroom</h3>
                 <p class="text-xs text-muted mt-0.5">豪華雙人大床房</p>
               </div>
-              <div class="flex flex-wrap gap-1.5 text-[11px] text-charcoal">
-                <span class="px-2.5 py-1 rounded-full bg-stonecard">2F Private Bath</span>
-                <span class="px-2.5 py-1 rounded-full bg-stonecard">1 King Bed</span>
-                <span class="px-2.5 py-1 rounded-full bg-stonecard">Quiet Retreat</span>
-                <span class="px-2.5 py-1 rounded-full bg-stonecard">Max 2 Guests</span>
+              <div class="flex flex-wrap gap-1.5 text-[11px] text-primary">
+                <span class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">2F Private Bath</span>
+                <span class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">1 King Bed</span>
+                <span class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">Quiet Retreat</span>
+                <span class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">Max 2 Guests</span>
               </div>
               <p class="text-xs sm:text-sm text-muted leading-relaxed">A serene, clutter-free double room with soft architectural lighting and workspace—tailored for solo business travelers and quiet stays.</p>
             </div>
-            <button type="button" data-open-line data-room="double" class="w-full py-2.5 px-4 rounded-xl border border-concrete bg-warmwhite hover:bg-charcoal hover:text-warmwhite text-charcoal text-xs font-medium transition-colors">Inquire This Room on LINE</button>
+            <button type="button" data-open-line data-room="double" class="w-full py-2.5 px-4 rounded-xl border border-subtle bg-bgbase hover:bg-primary hover:text-bgbase text-primary text-xs font-medium transition-colors">Inquire This Room on LINE</button>
           </div>
         </article>
       </div>
     </section>
 
-    <section id="location" class="bg-stonecard/70 border-y border-concrete py-14 sm:py-16">
+    <section id="location" class="bg-secondary border-y border-subtle py-14 sm:py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="mb-8">
-          <p class="text-xs uppercase tracking-[0.2em] text-oak font-medium mb-2">ACCESS &amp; PARKING</p>
-          <h2 class="text-2xl sm:text-3xl font-semibold text-charcoal">Location &amp; Free Parking</h2>
+          <p class="font-serif text-xs uppercase tracking-[0.22em] text-accent font-medium mb-2">ACCESS &amp; PARKING</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-primary">Location &amp; Free Parking</h2>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-7 bg-white rounded-2xl border border-concrete p-6 space-y-5">
+          <div class="lg:col-span-7 bg-card rounded-2xl border border-subtle p-6 space-y-5">
             <div class="flex items-start gap-3">
-              <div class="w-9 h-9 rounded-lg bg-stonecard flex items-center justify-center shrink-0 text-oak">
+              <div class="w-9 h-9 rounded-lg bg-secondary flex items-center justify-center shrink-0 text-accent">
                 <i data-lucide="map-pin" class="w-4 h-4"></i>
               </div>
               <div>
-                <h3 class="text-sm font-semibold text-charcoal">Address</h3>
+                <h3 class="text-sm font-semibold text-primary">Address</h3>
                 <p class="text-sm text-muted mt-0.5">No. 39-85, Ln. 142, Yangming Rd., Shanhua Dist., Tainan City (first house to the right of the central security desk; no need to enter the community)</p>
               </div>
             </div>
             <div class="flex items-start gap-3">
-              <div class="w-9 h-9 rounded-lg bg-stonecard flex items-center justify-center shrink-0 text-oak">
+              <div class="w-9 h-9 rounded-lg bg-secondary flex items-center justify-center shrink-0 text-accent">
                 <i data-lucide="car" class="w-4 h-4"></i>
               </div>
               <div>
-                <h3 class="text-sm font-semibold text-charcoal">Free Roadside Parking</h3>
+                <h3 class="text-sm font-semibold text-primary">Free Roadside Parking</h3>
                 <p class="text-sm text-muted mt-0.5 leading-relaxed">Park along the non-red-line area on the farmland side (no need to enter the community). Please avoid the lot across from the kindergarten, red lines, or blocking neighbors.</p>
               </div>
             </div>
             <div class="pt-2 flex flex-wrap gap-3">
-              <a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8D%97%E5%B8%82%E5%96%84%E5%8C%96%E5%8D%80%E9%99%BD%E6%98%8E%E8%B7%AF142%E5%B7%B739%E4%B9%8B85%E8%99%9F" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-concrete bg-warmwhite hover:bg-stonecard text-xs sm:text-sm font-medium text-charcoal transition-colors">
-                <i data-lucide="navigation" class="w-4 h-4 text-oak"></i>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8D%97%E5%B8%82%E5%96%84%E5%8C%96%E5%8D%80%E9%99%BD%E6%98%8E%E8%B7%AF142%E5%B7%B739%E4%B9%8B85%E8%99%9F" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-subtle bg-bgbase hover:bg-secondary text-xs sm:text-sm font-medium text-primary transition-colors">
+                <i data-lucide="navigation" class="w-4 h-4 text-accent"></i>
                 <span>Open in Google Maps</span>
               </a>
-              <button type="button" data-open-line data-room="any" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-charcoal hover:bg-oak text-warmwhite text-xs sm:text-sm font-medium transition-colors">
+              <button type="button" data-open-line data-room="any" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-primary hover:bg-accent text-bgbase text-xs sm:text-sm font-medium transition-colors">
                 <i data-lucide="message-circle" class="w-4 h-4"></i>
                 <span>Inquire on LINE</span>
               </button>
             </div>
           </div>
-          <div class="lg:col-span-5 bg-white rounded-2xl border border-concrete p-6 space-y-4">
-            <h3 class="text-sm font-semibold text-charcoal">Approximate Travel Times</h3>
-            <ul class="divide-y divide-concrete text-sm">
-              <li class="py-3 flex items-center justify-between gap-2"><span class="text-muted">Tainan Science Park (STSP)</span><span class="font-medium text-charcoal">10–15 min drive</span></li>
-              <li class="py-3 flex items-center justify-between gap-2"><span class="text-muted">Shanhua Town Dining</span><span class="font-medium text-charcoal">5 min drive</span></li>
-              <li class="py-3 flex items-center justify-between gap-2"><span class="text-muted">Shanhua Train Station (Car/Taxi)</span><span class="font-medium text-charcoal">~9 min (3.1 km)</span></li>
-              <li class="py-3 flex items-center justify-between gap-2"><span class="text-muted">Shanhua Train Station (Bicycle)</span><span class="font-medium text-charcoal">~12 min (3.3 km)</span></li>
+          <div class="lg:col-span-5 bg-card rounded-2xl border border-subtle p-6 space-y-4">
+            <h3 class="text-sm font-semibold text-primary">Approximate Travel Times</h3>
+            <ul class="divide-y divide-subtle text-sm">
+              <li class="py-3 flex items-center justify-between gap-2"><span class="text-muted">Tainan Science Park (STSP)</span><span class="font-medium text-primary">10–15 min drive</span></li>
+              <li class="py-3 flex items-center justify-between gap-2"><span class="text-muted">Shanhua Town Dining</span><span class="font-medium text-primary">5 min drive</span></li>
+              <li class="py-3 flex items-center justify-between gap-2"><span class="text-muted">Shanhua Train Station (Car/Taxi)</span><span class="font-medium text-primary">~9 min (3.1 km)</span></li>
+              <li class="py-3 flex items-center justify-between gap-2"><span class="text-muted">Shanhua Train Station (Bicycle)</span><span class="font-medium text-primary">~12 min (3.3 km)</span></li>
             </ul>
           </div>
         </div>
@@ -371,60 +407,63 @@
 
     <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
       <div class="mb-8">
-        <p class="text-xs uppercase tracking-[0.2em] text-oak font-medium mb-2">FAQ &amp; HOUSE RULES</p>
-        <h2 class="text-2xl sm:text-3xl font-semibold text-charcoal">FAQ &amp; House Rules</h2>
+        <p class="font-serif text-xs uppercase tracking-[0.22em] text-accent font-medium mb-2">FAQ &amp; HOUSE RULES</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-medium text-primary">FAQ &amp; House Rules</h2>
       </div>
       <div class="space-y-3">
-        <details class="group bg-white rounded-xl border border-concrete px-5 py-4" open>
-          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-charcoal">
+        <details class="group bg-card rounded-xl border border-subtle px-5 py-4" open>
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-primary">
             <span>Do you offer whole-house bookings?</span>
             <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-muted transition-transform shrink-0"></i>
           </summary>
-          <p class="text-xs sm:text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-concrete/70">No. The Second Floor operates strictly on a single-room reception model (up to 2 guests per room) to preserve a quiet, undisturbed atmosphere for business and leisure travelers.</p>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-subtle">No. The Second Floor operates strictly on a single-room reception model (up to 2 guests per room) to preserve a quiet, undisturbed atmosphere for business and leisure travelers.</p>
         </details>
-        <details class="group bg-white rounded-xl border border-concrete px-5 py-4">
-          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-charcoal">
+        <details class="group bg-card rounded-xl border border-subtle px-5 py-4">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-primary">
             <span>What are the check-in / check-out times and late arrival procedures?</span>
             <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-muted transition-transform shrink-0"></i>
           </summary>
-          <p class="text-xs sm:text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-concrete/70">Check-in starts at 15:00 and check-out is before 11:00. Our community security desk operates 24/7—simply provide your reservation name to pick up your key card for self check-in at any hour. Please message us on LINE (@tgg6256b) in advance if arriving after 21:00 or needing luggage storage. Late check-out is NT$100/hour, subject to prior confirmation.</p>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-subtle">Check-in starts at 15:00 and check-out is before 11:00. Our community security desk operates 24/7—simply provide your reservation name to pick up your key card for self check-in at any hour. Please message us on LINE (@tgg6256b) in advance if arriving after 21:00 or needing luggage storage. Late check-out is NT$100/hour, subject to prior confirmation.</p>
         </details>
-        <details class="group bg-white rounded-xl border border-concrete px-5 py-4">
-          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-charcoal">
+        <details class="group bg-card rounded-xl border border-subtle px-5 py-4">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-primary">
             <span>How does LINE direct booking work?</span>
             <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-muted transition-transform shrink-0"></i>
           </summary>
-          <p class="text-xs sm:text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-concrete/70">Tap any "Check Availability on LINE" button to message @tgg6256b with your dates and guest count. Once availability is confirmed and a direct reservation is created, the room is held for 24 hours pending payment verification.</p>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-subtle">Tap any "Check Availability on LINE" button to message @tgg6256b with your dates and guest count. Once availability is confirmed and a direct reservation is created, the room is held for 24 hours pending payment verification.</p>
         </details>
-        <details class="group bg-white rounded-xl border border-concrete px-5 py-4">
-          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-charcoal">
+        <details class="group bg-card rounded-xl border border-subtle px-5 py-4">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-primary">
             <span>Are breakfast, toiletries, and daily housekeeping included?</span>
             <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-muted transition-transform shrink-0"></i>
           </summary>
-          <p class="text-xs sm:text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-concrete/70">Breakfast is not provided (Shanhua town center is a 5-minute drive away with plenty of local eateries). In line with Tainan eco-lodging policy, disposable toothbrushes and toothpaste are not provided; other basic bath amenities are supplied. For privacy, multi-night stays do not include automatic daily cleaning—message us on LINE anytime for fresh towels or trash pickup.</p>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-subtle">Breakfast is not provided (Shanhua town center is a 5-minute drive away with plenty of local eateries). In line with Tainan eco-lodging policy, disposable toothbrushes and toothpaste are not provided; other basic bath amenities are supplied. For privacy, multi-night stays do not include automatic daily cleaning—message us on LINE anytime for fresh towels or trash pickup.</p>
         </details>
-        <details class="group bg-white rounded-xl border border-concrete px-5 py-4">
-          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-charcoal">
+        <details class="group bg-card rounded-xl border border-subtle px-5 py-4">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-primary">
             <span>House rules and licensed homestay assurance?</span>
             <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-muted transition-transform shrink-0"></i>
           </summary>
-          <p class="text-xs sm:text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-concrete/70">Strictly non-smoking indoors, no parties, no pets, and quiet hours after 22:00. The Second Floor is a legally licensed Tainan homestay (Tainan Homestay No. 525) insured with NT$24M public liability coverage; standard guest registration applies without storing ID images.</p>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed mt-3 pt-3 border-t border-subtle">Strictly non-smoking indoors, no parties, no pets, and quiet hours after 22:00. The Second Floor is a legally licensed Tainan homestay (Tainan Homestay No. 525) insured with NT$24M public liability coverage; standard guest registration applies without storing ID images.</p>
         </details>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-concrete bg-stonecard/60">
+  <footer class="border-t border-subtle bg-secondary">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row justify-between gap-6 text-xs text-muted">
-      <div class="space-y-1.5">
-        <p class="text-sm font-semibold text-charcoal">The Second Floor (貳樓居)</p>
+      <div class="space-y-2">
+        <div class="flex items-center gap-3 pb-1">
+          <img src="/assets/img/logo-dark.png" alt="貳樓居 THE SECOND FLOOR" class="h-7 w-auto" />
+          <span class="font-serifzh text-sm font-semibold tracking-[0.2em] text-primary">貳樓居</span>
+        </div>
         <p>Licensed Tainan Homestay No. 525 (Reg. 88900174) | Insured under statutory NT$24M public liability coverage</p>
         <p>No. 39-85, Ln. 142, Yangming Rd., Shanhua Dist., Tainan | Tel: +886-955-100-010 | LINE: @tgg6256b</p>
       </div>
       <div class="flex flex-col items-start md:items-end justify-between gap-2">
         <div class="flex items-center gap-4">
-          <a href="/" class="hover:text-charcoal underline underline-offset-4">繁體中文</a>
-          <a href="/llms.txt" class="hover:text-charcoal underline underline-offset-4">/llms.txt</a>
+          <a href="/" class="hover:text-primary underline underline-offset-4">繁體中文</a>
+          <a href="/llms.txt" class="hover:text-primary underline underline-offset-4">/llms.txt</a>
         </div>
         <p>© 2026 The Second Floor (secondfloorstay.com)</p>
       </div>
@@ -432,10 +471,10 @@
   </footer>
 
   <!-- Mobile Sticky Bottom CTA Bar -->
-  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-warmwhite/95 backdrop-blur border-t border-concrete px-3 py-2.5 shadow-lg">
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#1B1B1B]/95 backdrop-blur border-t border-subtle px-3 py-2.5 shadow-lg">
     <div class="grid grid-cols-5 gap-2 max-w-md mx-auto">
-      <a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8D%97%E5%B8%82%E5%96%84%E5%8C%96%E5%8D%80%E9%99%BD%E6%98%8E%E8%B7%AF142%E5%B7%B739%E4%B9%8B85%E8%99%9F" target="_blank" rel="noopener noreferrer" class="col-span-2 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-concrete bg-white text-charcoal text-xs font-medium">
-        <i data-lucide="map-pin" class="w-4 h-4 text-oak"></i>
+      <a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8D%97%E5%B8%82%E5%96%84%E5%8C%96%E5%8D%80%E9%99%BD%E6%98%8E%E8%B7%AF142%E5%B7%B739%E4%B9%8B85%E8%99%9F" target="_blank" rel="noopener noreferrer" class="col-span-2 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-subtle bg-card text-primary text-xs font-medium">
+        <i data-lucide="map-pin" class="w-4 h-4 text-accent"></i>
         <span>Maps</span>
       </a>
       <button type="button" data-open-line data-room="any" class="col-span-3 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-linegreen hover:bg-linegreenhover text-white text-xs font-semibold shadow-sm">
@@ -446,21 +485,21 @@
   </div>
 
   <!-- LINE Direct Inquiry Modal -->
-  <div id="lineModal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="lineModalTitle">
-    <div class="bg-warmwhite w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl border border-concrete shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
-      <div class="px-5 py-4 border-b border-concrete flex items-center justify-between">
+  <div id="lineModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="lineModalTitle">
+    <div class="bg-bgbase w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl border border-subtle shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-subtle flex items-center justify-between">
         <div>
-          <h3 id="lineModalTitle" class="text-base font-semibold text-charcoal">Direct Inquiry via Official LINE</h3>
+          <h3 id="lineModalTitle" class="text-base font-semibold text-primary">Direct Inquiry via Official LINE</h3>
           <p class="text-xs text-muted mt-0.5">Pre-fill your stay details and open @tgg6256b for instant availability &amp; direct quote</p>
         </div>
-        <button id="closeLineModalBtn" type="button" class="p-1.5 rounded-lg text-muted hover:text-charcoal hover:bg-stonecard" aria-label="Close">
+        <button id="closeLineModalBtn" type="button" class="p-1.5 rounded-lg text-muted hover:text-primary hover:bg-secondary" aria-label="Close">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <div class="p-5 space-y-4 overflow-y-auto">
         <div>
-          <label for="inqRoom" class="block text-xs font-medium text-charcoal mb-1.5">Preferred Room</label>
-          <select id="inqRoom" class="w-full rounded-xl border border-concrete bg-white px-3.5 py-2.5 text-sm text-charcoal">
+          <label for="inqRoom" class="block text-xs font-medium text-primary mb-1.5">Preferred Room</label>
+          <select id="inqRoom" class="w-full rounded-xl border border-subtle bg-card px-3.5 py-2.5 text-sm text-primary">
             <option value="any">Any available room</option>
             <option value="twin">Twin Room with Balcony</option>
             <option value="deluxe">Deluxe Double Room with Balcony</option>
@@ -469,16 +508,16 @@
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="inqCheckin" class="block text-xs font-medium text-charcoal mb-1.5">Check-in Date</label>
-            <input id="inqCheckin" type="date" class="w-full rounded-xl border border-concrete bg-white px-3 py-2.5 text-sm text-charcoal" />
+            <label for="inqCheckin" class="block text-xs font-medium text-primary mb-1.5">Check-in Date</label>
+            <input id="inqCheckin" type="date" class="w-full rounded-xl border border-subtle bg-card px-3 py-2.5 text-sm text-primary" />
           </div>
           <div>
-            <label for="inqCheckout" class="block text-xs font-medium text-charcoal mb-1.5">Check-out Date</label>
-            <input id="inqCheckout" type="date" class="w-full rounded-xl border border-concrete bg-white px-3 py-2.5 text-sm text-charcoal" />
+            <label for="inqCheckout" class="block text-xs font-medium text-primary mb-1.5">Check-out Date</label>
+            <input id="inqCheckout" type="date" class="w-full rounded-xl border border-subtle bg-card px-3 py-2.5 text-sm text-primary" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-medium text-charcoal mb-1.5">Guests (Max 2 per room)</label>
+          <label class="block text-xs font-medium text-primary mb-1.5">Guests (Max 2 per room)</label>
           <div class="grid grid-cols-2 gap-2.5">
             <button type="button" data-guests="1" class="guest-btn py-2 rounded-xl border text-sm font-medium">1 Guest</button>
             <button type="button" data-guests="2" class="guest-btn py-2 rounded-xl border text-sm font-medium">2 Guests</button>
@@ -486,14 +525,14 @@
         </div>
         <div>
           <div class="flex items-center justify-between mb-1.5">
-            <span class="text-xs font-medium text-charcoal">Pre-filled message for @tgg6256b</span>
+            <span class="text-xs font-medium text-primary">Pre-filled message for @tgg6256b</span>
             <span class="text-[11px] text-muted">Direct bookings held 24h for payment confirmation</span>
           </div>
-          <textarea id="inqPreview" rows="3" readonly class="w-full rounded-xl border border-concrete bg-stonecard/70 px-3.5 py-2.5 text-xs sm:text-sm text-charcoal leading-relaxed resize-none"></textarea>
+          <textarea id="inqPreview" rows="3" readonly class="w-full rounded-xl border border-subtle bg-secondary px-3.5 py-2.5 text-xs sm:text-sm text-primary leading-relaxed resize-none"></textarea>
         </div>
       </div>
-      <div class="px-5 py-4 border-t border-concrete bg-white flex flex-col sm:flex-row gap-2.5">
-        <button id="copyInqBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl border border-concrete bg-warmwhite hover:bg-stonecard text-charcoal text-sm font-medium transition-colors">
+      <div class="px-5 py-4 border-t border-subtle bg-secondary flex flex-col sm:flex-row gap-2.5">
+        <button id="copyInqBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl border border-subtle bg-bgbase hover:bg-card text-primary text-sm font-medium transition-colors">
           <i data-lucide="copy" class="w-4 h-4"></i>
           <span>Copy Message</span>
         </button>
@@ -505,7 +544,7 @@
     </div>
   </div>
 
-  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-charcoal text-warmwhite text-xs font-medium shadow-lg"></div>
+  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-primary text-bgbase text-xs font-medium shadow-lg"></div>
   <script src="/assets/js/site.js"></script>
 </body>
 </html>
