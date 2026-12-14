@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Direct Booking Checkout | The Second Floor (貳樓居)</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgbase: '#1B1B1B',
+            secondary: '#222220',
+            card: '#242422',
+            primary: '#EFECE6',
+            muted: '#B5AFA5',
+            accent: '#9E9689',
+            subtle: 'rgba(239, 236, 230, 0.12)',
+            linegreen: '#06C755',
+            linegreenhover: '#05B34C'
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'system-ui', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'Noto Serif TC', 'Georgia', 'serif'],
+            serifzh: ['Noto Serif TC', 'Cormorant Garamond', 'PingFang TC', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { color-scheme: dark; }
+    body { background-color: #1B1B1B; color: #EFECE6; -webkit-font-smoothing: antialiased; }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-[#1B1B1B]/95 backdrop-blur border-b border-subtle">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="/en/" class="flex items-center gap-3 shrink-0">
+        <img src="/assets/img/logo-dark.png" alt="貳樓居 THE SECOND FLOOR" class="h-7 sm:h-8 w-auto" />
+        <span class="font-serifzh text-xs sm:text-sm tracking-[0.22em] text-muted border-l border-subtle pl-3 hidden sm:inline">貳樓居</span>
+      </a>
+      <div class="flex items-center gap-2.5">
+        <a href="/checkout/" class="px-3 py-1.5 text-xs font-medium rounded-full border border-subtle bg-card hover:bg-secondary text-primary transition-colors">中文</a>
+        <a href="/en/#rooms" class="text-xs text-muted hover:text-primary underline underline-offset-4">Back to Rooms</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <div class="mb-7">
+      <p class="font-serif text-xs uppercase tracking-[0.22em] text-accent font-medium mb-1.5">DIRECT BOOKING</p>
+      <h1 class="font-serif text-2xl sm:text-3xl font-medium text-primary">Guest Details &amp; Checkout</h1>
+      <p class="text-xs sm:text-sm text-muted mt-1.5">Your room(s) will be held for 24 hours upon submission while you complete payment.</p>
+    </div>
+
+    <div id="checkoutError" class="hidden mb-6 p-4 rounded-xl border border-red-400/40 bg-red-950/60 text-red-200 text-xs sm:text-sm" role="alert"></div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <form id="checkoutForm" class="lg:col-span-7 bg-card rounded-2xl border border-subtle p-5 sm:p-6 space-y-6" novalidate>
+        <div class="space-y-4">
+          <h2 class="text-sm font-semibold text-primary border-b border-subtle pb-2.5">Contact Information</h2>
+          <div>
+            <label for="guestName" class="block text-xs font-medium text-primary mb-1.5">Full Name <span class="text-red-400">*</span></label>
+            <input id="guestName" name="guest_name" type="text" required maxlength="100" autocomplete="name" placeholder="Your full name" class="w-full rounded-xl border border-subtle bg-bgbase px-3.5 py-2.5 text-sm text-primary focus:outline-none focus:ring-2 focus:ring-primary/30" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="guestPhone" class="block text-xs font-medium text-primary mb-1.5">Mobile Phone <span class="text-red-400">*</span></label>
+              <input id="guestPhone" name="phone" type="tel" required maxlength="32" autocomplete="tel" placeholder="+886 9xx-xxx-xxx" class="w-full rounded-xl border border-subtle bg-bgbase px-3.5 py-2.5 text-sm text-primary focus:outline-none focus:ring-2 focus:ring-primary/30" />
+            </div>
+            <div>
+              <label for="guestEmail" class="block text-xs font-medium text-primary mb-1.5">Email <span class="text-red-400">*</span></label>
+              <input id="guestEmail" name="email" type="email" required maxlength="160" autocomplete="email" placeholder="you@example.com" class="w-full rounded-xl border border-subtle bg-bgbase px-3.5 py-2.5 text-sm text-primary focus:outline-none focus:ring-2 focus:ring-primary/30" />
+            </div>
+          </div>
+          <div>
+            <label for="guestNotes" class="block text-xs font-medium text-primary mb-1.5">Notes (Optional)</label>
+            <textarea id="guestNotes" name="notes" rows="2" maxlength="500" placeholder="Estimated arrival time or special requests" class="w-full rounded-xl border border-subtle bg-bgbase px-3.5 py-2.5 text-sm text-primary focus:outline-none focus:ring-2 focus:ring-primary/30"></textarea>
+          </div>
+        </div>
+
+        <div id="extraBedSection" class="hidden p-4 rounded-xl bg-secondary border border-subtle">
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input id="extraBedRequested" name="extra_bed_requested" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-subtle accent-primary" />
+            <span class="text-xs sm:text-sm text-primary leading-relaxed">
+              Request 1 extra bed (details &amp; fee to be confirmed with our host via official LINE <span class="font-medium">@tgg6256b</span>)
+            </span>
+          </label>
+        </div>
+
+        <div class="space-y-3">
+          <h2 class="text-sm font-semibold text-primary border-b border-subtle pb-2.5">Payment Method</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-subtle bg-bgbase cursor-pointer has-[:checked]:border-primary has-[:checked]:ring-1 has-[:checked]:ring-primary">
+              <input type="radio" name="payment_method" value="bank_transfer" checked class="mt-0.5 accent-primary" />
+              <div>
+                <p class="text-sm font-semibold text-primary">Bank Transfer</p>
+                <p class="text-[11px] text-muted mt-0.5">Cathay United Bank (013) · report last 5 account digits</p>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-subtle bg-bgbase cursor-pointer has-[:checked]:border-primary has-[:checked]:ring-1 has-[:checked]:ring-primary">
+              <input type="radio" name="payment_method" value="credit_card_easypay" class="mt-0.5 accent-primary" />
+              <div>
+                <p class="text-sm font-semibold text-primary">Online Credit Card (EasyPay)</p>
+                <p class="text-[11px] text-muted mt-0.5">Collected by partner merchant Nanfang Mizao (南方米造) · report last 4 card digits</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-secondary border border-subtle space-y-2.5">
+          <p class="text-xs font-semibold text-primary">House Rules &amp; Cancellation Policy</p>
+          <ul class="text-xs text-muted space-y-1.5 list-disc pl-4 leading-relaxed">
+            <li>Single-room reception only (no whole-house bookings).</li>
+            <li>Check-in from 15:00 · Check-out before 11:00.</li>
+            <li>All guest rooms are on the 2nd floor (no elevator).</li>
+            <li class="text-primary font-medium">No cancellations or date changes are accepted within 3 days of check-in (including check-in day).</li>
+            <li>For cancellations or rescheduling more than 3 days before check-in, please contact official LINE <span class="font-medium text-primary">@tgg6256b</span>.</li>
+          </ul>
+          <label class="flex items-start gap-2.5 pt-2 border-t border-subtle cursor-pointer">
+            <input id="termsAccepted" name="terms_accepted" type="checkbox" required class="mt-0.5 h-4 w-4 rounded border-subtle accent-primary" />
+            <span class="text-xs sm:text-sm font-medium text-primary">I have read and agree to the house rules and the 3-day non-cancellation / non-rescheduling policy.</span>
+          </label>
+        </div>
+
+        <button id="checkoutSubmitBtn" type="submit" class="w-full py-3.5 px-5 rounded-xl bg-primary hover:bg-accent text-bgbase text-sm font-semibold transition-colors">
+          Confirm &amp; Proceed to Payment
+        </button>
+      </form>
+
+      <aside class="lg:col-span-5 bg-card rounded-2xl border border-subtle p-5 sm:p-6 space-y-4">
+        <h2 class="text-sm font-semibold text-primary border-b border-subtle pb-2.5">Booking Summary</h2>
+        <div class="text-xs sm:text-sm text-muted">
+          <p class="text-[11px] uppercase tracking-wider text-accent font-medium mb-1">Stay Dates</p>
+          <p id="checkoutDates" class="font-medium text-primary">—</p>
+        </div>
+        <div>
+          <p class="text-[11px] uppercase tracking-wider text-accent font-medium mb-1">Selected Rooms</p>
+          <ul id="checkoutRoomList" class="divide-y divide-subtle text-primary"></ul>
+        </div>
+        <div class="pt-3 border-t border-subtle flex items-center justify-between">
+          <span class="text-sm font-medium text-muted">Total Amount</span>
+          <span id="checkoutTotal" class="text-xl font-semibold text-primary">—</span>
+        </div>
+        <p class="text-[11px] text-muted leading-relaxed">Rooms are held for 24 hours after booking. Please complete payment and report your payment digits within the window.</p>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-primary text-bgbase text-xs font-medium shadow-lg"></div>
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/booking.js"></script>
+</body>
+</html>
