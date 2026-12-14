@@ -163,7 +163,7 @@
             "name": "現場是否方便停車？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "提供免費路邊停車，請停放於靠近田園側的非紅線區域，無需進入社區內部；請勿停放於幼稚園對面停車場或紅線路段。"
+              "text": "提供免費路邊停車，請停放於靠近田園側的非紅線區域；請勿停放於幼稚園對面停車場或紅線路段。"
             }
           }
         ]
@@ -208,10 +208,6 @@
     <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12 sm:pt-14 sm:pb-16">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div class="lg:col-span-6 space-y-5">
-          <div class="space-y-2.5">
-            <img src="/assets/img/logo-light.png" alt="貳樓居 THE SECOND FLOOR" class="h-12 sm:h-14 lg:h-16 w-auto" />
-            <p class="font-serifzh text-lg sm:text-xl tracking-[0.35em] text-muted">貳樓居</p>
-          </div>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stonecard border border-concrete text-xs text-muted">
             <span class="w-1.5 h-1.5 rounded-full bg-oak"></span>
             <span>台南善化合法民宿 525 號・距南科 10–15 分鐘</span>
@@ -220,19 +216,27 @@
             靜巷裡的極簡建築，留給南科旅人的安靜節奏。
           </h1>
           <p class="text-sm sm:text-base text-muted leading-relaxed">
-            貳樓居採私人單間接待（不提供包棟），三間二樓獨立衛浴雙人房搭配 24 小時警衛室自助入住。透過官方 LINE 直訂享即時空房查詢與最優房價。
+            貳樓居採私人單間接待（不提供包棟），三間二樓獨立衛浴客房搭配 24 小時警衛室自助入住。線上即時查詢空房與直訂房價，輕鬆完成預訂。
           </p>
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <button type="button" data-open-line data-room="any" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-linegreen hover:bg-linegreenhover text-white text-sm font-medium shadow-sm transition-colors">
-              <i data-lucide="message-circle" class="w-4 h-4"></i>
-              <span>LINE 查詢空房與直訂</span>
-            </button>
-            <a href="#rooms" class="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-full border border-concrete bg-cardbg hover:bg-stonecard text-charcoal text-sm font-medium transition-colors">
-              <span>瀏覽三間客房</span>
-              <i data-lucide="arrow-down" class="w-4 h-4 text-muted"></i>
-            </a>
-          </div>
-          <p class="text-xs text-muted pt-1">官方 LINE：@tgg6256b ・ 入住 15:00 後 / 退房 11:00 前 ・ 單間雙人接待</p>
+          <form id="heroSearchForm" class="p-3 sm:p-3.5 rounded-2xl bg-cardbg border border-concrete shadow-sm space-y-3" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+              <div class="sm:col-span-4">
+                <label for="searchCheckin" class="block text-[11px] font-medium text-muted mb-1">入住日期</label>
+                <input id="searchCheckin" name="check_in" type="date" required class="w-full rounded-xl border border-concrete bg-warmwhite px-3 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-charcoal/20" />
+              </div>
+              <div class="sm:col-span-4">
+                <label for="searchCheckout" class="block text-[11px] font-medium text-muted mb-1">退房日期</label>
+                <input id="searchCheckout" name="check_out" type="date" required class="w-full rounded-xl border border-concrete bg-warmwhite px-3 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-charcoal/20" />
+              </div>
+              <div class="sm:col-span-4">
+                <button id="searchSubmitBtn" type="submit" class="w-full py-2.5 px-4 rounded-xl bg-charcoal hover:bg-oak text-warmwhite text-sm font-medium transition-colors">
+                  查詢空房
+                </button>
+              </div>
+            </div>
+            <div id="heroSearchNotice" class="hidden rounded-xl border border-oak/30 bg-stonecard px-3.5 py-2.5 text-charcoal" role="status" aria-live="polite"></div>
+          </form>
+          <p class="text-xs text-muted pt-0.5">官方 LINE：@tgg6256b ・ 入住 15:00 後 / 退房 11:00 前 ・ 單間接待不包棟</p>
         </div>
         <div class="lg:col-span-6">
           <div class="hero-frame-outer shadow-sm">
@@ -284,62 +288,74 @@
           <p class="font-serif text-xs uppercase tracking-[0.22em] text-oak font-medium mb-2">ROOMS</p>
           <h2 class="font-serifzh text-2xl sm:text-3xl font-semibold text-charcoal">三間獨立雙人客房</h2>
         </div>
-        <p class="text-xs sm:text-sm text-muted max-w-md">均位於二樓並配備獨立衛浴，每房限住 1–2 人。實際可訂日期與直訂房價由官方 LINE 即時回覆。</p>
+        <p class="text-xs sm:text-sm text-muted max-w-md leading-relaxed">二樓三間獨立衛浴套房安放夜的靜謐，一樓共享客廳盛裝光影、微風與現煮咖啡香——在動與靜之間，找回旅途最自在的呼吸。</p>
       </div>
+      <div id="roomsAvailabilityBanner" class="hidden mb-6 px-4 py-3 rounded-xl bg-stonecard border border-concrete text-xs sm:text-sm font-medium text-charcoal"></div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <article class="bg-cardbg rounded-2xl border border-concrete overflow-hidden flex flex-col">
+        <article data-room-card="R1" class="bg-cardbg rounded-2xl border border-concrete overflow-hidden flex flex-col transition-shadow">
           <div class="room-img-wrap bg-stonecard overflow-hidden">
             <img src="/assets/img/room-twin.webp" alt="豪華陽台雙人雙床房" loading="lazy" class="w-full h-full object-cover" />
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
             <div class="space-y-3">
-              <div>
-                <h3 class="text-base font-semibold text-charcoal">豪華陽台雙人雙床房</h3>
-                <p class="text-xs text-muted mt-0.5">Twin Room with Balcony</p>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-base font-semibold text-charcoal">豪華陽台雙人雙床房</h3>
+                  <p class="text-xs text-muted mt-0.5">Twin Room with Balcony</p>
+                </div>
+                <span data-room-status class="hidden"></span>
               </div>
               <div class="flex flex-wrap gap-1.5 text-[11px] text-charcoal">
                 <span class="px-2.5 py-1 rounded-full bg-stonecard">二樓獨立衛浴</span>
                 <span class="px-2.5 py-1 rounded-full bg-stonecard">兩張單人床</span>
                 <span class="px-2.5 py-1 rounded-full bg-stonecard">獨立陽台</span>
-                <span class="px-2.5 py-1 rounded-full bg-stonecard">限住 1–2 人</span>
+                <span class="px-2.5 py-1 rounded-full bg-stonecard">標準 1–2 人・可加 1 床</span>
               </div>
               <p class="text-xs sm:text-sm text-muted leading-relaxed">明亮通透的雙單人床配置與獨立陽台，適合南科同事同行出差或喜愛各自獨立睡眠空間的旅人。</p>
+              <p data-room-price class="hidden text-sm font-semibold text-charcoal pt-1"></p>
             </div>
-            <button type="button" data-open-line data-room="twin" class="w-full py-2.5 px-4 rounded-xl border border-concrete bg-warmwhite hover:bg-charcoal hover:text-warmwhite text-charcoal text-xs font-medium transition-colors">LINE 詢問此房型空房</button>
+            <button type="button" data-select-room="R1" class="w-full py-2.5 px-4 rounded-xl border border-concrete bg-warmwhite hover:bg-charcoal hover:text-warmwhite text-charcoal text-xs font-medium transition-colors">查詢空房並勾選</button>
           </div>
         </article>
 
-        <article class="bg-cardbg rounded-2xl border border-concrete overflow-hidden flex flex-col">
+        <article data-room-card="R2" class="bg-cardbg rounded-2xl border border-concrete overflow-hidden flex flex-col transition-shadow">
           <div class="room-img-wrap bg-stonecard overflow-hidden">
             <img src="/assets/img/room-deluxe.webp" alt="豪華陽台雙人大床房" loading="lazy" class="w-full h-full object-cover" />
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
             <div class="space-y-3">
-              <div>
-                <h3 class="text-base font-semibold text-charcoal">豪華陽台雙人大床房</h3>
-                <p class="text-xs text-muted mt-0.5">Deluxe Double Room with Balcony</p>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-base font-semibold text-charcoal">豪華陽台雙人大床房</h3>
+                  <p class="text-xs text-muted mt-0.5">Deluxe Double Room with Balcony</p>
+                </div>
+                <span data-room-status class="hidden"></span>
               </div>
               <div class="flex flex-wrap gap-1.5 text-[11px] text-charcoal">
                 <span class="px-2.5 py-1 rounded-full bg-stonecard">二樓獨立衛浴</span>
                 <span class="px-2.5 py-1 rounded-full bg-stonecard">一張雙人床</span>
                 <span class="px-2.5 py-1 rounded-full bg-stonecard">獨立陽台</span>
-                <span class="px-2.5 py-1 rounded-full bg-stonecard">限住 1–2 人</span>
+                <span class="px-2.5 py-1 rounded-full bg-stonecard">標準 1–2 人・可加 1 床</span>
               </div>
               <p class="text-xs sm:text-sm text-muted leading-relaxed">大片落地採光銜接私人陽台，搭配溫潤木質與極簡灰白調性，提供沉穩放鬆的雙人休憩空間。</p>
+              <p data-room-price class="hidden text-sm font-semibold text-charcoal pt-1"></p>
             </div>
-            <button type="button" data-open-line data-room="deluxe" class="w-full py-2.5 px-4 rounded-xl border border-concrete bg-warmwhite hover:bg-charcoal hover:text-warmwhite text-charcoal text-xs font-medium transition-colors">LINE 詢問此房型空房</button>
+            <button type="button" data-select-room="R2" class="w-full py-2.5 px-4 rounded-xl border border-concrete bg-warmwhite hover:bg-charcoal hover:text-warmwhite text-charcoal text-xs font-medium transition-colors">查詢空房並勾選</button>
           </div>
         </article>
 
-        <article class="bg-cardbg rounded-2xl border border-concrete overflow-hidden flex flex-col">
+        <article data-room-card="R3" class="bg-cardbg rounded-2xl border border-concrete overflow-hidden flex flex-col transition-shadow">
           <div class="room-img-wrap bg-stonecard overflow-hidden">
             <img src="/assets/img/room-double.webp" alt="豪華雙人大床房" loading="lazy" class="w-full h-full object-cover" />
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
             <div class="space-y-3">
-              <div>
-                <h3 class="text-base font-semibold text-charcoal">豪華雙人大床房</h3>
-                <p class="text-xs text-muted mt-0.5">Double Room with Private Bathroom</p>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-base font-semibold text-charcoal">豪華雙人大床房</h3>
+                  <p class="text-xs text-muted mt-0.5">Double Room with Private Bathroom</p>
+                </div>
+                <span data-room-status class="hidden"></span>
               </div>
               <div class="flex flex-wrap gap-1.5 text-[11px] text-charcoal">
                 <span class="px-2.5 py-1 rounded-full bg-stonecard">二樓獨立衛浴</span>
@@ -348,10 +364,21 @@
                 <span class="px-2.5 py-1 rounded-full bg-stonecard">限住 1–2 人</span>
               </div>
               <p class="text-xs sm:text-sm text-muted leading-relaxed">純粹安靜的雙人房型，柔光清水模主牆與簡潔書桌機能，特別適合單人商務駐點或偏好靜謐睡眠的旅人。</p>
+              <p data-room-price class="hidden text-sm font-semibold text-charcoal pt-1"></p>
             </div>
-            <button type="button" data-open-line data-room="double" class="w-full py-2.5 px-4 rounded-xl border border-concrete bg-warmwhite hover:bg-charcoal hover:text-warmwhite text-charcoal text-xs font-medium transition-colors">LINE 詢問此房型空房</button>
+            <button type="button" data-select-room="R3" class="w-full py-2.5 px-4 rounded-xl border border-concrete bg-warmwhite hover:bg-charcoal hover:text-warmwhite text-charcoal text-xs font-medium transition-colors">查詢空房並勾選</button>
           </div>
         </article>
+      </div>
+      <div id="selectionSummaryBar" class="hidden mt-6 p-4 sm:p-5 rounded-2xl bg-charcoal text-warmwhite flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
+        <div class="space-y-1">
+          <p id="selectionSummaryRooms" class="text-xs sm:text-sm text-warmwhite/90"></p>
+          <p class="text-base sm:text-lg font-semibold">應付總計：<span id="selectionSummaryTotal">NT$ 0</span></p>
+        </div>
+        <button id="proceedCheckoutBtn" type="button" class="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-warmwhite hover:bg-stonecard text-charcoal text-sm font-semibold transition-colors">
+          <span>前往填寫資料與結帳</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
       </div>
     </section>
 
@@ -369,7 +396,7 @@
               </div>
               <div>
                 <h3 class="text-sm font-semibold text-charcoal">民宿地址</h3>
-                <p class="text-sm text-muted mt-0.5">台南市善化區陽明路142巷39之85號（中央警衛室右側第一間，無需開進社區內）</p>
+                <p class="text-sm text-muted mt-0.5">台南市善化區陽明路142巷39之85號</p>
               </div>
             </div>
             <div class="flex items-start gap-3">
@@ -378,7 +405,7 @@
               </div>
               <div>
                 <h3 class="text-sm font-semibold text-charcoal">免費路邊停車指引</h3>
-                <p class="text-sm text-muted mt-0.5 leading-relaxed">請將車輛停放於靠近田園側的非紅線區域即可（無需進入社區內部）。請勿停放於幼稚園對面停車場或任何紅線路段，並留意不影響鄰居通行。</p>
+                <p class="text-sm text-muted mt-0.5 leading-relaxed">請將車輛停放於靠近田園側的非紅線區域即可。請勿停放於幼稚園對面停車場或任何紅線路段，並留意不影響鄰居通行。</p>
               </div>
             </div>
             <div class="pt-2 flex flex-wrap gap-3">
@@ -473,13 +500,13 @@
   <!-- Mobile Sticky Bottom CTA Bar -->
   <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#F6F3EC]/95 backdrop-blur border-t border-concrete px-3 py-2.5 shadow-lg">
     <div class="grid grid-cols-5 gap-2 max-w-md mx-auto">
-      <a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8D%97%E5%B8%82%E5%96%84%E5%8C%96%E5%8D%80%E9%99%BD%E6%98%8E%E8%B7%AF142%E5%B7%B739%E4%B9%8B85%E8%99%9F" target="_blank" rel="noopener noreferrer" class="col-span-2 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-concrete bg-cardbg text-charcoal text-xs font-medium">
-        <i data-lucide="map-pin" class="w-4 h-4 text-oak"></i>
-        <span>地圖導航</span>
-      </a>
-      <button type="button" data-open-line data-room="any" class="col-span-3 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-linegreen hover:bg-linegreenhover text-white text-xs font-semibold shadow-sm">
+      <button type="button" data-open-line data-room="any" class="col-span-2 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-charcoal bg-white text-charcoal text-xs font-medium">
         <i data-lucide="message-circle" class="w-4 h-4"></i>
-        <span>LINE 立即查空房</span>
+        <span>LINE 諮詢</span>
+      </button>
+      <button id="mobileCheckAvailBtn" type="button" class="col-span-3 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-charcoal hover:bg-oak text-warmwhite text-xs font-semibold shadow-sm">
+        <i data-lucide="calendar-search" class="w-4 h-4"></i>
+        <span>立即查空房</span>
       </button>
     </div>
   </div>
@@ -546,5 +573,6 @@
 
   <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-charcoal text-warmwhite text-xs font-medium shadow-lg"></div>
   <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/booking.js"></script>
 </body>
 </html>

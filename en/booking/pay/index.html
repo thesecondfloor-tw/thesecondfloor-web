@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Guidance | The Second Floor (貳樓居)</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgbase: '#1B1B1B',
+            secondary: '#222220',
+            card: '#242422',
+            primary: '#EFECE6',
+            muted: '#B5AFA5',
+            accent: '#9E9689',
+            subtle: 'rgba(239, 236, 230, 0.12)',
+            linegreen: '#06C755',
+            linegreenhover: '#05B34C'
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'system-ui', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'Noto Serif TC', 'Georgia', 'serif'],
+            serifzh: ['Noto Serif TC', 'Cormorant Garamond', 'PingFang TC', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { color-scheme: dark; }
+    body { background-color: #1B1B1B; color: #EFECE6; -webkit-font-smoothing: antialiased; }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-[#1B1B1B]/95 backdrop-blur border-b border-subtle">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="/en/" class="flex items-center gap-3 shrink-0">
+        <img src="/assets/img/logo-dark.png" alt="貳樓居 THE SECOND FLOOR" class="h-7 sm:h-8 w-auto" />
+        <span class="font-serifzh text-xs sm:text-sm tracking-[0.22em] text-muted border-l border-subtle pl-3 hidden sm:inline">貳樓居</span>
+      </a>
+      <a href="/en/" class="text-xs text-muted hover:text-primary underline underline-offset-4">Back to Home</a>
+    </div>
+  </header>
+
+  <main id="bookingPayRoot" class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">
+    <div>
+      <p class="font-serif text-xs uppercase tracking-[0.22em] text-accent font-medium mb-1.5">PAYMENT GUIDANCE</p>
+      <h1 class="font-serif text-2xl sm:text-3xl font-medium text-primary">Room Held · Complete Payment Within 24 Hours</h1>
+    </div>
+
+    <div id="payError" class="hidden p-4 rounded-xl border border-red-400/40 bg-red-950/60 text-red-200 text-xs sm:text-sm" role="alert"></div>
+
+    <section class="bg-card rounded-2xl border border-subtle p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="space-y-1">
+        <p class="text-[11px] uppercase tracking-wider text-accent font-medium">Booking Code</p>
+        <p id="payBookingCode" class="text-sm font-mono font-semibold text-primary break-all">—</p>
+      </div>
+      <div class="space-y-1">
+        <p class="text-[11px] uppercase tracking-wider text-accent font-medium">24-Hour Hold Countdown</p>
+        <p id="payCountdown" class="text-base font-mono font-semibold text-primary">—</p>
+      </div>
+      <div class="space-y-1">
+        <p class="text-[11px] uppercase tracking-wider text-accent font-medium">Stay Dates</p>
+        <p id="payStayDates" class="text-sm font-medium text-primary">—</p>
+      </div>
+      <div class="space-y-1">
+        <p class="text-[11px] uppercase tracking-wider text-accent font-medium">Reserved Room(s)</p>
+        <p id="payRoomsList" class="text-sm font-medium text-primary">—</p>
+      </div>
+      <div class="sm:col-span-2 pt-3 border-t border-subtle flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-xs text-muted">Total Amount Due</p>
+          <p id="payTotalAmount" class="text-2xl font-semibold text-primary">—</p>
+        </div>
+        <button type="button" data-copy-amount class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-subtle bg-bgbase hover:bg-secondary text-xs font-medium text-primary transition-colors">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span>Copy Total Amount</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Bank Transfer Panel -->
+    <section id="bankTransferPanel" class="hidden bg-card rounded-2xl border border-subtle p-5 sm:p-6 space-y-4">
+      <h2 class="text-base font-semibold text-primary">Bank Transfer Details</h2>
+      <dl class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm bg-secondary rounded-xl p-4 border border-subtle">
+        <div>
+          <dt class="text-[11px] text-muted">Bank Code</dt>
+          <dd class="font-semibold text-primary mt-0.5">013 Cathay United Bank</dd>
+        </div>
+        <div>
+          <dt class="text-[11px] text-muted">Account Number</dt>
+          <dd class="font-mono font-semibold text-primary mt-0.5">067506075758</dd>
+        </div>
+        <div>
+          <dt class="text-[11px] text-muted">Account Name</dt>
+          <dd class="font-semibold text-primary mt-0.5">許韶陽</dd>
+        </div>
+      </dl>
+      <div class="flex flex-wrap gap-2.5">
+        <button id="copyBankAccountBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-subtle bg-bgbase hover:bg-secondary text-xs font-medium text-primary transition-colors">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span>Copy Account Number</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SinoPac EasyPay2 Credit Card Panel -->
+    <section id="creditCardPanel" class="hidden bg-card rounded-2xl border border-subtle p-5 sm:p-6 space-y-4">
+      <h2 class="text-base font-semibold text-primary">Online Credit Card Payment (SinoPac EasyPay)</h2>
+      <div class="p-4 rounded-xl bg-secondary border border-subtle text-xs sm:text-sm text-primary space-y-1.5 leading-relaxed">
+        <p class="font-semibold">Card payments are collected via our partner merchant "Nanfang Mizao (南方米造)".</p>
+        <p class="text-muted">Copy the exact total amount below, open the SinoPac EasyPay payment page to complete your card transaction, and return here to report the last 4 digits of your card.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button type="button" data-copy-amount class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-subtle bg-bgbase hover:bg-secondary text-xs sm:text-sm font-medium text-primary transition-colors">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span>Copy Total Amount</span>
+        </button>
+        <a id="easypayLink" href="https://trustpay.hitrust.com.tw/TRUSTPAY/EasyPay2?checktoken=&storeid=68704" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-primary hover:bg-accent text-bgbase text-xs sm:text-sm font-semibold transition-colors">
+          <span>Open SinoPac EasyPay</span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- Payment Report Form -->
+    <section class="bg-card rounded-2xl border border-subtle p-5 sm:p-6 space-y-4">
+      <h2 class="text-base font-semibold text-primary">Report Your Payment</h2>
+      <form id="paymentReportForm" class="flex flex-col sm:flex-row gap-3 items-end" novalidate>
+        <div class="w-full sm:flex-1">
+          <label id="reportDigitsLabel" for="reportLastDigits" class="block text-xs font-medium text-primary mb-1.5">Last 5 account digits / Last 4 card digits</label>
+          <input id="reportLastDigits" type="text" inputmode="numeric" pattern="[0-9]{4,5}" required class="w-full rounded-xl border border-subtle bg-bgbase px-3.5 py-2.5 text-sm font-mono text-primary focus:outline-none focus:ring-2 focus:ring-primary/30" />
+        </div>
+        <button id="paymentReportSubmitBtn" type="submit" class="w-full sm:w-auto shrink-0 px-6 py-2.5 rounded-xl bg-primary hover:bg-accent text-bgbase text-sm font-semibold transition-colors">
+          Submit Payment Report
+        </button>
+      </form>
+      <div id="paymentReportStatus" class="hidden p-3.5 rounded-xl bg-emerald-950/70 border border-emerald-700/50 text-emerald-200 text-xs sm:text-sm"></div>
+    </section>
+
+    <div class="p-4 rounded-xl bg-secondary border border-subtle text-xs text-muted leading-relaxed">
+      <strong class="text-primary">Important Policy:</strong> No cancellations or date changes are accepted within 3 days of check-in (including check-in day). For changes more than 3 days prior, please contact official LINE <span class="font-medium text-primary">@tgg6256b</span>.
+    </div>
+  </main>
+
+  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-primary text-bgbase text-xs font-medium shadow-lg"></div>
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/booking.js"></script>
+</body>
+</html>

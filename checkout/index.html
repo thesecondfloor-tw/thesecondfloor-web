@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>線上直訂結帳｜貳樓居 The Second Floor</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            warmwhite: '#F6F3EC',
+            concrete: 'rgba(28, 28, 27, 0.11)',
+            stonecard: '#EAE5DC',
+            cardbg: '#FAF8F4',
+            charcoal: '#1C1C1B',
+            muted: '#5C5852',
+            oak: '#8C7E6A',
+            linegreen: '#06C755',
+            linegreenhover: '#05B34C'
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'system-ui', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'Noto Serif TC', 'Georgia', 'serif'],
+            serifzh: ['Noto Serif TC', 'Cormorant Garamond', 'PingFang TC', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #F6F3EC; color: #1C1C1B; -webkit-font-smoothing: antialiased; }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-[#F6F3EC]/95 backdrop-blur border-b border-concrete">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-3 shrink-0">
+        <img src="/assets/img/logo-light.png" alt="貳樓居 THE SECOND FLOOR" class="h-7 sm:h-8 w-auto" />
+        <span class="font-serifzh text-sm tracking-[0.22em] text-muted border-l border-concrete pl-3 hidden sm:inline">貳樓居</span>
+      </a>
+      <div class="flex items-center gap-2.5">
+        <a href="/en/checkout/" class="px-3 py-1.5 text-xs font-medium rounded-full border border-concrete bg-cardbg hover:bg-stonecard text-charcoal transition-colors">EN</a>
+        <a href="/#rooms" class="text-xs text-muted hover:text-charcoal underline underline-offset-4">返回房型</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <div class="mb-7">
+      <p class="font-serif text-xs uppercase tracking-[0.22em] text-oak font-medium mb-1.5">DIRECT BOOKING</p>
+      <h1 class="font-serifzh text-2xl sm:text-3xl font-semibold text-charcoal">填寫訂房資料</h1>
+      <p class="text-xs sm:text-sm text-muted mt-1.5">送出後將為您保留房況 24 小時，並引導至付款與後碼回報頁面。</p>
+    </div>
+
+    <div id="checkoutError" class="hidden mb-6 p-4 rounded-xl border border-red-300 bg-red-50 text-red-800 text-xs sm:text-sm" role="alert"></div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <form id="checkoutForm" class="lg:col-span-7 bg-cardbg rounded-2xl border border-concrete p-5 sm:p-6 space-y-6" novalidate>
+        <div class="space-y-4">
+          <h2 class="text-sm font-semibold text-charcoal border-b border-concrete pb-2.5">訂購人聯絡資料</h2>
+          <div>
+            <label for="guestName" class="block text-xs font-medium text-charcoal mb-1.5">訂購人姓名 <span class="text-red-600">*</span></label>
+            <input id="guestName" name="guest_name" type="text" required maxlength="100" autocomplete="name" placeholder="請填寫真實姓名" class="w-full rounded-xl border border-concrete bg-warmwhite px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-charcoal/20" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="guestPhone" class="block text-xs font-medium text-charcoal mb-1.5">聯絡手機 <span class="text-red-600">*</span></label>
+              <input id="guestPhone" name="phone" type="tel" required maxlength="32" autocomplete="tel" placeholder="09xx-xxx-xxx" class="w-full rounded-xl border border-concrete bg-warmwhite px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-charcoal/20" />
+            </div>
+            <div>
+              <label for="guestEmail" class="block text-xs font-medium text-charcoal mb-1.5">電子信箱 Email <span class="text-red-600">*</span></label>
+              <input id="guestEmail" name="email" type="email" required maxlength="160" autocomplete="email" placeholder="you@example.com" class="w-full rounded-xl border border-concrete bg-warmwhite px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-charcoal/20" />
+            </div>
+          </div>
+          <div>
+            <label for="guestNotes" class="block text-xs font-medium text-charcoal mb-1.5">備註（選填）</label>
+            <textarea id="guestNotes" name="notes" rows="2" maxlength="500" placeholder="預計抵達時間或其他需求" class="w-full rounded-xl border border-concrete bg-warmwhite px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-charcoal/20"></textarea>
+          </div>
+        </div>
+
+        <div id="extraBedSection" class="hidden p-4 rounded-xl bg-stonecard border border-concrete">
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input id="extraBedRequested" name="extra_bed_requested" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-concrete accent-charcoal" />
+            <span class="text-xs sm:text-sm text-charcoal leading-relaxed">
+              需要加床 1 位（細節與費用由管家於官方 LINE <span class="font-medium">@tgg6256b</span> 確認）
+            </span>
+          </label>
+        </div>
+
+        <div class="space-y-3">
+          <h2 class="text-sm font-semibold text-charcoal border-b border-concrete pb-2.5">選擇付款方式</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-concrete bg-warmwhite cursor-pointer has-[:checked]:border-charcoal has-[:checked]:ring-1 has-[:checked]:ring-charcoal">
+              <input type="radio" name="payment_method" value="bank_transfer" checked class="mt-0.5 accent-charcoal" />
+              <div>
+                <p class="text-sm font-semibold text-charcoal">銀行轉帳</p>
+                <p class="text-[11px] text-muted mt-0.5">國泰世華（013）轉帳後回報帳號後五碼</p>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-concrete bg-warmwhite cursor-pointer has-[:checked]:border-charcoal has-[:checked]:ring-1 has-[:checked]:ring-charcoal">
+              <input type="radio" name="payment_method" value="credit_card_easypay" class="mt-0.5 accent-charcoal" />
+              <div>
+                <p class="text-sm font-semibold text-charcoal">線上刷卡（永豐 EasyPay）</p>
+                <p class="text-[11px] text-muted mt-0.5">合作商號「南方米造」代收，刷卡後回報後四碼</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-stonecard border border-concrete space-y-2.5">
+          <p class="text-xs font-semibold text-charcoal">住宿須知與取消改期條款</p>
+          <ul class="text-xs text-muted space-y-1.5 list-disc pl-4 leading-relaxed">
+            <li>貳樓居採單間接待，恕不提供包棟服務。</li>
+            <li>入住時間 15:00 後，退房時間 11:00 前。</li>
+            <li>全館客房皆位於二樓，館內無電梯設備。</li>
+            <li class="text-charcoal font-medium">入住日前 3 天內（含入住當日）恕不接受取消或改期。</li>
+            <li>入住前 3 天以上如需取消或改期，請聯繫官方 LINE <span class="font-medium text-charcoal">@tgg6256b</span> 協助處理。</li>
+          </ul>
+          <label class="flex items-start gap-2.5 pt-2 border-t border-concrete cursor-pointer">
+            <input id="termsAccepted" name="terms_accepted" type="checkbox" required class="mt-0.5 h-4 w-4 rounded border-concrete accent-charcoal" />
+            <span class="text-xs sm:text-sm font-medium text-charcoal">我已詳閱並同意上述住宿須知與入住前 3 天內不可取消或改期條款。</span>
+          </label>
+        </div>
+
+        <button id="checkoutSubmitBtn" type="submit" class="w-full py-3.5 px-5 rounded-xl bg-charcoal hover:bg-oak text-warmwhite text-sm font-semibold transition-colors">
+          確認預訂並前往付款
+        </button>
+      </form>
+
+      <aside class="lg:col-span-5 bg-cardbg rounded-2xl border border-concrete p-5 sm:p-6 space-y-4">
+        <h2 class="text-sm font-semibold text-charcoal border-b border-concrete pb-2.5">訂房明細摘要</h2>
+        <div class="text-xs sm:text-sm text-muted">
+          <p class="text-[11px] uppercase tracking-wider text-oak font-medium mb-1">入住／退房</p>
+          <p id="checkoutDates" class="font-medium text-charcoal">—</p>
+        </div>
+        <div>
+          <p class="text-[11px] uppercase tracking-wider text-oak font-medium mb-1">已選房型</p>
+          <ul id="checkoutRoomList" class="divide-y divide-concrete text-charcoal"></ul>
+        </div>
+        <div class="pt-3 border-t border-concrete flex items-center justify-between">
+          <span class="text-sm font-medium text-muted">應付總金額</span>
+          <span id="checkoutTotal" class="text-xl font-semibold text-charcoal">—</span>
+        </div>
+        <p class="text-[11px] text-muted leading-relaxed">訂單成立後將為您保留 24 小時，請於期限內完成付款並回報後碼。</p>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-charcoal text-warmwhite text-xs font-medium shadow-lg"></div>
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/booking.js"></script>
+</body>
+</html>
