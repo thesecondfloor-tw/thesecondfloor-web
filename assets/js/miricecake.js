@@ -6,8 +6,9 @@
 // ============================================================================
 // 可調整設定常數（Adjustable Configuration Constants）
 // ============================================================================
-const BOWLS_PER_BOX = 20;
+const BOWLS_PER_BOX = 32;
 const SHIPPING_FEE_PER_BOX = 290;
+const COD_FEE = 60;
 const FUTURE_ORDER_API_ENDPOINT = '/api/public/miricecake/orders';
 const ENABLE_REMOTE_ORDER_API = false;
 const FB_PAGE_URL = 'https://www.facebook.com/MIricecake/';
@@ -136,6 +137,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const subtotalEl = document.getElementById('summary-subtotal');
   const shippingLabelEl = document.getElementById('summary-shipping-label');
   const shippingFeeEl = document.getElementById('summary-shipping-fee');
+  const codRowEl = document.getElementById('summary-cod-row');
+  const codFeeEl = document.getElementById('summary-cod-fee');
   const grandTotalEl = document.getElementById('summary-grand-total');
   const boxTipEl = document.getElementById('summary-box-tip');
   const mobileBarTotalEl = document.getElementById('mobile-bar-total');
@@ -210,6 +213,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function getSelectedPaymentType() {
+    const paymentRadio = form.querySelector('input[name="paymentMethod"]:checked');
+    return paymentRadio ? paymentRadio.value : 'bank_transfer';
+  }
+
   function getOrderCalculation() {
     const items = DELIVERY_PRODUCTS.map((prod) => {
       const input = form.querySelector(`.stepper-input[data-product-id="${prod.id}"]`);
@@ -222,13 +230,15 @@ document.addEventListener('DOMContentLoaded', () => {
       };
     });
 
+    const paymentType = getSelectedPaymentType();
     const totalBowls = items.reduce((sum, item) => sum + item.qty, 0);
     const subtotal = items.reduce((sum, item) => sum + item.lineTotal, 0);
-    const boxes = totalBowls > 0 ? Math.max(1, Math.ceil(totalBowls / BOWLS_PER_BOX)) : 0;
+    const boxes = totalBowls > 0 ? Math.ceil(totalBowls / BOWLS_PER_BOX) : 0;
     const shippingFee = boxes * SHIPPING_FEE_PER_BOX;
-    const grandTotal = subtotal + shippingFee;
+    const codFee = paymentType === 'cod' ? COD_FEE : 0;
+    const grandTotal = subtotal + shippingFee + codFee;
 
-    return { items, totalBowls, subtotal, boxes, shippingFee, grandTotal };
+    return { items, totalBowls, subtotal, boxes, shippingFee, paymentType, codFee, grandTotal };
   }
 
   function updateSummaryUI() {
@@ -237,6 +247,10 @@ document.addEventListener('DOMContentLoaded', () => {
     subtotalEl.textContent = formatTWD(calc.subtotal);
     shippingLabelEl.textContent = `黑貓低溫冷藏運費（${calc.boxes} 箱 × $${SHIPPING_FEE_PER_BOX}）`;
     shippingFeeEl.textContent = formatTWD(calc.shippingFee);
+    if (codRowEl && codFeeEl) {
+      codRowEl.hidden = calc.codFee === 0;
+      codFeeEl.textContent = formatTWD(calc.codFee);
+    }
     grandTotalEl.textContent = formatTWD(calc.grandTotal);
 
     if (calc.totalBowls === 0) {
@@ -253,7 +267,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (mobileBarCountEl && mobileBarTotalEl) {
-      mobileBarCountEl.textContent = calc.totalBowls > 0 ? `已選 ${calc.totalBowls} 碗（含運）` : '黑貓低溫冷藏宅配';
+      mobileBarCountEl.textContent =
+        calc.totalBowls > 0
+          ? calc.codFee > 0
+            ? `已選 ${calc.totalBowls} 碗（含運與代收）`
+            : `已選 ${calc.totalBowls} 碗（含運）`
+          : '黑貓低溫冷藏宅配';
       mobileBarTotalEl.textContent = calc.totalBowls > 0 ? formatTWD(calc.grandTotal) : 'NT$ 40 起 / 碗';
     }
   }
@@ -283,6 +302,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       updateSummaryUI();
     });
+  });
+
+  // Payment method change updates COD fee & total live
+  form.querySelectorAll('input[name="paymentMethod"]').forEach((radio) => {
+    radio.addEventListener('change', updateSummaryUI);
   });
 
   // Quick-add buttons on Section 05 Product Cards
@@ -319,7 +343,6 @@ document.addEventListener('DOMContentLoaded', () => {
       .map((item) => `・${item.name} × ${item.qty} 碗（${formatTWD(item.lineTotal)}）`)
       .join('\n');
 
-    const saucesText = payload.sauces.length > 0 ? payload.sauces.join('、') : '不需附醬（原味）';
     const notesText = payload.notes ? payload.notes : '無';
 
     const lines = [
@@ -328,10 +351,16 @@ document.addEventListener('DOMContentLoaded', () => {
       '--------------------',
       '訂購品項：',
       itemLines,
-      `醬料偏好：${saucesText}`,
       '--------------------',
       `碗粿小計：${formatTWD(payload.pricing.subtotal)}`,
-      `黑貓低溫冷藏運費（${payload.pricing.boxes} 箱 × $${SHIPPING_FEE_PER_BOX}）：${formatTWD(payload.pricing.shippingFee)}`,
+      `黑貓低溫冷藏運費（${payload.pricing.boxes} 箱 × $${SHIPPING_FEE_PER_BOX}）：${formatTWD(payload.pricing.shippingFee)}`
+    ];
+
+    if (payload.pricing.codFee > 0) {
+      lines.push(`貨到付款手續費：${formatTWD(payload.pricing.codFee)}`);
+    }
+
+    lines.push(
       `預估總金額：${formatTWD(payload.pricing.grandTotal)}`,
       `付款方式：${payload.paymentMethod}`,
       '--------------------',
@@ -339,7 +368,7 @@ document.addEventListener('DOMContentLoaded', () => {
       `聯絡電話：${payload.recipient.phone}`,
       `冷藏配送地址：${payload.recipient.address}`,
       `備註：${notesText}`
-    ];
+    );
 
     if (payload.paymentType === 'bank_transfer') {
       lines.push(
@@ -455,10 +484,11 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const sauces = Array.from(form.querySelectorAll('input[name="sauce"]:checked')).map((el) => el.value);
-    const paymentRadio = form.querySelector('input[name="paymentMethod"]:checked');
-    const paymentType = paymentRadio ? paymentRadio.value : 'bank_transfer';
-    const paymentMethod = paymentType === 'bank_transfer' ? '銀行匯款（先匯款後出貨）' : '黑貓冷藏貨到付款';
+    const paymentType = calc.paymentType;
+    const paymentMethod =
+      paymentType === 'bank_transfer'
+        ? '銀行匯款（先匯款後出貨）'
+        : '黑貓冷藏貨到付款（另加收代收手續費 NT$ 60）';
 
     const orderId = generateOrderId();
     const payload = {
@@ -466,7 +496,6 @@ document.addEventListener('DOMContentLoaded', () => {
       createdAt: new Date().toISOString(),
       items: calc.items.filter((item) => item.qty > 0),
       totalBowls: calc.totalBowls,
-      sauces,
       recipient: {
         name: recipientName,
         phone: recipientPhone,
@@ -480,6 +509,7 @@ document.addEventListener('DOMContentLoaded', () => {
         boxes: calc.boxes,
         shippingFeePerBox: SHIPPING_FEE_PER_BOX,
         shippingFee: calc.shippingFee,
+        codFee: calc.codFee,
         grandTotal: calc.grandTotal
       }
     };

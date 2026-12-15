@@ -163,8 +163,8 @@
         <div class="story-lead">
           <div class="photo-slot photo-slot--story">
             <img
-              src="../assets/images/miricecake/grandma-hero.webp"
-              alt="麻豆圓環邊經營三十餘年的阿嬤阿嬌姨手捧現炊碗粿與家傳五代手藝"
+              src="../assets/images/miricecake/story-exhibition.webp"
+              alt="南方米造臺南美食展現場熱絡品嚐碗粿盛況"
               class="photo-slot__img photo-slot__img--portrait"
               loading="lazy"
             />
@@ -174,8 +174,8 @@
                   <path d="M12 21c4.5-3.2 8-6.7 8-11a5 5 0 0 0-8-4 5 5 0 0 0-8 4c0 4.3 3.5 7.8 8 11Z" />
                 </svg>
               </div>
-              <span class="photo-slot__label">阿嬌姨與祖孫傳承紀實</span>
-              <span class="photo-slot__hint">assets/images/miricecake/grandma-hero.webp</span>
+              <span class="photo-slot__label">臺南美食展・現場品嚐盛況</span>
+              <span class="photo-slot__hint">assets/images/miricecake/story-exhibition.webp</span>
             </div>
           </div>
 
@@ -455,28 +455,9 @@
               <div id="error-qty" class="field-error" role="alert">請至少選擇 1 碗碗粿。</div>
             </div>
 
-            <!-- 2. Sauce Preference -->
+            <!-- 2. Recipient Info -->
             <div class="form-group">
-              <span class="form-label-heading">2. 醬料偏好（可複選）</span>
-              <div class="check-grid">
-                <label class="choice-pill">
-                  <input type="checkbox" name="sauce" value="原味醬油膏" checked />
-                  <span>原味醬油膏</span>
-                </label>
-                <label class="choice-pill">
-                  <input type="checkbox" name="sauce" value="蒜味醬油膏" />
-                  <span>蒜味醬油膏</span>
-                </label>
-                <label class="choice-pill">
-                  <input type="checkbox" name="sauce" value="附辣椒醬" />
-                  <span>附辣椒醬</span>
-                </label>
-              </div>
-            </div>
-
-            <!-- 3. Recipient Info -->
-            <div class="form-group">
-              <span class="form-label-heading">3. 收件人資訊<span class="required-mark">*</span></span>
+              <span class="form-label-heading">2. 收件人資訊<span class="required-mark">*</span></span>
               <div class="field-grid field-grid--two" style="margin-bottom: 16px;">
                 <div class="field">
                   <label for="recipient-name">收件人姓名<span class="required-mark">*</span></label>
@@ -522,9 +503,9 @@
               </div>
             </div>
 
-            <!-- 5. Payment Method -->
+            <!-- 3. Payment Method -->
             <div class="form-group">
-              <span class="form-label-heading">4. 付款方式<span class="required-mark">*</span></span>
+              <span class="form-label-heading">3. 付款方式<span class="required-mark">*</span></span>
               <div class="radio-grid">
                 <label class="choice-pill">
                   <input type="radio" name="paymentMethod" value="bank_transfer" checked />
@@ -532,14 +513,14 @@
                 </label>
                 <label class="choice-pill">
                   <input type="radio" name="paymentMethod" value="cod" />
-                  <span>黑貓冷藏貨到付款</span>
+                  <span>黑貓冷藏貨到付款（另加收代收手續費 NT$ 60）</span>
                 </label>
               </div>
             </div>
 
-            <!-- 6. Order Notes -->
+            <!-- 4. Order Notes -->
             <div class="form-group">
-              <label for="order-notes" class="form-label-heading">5. 訂單備註（選填）</label>
+              <label for="order-notes" class="form-label-heading">4. 訂單備註（選填）</label>
               <textarea
                 id="order-notes"
                 name="orderNotes"
@@ -561,6 +542,10 @@
                 <span id="summary-shipping-label">黑貓低溫冷藏運費（0 箱 × $290）</span>
                 <strong id="summary-shipping-fee">NT$ 0</strong>
               </div>
+              <div id="summary-cod-row" class="summary-row" hidden>
+                <span>貨到付款手續費</span>
+                <strong id="summary-cod-fee">NT$ 60</strong>
+              </div>
               <div class="summary-divider" aria-hidden="true"></div>
               <div class="summary-total">
                 <span>預估總金額</span>
@@ -569,7 +554,7 @@
             </div>
 
             <div id="summary-box-tip" class="box-tip">
-              每箱最多可裝 20 碗（黑貓低溫冷藏運費每箱 NT$ 290），請先選擇碗粿數量。
+              每箱最多可裝 32 碗（黑貓低溫冷藏運費每箱 NT$ 290），請先選擇碗粿數量。
             </div>
 
             <div id="form-global-error" class="form-global-error" role="alert"></div>
