@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 2400);
   }
 
-  // Graceful photo slot loading: show real image only when asset exists
+  // Graceful photo slot loading: always attach load listener (safe for loading="lazy")
   document.querySelectorAll('.photo-slot__img').forEach((img) => {
     const slot = img.closest('.photo-slot');
     if (!slot) return;
@@ -187,13 +187,12 @@ document.addEventListener('DOMContentLoaded', () => {
         slot.classList.add('is-loaded');
       }
     };
-    if (img.complete) {
+    img.addEventListener('load', markLoaded);
+    img.addEventListener('error', () => {
+      slot.classList.remove('is-loaded');
+    });
+    if (img.complete && img.naturalWidth > 0) {
       markLoaded();
-    } else {
-      img.addEventListener('load', markLoaded);
-      img.addEventListener('error', () => {
-        slot.classList.remove('is-loaded');
-      });
     }
   });
 
