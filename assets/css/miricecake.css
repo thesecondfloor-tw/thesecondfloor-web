@@ -364,6 +364,11 @@ textarea {
   z-index: 2;
 }
 
+.photo-slot__img--portrait {
+  object-fit: cover;
+  object-position: center 20%;
+}
+
 .photo-slot.is-loaded .photo-slot__img {
   opacity: 1;
 }
