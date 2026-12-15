@@ -93,12 +93,12 @@
     const coInput = document.getElementById('searchCheckout');
     const searchBtn = document.getElementById('searchSubmitBtn');
     const noticeBox = document.getElementById('heroSearchNotice');
+    const roomsNoticeBox = document.getElementById('roomsSearchNotice');
     const roomsBanner = document.getElementById('roomsAvailabilityBanner');
     const summaryBar = document.getElementById('selectionSummaryBar');
     const summaryRoomsEl = document.getElementById('selectionSummaryRooms');
     const summaryTotalEl = document.getElementById('selectionSummaryTotal');
     const proceedBtn = document.getElementById('proceedCheckoutBtn');
-    const mobileSearchBtn = document.getElementById('mobileCheckAvailBtn');
 
     const todayStr = taipeiTodayStr();
     const minCheckIn = addDays(todayStr, 1);
@@ -115,20 +115,20 @@
       });
     }
 
-    if (mobileSearchBtn) {
-      mobileSearchBtn.addEventListener('click', () => {
+    document.querySelectorAll('[data-scroll-search]').forEach((btn) => {
+      btn.addEventListener('click', () => {
         searchForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
         if (ciInput) setTimeout(() => ciInput.focus(), 350);
       });
-    }
+    });
 
     let latestAvailability = null;
     const selectedRooms = new Set();
 
-    function showNotice(kind, message, showLineBtn) {
-      if (!noticeBox) return;
-      noticeBox.textContent = '';
-      noticeBox.classList.remove('hidden');
+    function renderNoticeInto(targetEl, message, showLineBtn) {
+      if (!targetEl) return;
+      targetEl.textContent = '';
+      targetEl.classList.remove('hidden');
 
       const wrap = document.createElement('div');
       wrap.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-3';
@@ -148,14 +148,21 @@
         lineA.textContent = isEn ? `Message LINE ${LINE_ID}` : `聯繫官方 LINE ${LINE_ID}`;
         wrap.appendChild(lineA);
       }
-      noticeBox.appendChild(wrap);
+      targetEl.appendChild(wrap);
+    }
+
+    function showNotice(kind, message, showLineBtn) {
+      renderNoticeInto(noticeBox, message, showLineBtn);
+      renderNoticeInto(roomsNoticeBox, message, showLineBtn);
     }
 
     function hideNotice() {
-      if (noticeBox) {
-        noticeBox.classList.add('hidden');
-        noticeBox.textContent = '';
-      }
+      [noticeBox, roomsNoticeBox].forEach((el) => {
+        if (el) {
+          el.classList.add('hidden');
+          el.textContent = '';
+        }
+      });
     }
 
     function updateSummaryBar() {
@@ -188,8 +195,15 @@
         const info = byCode[code];
         const statusEl = card.querySelector('[data-room-status]');
         const priceEl = card.querySelector('[data-room-price]');
+        const extraBedEl = card.querySelector('[data-room-extrabed]');
         const btn = card.querySelector('[data-select-room]');
         if (!info || !btn) return;
+
+        if (extraBedEl) {
+          extraBedEl.textContent = info.extra_bed_allowed
+            ? (isEn ? '1–2 Guests · +1 Extra Bed' : '標準 1–2 人・可加 1 床')
+            : (isEn ? '1–2 Guests Only' : '限住 1–2 人');
+        }
 
         const isSelected = selectedRooms.has(code);
         if (priceEl) {
@@ -246,14 +260,118 @@
       updateSummaryBar();
     }
 
-    document.querySelectorAll('[data-select-room]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (!latestAvailability) {
-          // Trigger availability check first if user clicked a room before searching.
-          searchForm.dispatchEvent(new Event('submit', { cancelable: true }));
+    async function runAvailabilitySearch(options) {
+      const opts = options || {};
+      const scrollToRooms = opts.scrollToRooms !== false;
+      const autoSelectRoom = opts.autoSelectRoom || null;
+      const triggerBtn = opts.triggerBtn || null;
+      hideNotice();
+
+      const ci = (ciInput && ciInput.value) || '';
+      const co = (coInput && coInput.value) || '';
+      if (!ci || !co || co <= ci) {
+        showNotice(
+          'error',
+          isEn ? 'Please choose a valid check-in and check-out date.' : '請選擇有效的入住與退房日期（退房日需晚於入住日）。',
+          false
+        );
+        return;
+      }
+
+      if (ci < minCheckIn) {
+        showNotice(
+          'line',
+          isEn
+            ? `For same-day check-in or immediate availability, please message our official LINE ${LINE_ID}.`
+            : `當日入住或即時房況確認，請直接聯繫官方 LINE ${LINE_ID} 由管家為您協助。`,
+          true
+        );
+        return;
+      }
+
+      if (searchBtn) {
+        searchBtn.disabled = true;
+        searchBtn.dataset.origText = searchBtn.dataset.origText || searchBtn.textContent;
+        searchBtn.textContent = isEn ? 'Checking...' : '查詢中...';
+      }
+      if (triggerBtn) {
+        triggerBtn.disabled = true;
+        triggerBtn.dataset.origText = triggerBtn.dataset.origText || triggerBtn.textContent;
+        triggerBtn.textContent = isEn ? 'Checking...' : '查詢中...';
+      }
+
+      try {
+        const qs = new URLSearchParams({ check_in: ci, check_out: co });
+        const resp = await fetch(apiUrl(`/api/public/availability?${qs.toString()}`), {
+          method: 'GET',
+          headers: { Accept: 'application/json' },
+        });
+        const contentType = (resp.headers.get('content-type') || '').toLowerCase();
+        if (!contentType.includes('application/json')) {
+          throw new Error('non_json_response');
+        }
+        const data = await resp.json();
+
+        if (!resp.ok) {
+          const detail = typeof data.detail === 'string' ? data.detail : (isEn ? 'Unable to load availability.' : '無法查詢空房，請稍後再試。');
+          showNotice('error', detail, true);
           return;
         }
+
+        if (data.status === 'same_day_line_required') {
+          showNotice('line', isEn ? data.message_en : data.message_zh, true);
+          return;
+        }
+
+        latestAvailability = data;
+        selectedRooms.clear();
+
+        if (autoSelectRoom && Array.isArray(data.rooms)) {
+          const matched = data.rooms.find((r) => r.room_code === autoSelectRoom && r.available && r.total_price_twd !== null);
+          if (matched) selectedRooms.add(autoSelectRoom);
+        }
+
+        if (roomsBanner) {
+          roomsBanner.classList.remove('hidden');
+          roomsBanner.textContent = isEn
+            ? `Showing live direct rates for ${data.check_in} → ${data.check_out} (${data.nights} night(s)) · ${data.available_count} of 3 rooms available`
+            : `即時直訂房況：${data.check_in} ～ ${data.check_out}（共 ${data.nights} 晚）｜目前可訂 ${data.available_count} / 3 間`;
+        }
+
+        renderRoomStates();
+        if (scrollToRooms) {
+          const roomsSection = document.getElementById('rooms');
+          if (roomsSection) {
+            roomsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      } catch {
+        showNotice(
+          'error',
+          isEn
+            ? `Live availability service is temporarily unreachable. Please message our official LINE ${LINE_ID} for instant confirmation.`
+            : `即時訂房 API 暫時無法連線，請直接聯繫官方 LINE ${LINE_ID} 由管家為您即時確認空房。`,
+          true
+        );
+      } finally {
+        if (searchBtn) {
+          searchBtn.disabled = false;
+          if (searchBtn.dataset.origText) searchBtn.textContent = searchBtn.dataset.origText;
+        }
+        if (triggerBtn && !latestAvailability) {
+          triggerBtn.disabled = false;
+          if (triggerBtn.dataset.origText) triggerBtn.textContent = triggerBtn.dataset.origText;
+        }
+      }
+    }
+
+    document.querySelectorAll('[data-select-room]').forEach((btn) => {
+      btn.addEventListener('click', () => {
         const code = btn.dataset.selectRoom;
+        if (!latestAvailability) {
+          runAvailabilitySearch({ scrollToRooms: false, autoSelectRoom: code, triggerBtn: btn });
+          return;
+        }
         if (selectedRooms.has(code)) {
           selectedRooms.delete(code);
         } else {
@@ -289,86 +407,9 @@
       });
     }
 
-    searchForm.addEventListener('submit', async (e) => {
+    searchForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      hideNotice();
-
-      const ci = (ciInput && ciInput.value) || '';
-      const co = (coInput && coInput.value) || '';
-      if (!ci || !co || co <= ci) {
-        showNotice(
-          'error',
-          isEn ? 'Please choose a valid check-in and check-out date.' : '請選擇有效的入住與退房日期（退房日需晚於入住日）。',
-          false
-        );
-        return;
-      }
-
-      if (ci < minCheckIn) {
-        showNotice(
-          'line',
-          isEn
-            ? `For same-day check-in or immediate availability, please message our official LINE ${LINE_ID}.`
-            : `當日入住或即時房況確認，請直接聯繫官方 LINE ${LINE_ID} 由管家為您協助。`,
-          true
-        );
-        return;
-      }
-
-      if (searchBtn) {
-        searchBtn.disabled = true;
-        searchBtn.dataset.origText = searchBtn.textContent;
-        searchBtn.textContent = isEn ? 'Checking...' : '查詢中...';
-      }
-
-      try {
-        const qs = new URLSearchParams({ check_in: ci, check_out: co });
-        const resp = await fetch(apiUrl(`/api/public/availability?${qs.toString()}`), {
-          method: 'GET',
-          headers: { Accept: 'application/json' },
-        });
-        const data = await resp.json();
-
-        if (!resp.ok) {
-          const detail = typeof data.detail === 'string' ? data.detail : (isEn ? 'Unable to load availability.' : '無法查詢空房，請稍後再試。');
-          showNotice('error', detail, true);
-          return;
-        }
-
-        if (data.status === 'same_day_line_required') {
-          showNotice('line', isEn ? data.message_en : data.message_zh, true);
-          return;
-        }
-
-        latestAvailability = data;
-        selectedRooms.clear();
-
-        if (roomsBanner) {
-          roomsBanner.classList.remove('hidden');
-          roomsBanner.textContent = isEn
-            ? `Showing live direct rates for ${data.check_in} → ${data.check_out} (${data.nights} night(s)) · ${data.available_count} of 3 rooms available`
-            : `即時直訂房況：${data.check_in} ～ ${data.check_out}（共 ${data.nights} 晚）｜目前可訂 ${data.available_count} / 3 間`;
-        }
-
-        renderRoomStates();
-        const roomsSection = document.getElementById('rooms');
-        if (roomsSection) {
-          roomsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      } catch {
-        showNotice(
-          'error',
-          isEn
-            ? `Unable to reach booking server right now. Please message our official LINE ${LINE_ID}.`
-            : `目前暫時無法連線至訂房系統，請直接聯繫官方 LINE ${LINE_ID} 查詢空房。`,
-          true
-        );
-      } finally {
-        if (searchBtn) {
-          searchBtn.disabled = false;
-          if (searchBtn.dataset.origText) searchBtn.textContent = searchBtn.dataset.origText;
-        }
-      }
+      runAvailabilitySearch({ scrollToRooms: true });
     });
   }
 

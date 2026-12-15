@@ -187,9 +187,13 @@
       </nav>
       <div class="flex items-center gap-2 sm:gap-3">
         <a href="/en/" class="px-3 py-1.5 text-xs font-medium rounded-full border border-concrete bg-cardbg hover:bg-stonecard text-charcoal transition-colors" hreflang="en">EN</a>
-        <button type="button" data-open-line data-room="any" class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-charcoal hover:bg-oak text-warmwhite text-xs font-medium tracking-wide transition-colors">
+        <button type="button" data-open-line data-room="any" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-charcoal/25 bg-cardbg hover:bg-stonecard text-charcoal text-xs font-medium transition-colors">
           <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-          <span>LINE 查空房</span>
+          <span>LINE 諮詢</span>
+        </button>
+        <button type="button" data-scroll-search class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-charcoal hover:bg-oak text-warmwhite text-xs font-medium tracking-wide transition-colors">
+          <i data-lucide="calendar-search" class="w-3.5 h-3.5"></i>
+          <span>立即查空房</span>
         </button>
         <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg border border-concrete text-charcoal hover:bg-stonecard transition-colors" aria-label="開啟選單" aria-expanded="false">
           <i data-lucide="menu" class="w-5 h-5"></i>
@@ -290,7 +294,8 @@
         </div>
         <p class="text-xs sm:text-sm text-muted max-w-md leading-relaxed">二樓三間獨立衛浴套房安放夜的靜謐，一樓共享客廳盛裝光影、微風與現煮咖啡香——在動與靜之間，找回旅途最自在的呼吸。</p>
       </div>
-      <div id="roomsAvailabilityBanner" class="hidden mb-6 px-4 py-3 rounded-xl bg-stonecard border border-concrete text-xs sm:text-sm font-medium text-charcoal"></div>
+      <div id="roomsAvailabilityBanner" class="hidden mb-4 px-4 py-3 rounded-xl bg-stonecard border border-concrete text-xs sm:text-sm font-medium text-charcoal"></div>
+      <div id="roomsSearchNotice" class="hidden mb-6 rounded-xl border border-oak/35 bg-stonecard px-4 py-3 text-charcoal" role="status" aria-live="polite"></div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <article data-room-card="R1" class="bg-cardbg rounded-2xl border border-concrete overflow-hidden flex flex-col transition-shadow">
           <div class="room-img-wrap bg-stonecard overflow-hidden">
@@ -309,7 +314,7 @@
                 <span class="px-2.5 py-1 rounded-full bg-stonecard">二樓獨立衛浴</span>
                 <span class="px-2.5 py-1 rounded-full bg-stonecard">兩張單人床</span>
                 <span class="px-2.5 py-1 rounded-full bg-stonecard">獨立陽台</span>
-                <span class="px-2.5 py-1 rounded-full bg-stonecard">標準 1–2 人・可加 1 床</span>
+                <span data-room-extrabed class="px-2.5 py-1 rounded-full bg-stonecard">標準 1–2 人・可加 1 床</span>
               </div>
               <p class="text-xs sm:text-sm text-muted leading-relaxed">明亮通透的雙單人床配置與獨立陽台，適合南科同事同行出差或喜愛各自獨立睡眠空間的旅人。</p>
               <p data-room-price class="hidden text-sm font-semibold text-charcoal pt-1"></p>
@@ -335,7 +340,7 @@
                 <span class="px-2.5 py-1 rounded-full bg-stonecard">二樓獨立衛浴</span>
                 <span class="px-2.5 py-1 rounded-full bg-stonecard">一張雙人床</span>
                 <span class="px-2.5 py-1 rounded-full bg-stonecard">獨立陽台</span>
-                <span class="px-2.5 py-1 rounded-full bg-stonecard">標準 1–2 人・可加 1 床</span>
+                <span data-room-extrabed class="px-2.5 py-1 rounded-full bg-stonecard">標準 1–2 人・可加 1 床</span>
               </div>
               <p class="text-xs sm:text-sm text-muted leading-relaxed">大片落地採光銜接私人陽台，搭配溫潤木質與極簡灰白調性，提供沉穩放鬆的雙人休憩空間。</p>
               <p data-room-price class="hidden text-sm font-semibold text-charcoal pt-1"></p>
@@ -361,7 +366,7 @@
                 <span class="px-2.5 py-1 rounded-full bg-stonecard">二樓獨立衛浴</span>
                 <span class="px-2.5 py-1 rounded-full bg-stonecard">一張雙人床</span>
                 <span class="px-2.5 py-1 rounded-full bg-stonecard">靜謐休憩空間</span>
-                <span class="px-2.5 py-1 rounded-full bg-stonecard">限住 1–2 人</span>
+                <span data-room-extrabed class="px-2.5 py-1 rounded-full bg-stonecard">限住 1–2 人</span>
               </div>
               <p class="text-xs sm:text-sm text-muted leading-relaxed">純粹安靜的雙人房型，柔光清水模主牆與簡潔書桌機能，特別適合單人商務駐點或偏好靜謐睡眠的旅人。</p>
               <p data-room-price class="hidden text-sm font-semibold text-charcoal pt-1"></p>
@@ -504,7 +509,7 @@
         <i data-lucide="message-circle" class="w-4 h-4"></i>
         <span>LINE 諮詢</span>
       </button>
-      <button id="mobileCheckAvailBtn" type="button" class="col-span-3 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-charcoal hover:bg-oak text-warmwhite text-xs font-semibold shadow-sm">
+      <button id="mobileCheckAvailBtn" type="button" data-scroll-search class="col-span-3 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-charcoal hover:bg-oak text-warmwhite text-xs font-semibold shadow-sm">
         <i data-lucide="calendar-search" class="w-4 h-4"></i>
         <span>立即查空房</span>
       </button>
