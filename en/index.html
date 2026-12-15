@@ -187,9 +187,13 @@
       </nav>
       <div class="flex items-center gap-2 sm:gap-3">
         <a href="/" class="px-3 py-1.5 text-xs font-medium rounded-full border border-subtle bg-card hover:bg-secondary text-primary transition-colors" hreflang="zh-Hant">中文</a>
-        <button type="button" data-open-line data-room="any" class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary hover:bg-accent text-bgbase text-xs font-medium tracking-wide transition-colors">
+        <button type="button" data-open-line data-room="any" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-subtle bg-card hover:bg-secondary text-primary text-xs font-medium transition-colors">
           <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-          <span>Check via LINE</span>
+          <span>LINE Inquiry</span>
+        </button>
+        <button type="button" data-scroll-search class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary hover:bg-accent text-bgbase text-xs font-medium tracking-wide transition-colors">
+          <i data-lucide="calendar-search" class="w-3.5 h-3.5"></i>
+          <span>Check Availability</span>
         </button>
         <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg border border-subtle text-primary hover:bg-secondary transition-colors" aria-label="Toggle menu" aria-expanded="false">
           <i data-lucide="menu" class="w-5 h-5"></i>
@@ -290,7 +294,8 @@
         </div>
         <p class="text-xs sm:text-sm text-muted max-w-md leading-relaxed">Three private-bath suites upstairs hold the quiet of the night, while the shared first-floor lounge gathers daylight, breeze, and freshly brewed coffee—finding an effortless rhythm between solitude and warmth.</p>
       </div>
-      <div id="roomsAvailabilityBanner" class="hidden mb-6 px-4 py-3 rounded-xl bg-secondary border border-subtle text-xs sm:text-sm font-medium text-primary"></div>
+      <div id="roomsAvailabilityBanner" class="hidden mb-4 px-4 py-3 rounded-xl bg-secondary border border-subtle text-xs sm:text-sm font-medium text-primary"></div>
+      <div id="roomsSearchNotice" class="hidden mb-6 rounded-xl border border-accent/40 bg-secondary px-4 py-3 text-primary" role="status" aria-live="polite"></div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <article data-room-card="R1" class="bg-card rounded-2xl border border-subtle overflow-hidden flex flex-col transition-shadow">
           <div class="room-img-wrap bg-secondary overflow-hidden">
@@ -309,7 +314,7 @@
                 <span class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">2F Private Bath</span>
                 <span class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">2 Single Beds</span>
                 <span class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">Private Balcony</span>
-                <span class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">1–2 Guests · +1 Extra Bed</span>
+                <span data-room-extrabed class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">1–2 Guests · +1 Extra Bed</span>
               </div>
               <p class="text-xs sm:text-sm text-muted leading-relaxed">Two separate single beds with a sunlit private balcony—ideal for colleagues on Tainan Science Park business trips or friends who prefer independent beds.</p>
               <p data-room-price class="hidden text-sm font-semibold text-primary pt-1"></p>
@@ -335,7 +340,7 @@
                 <span class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">2F Private Bath</span>
                 <span class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">1 Queen Bed</span>
                 <span class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">Private Balcony</span>
-                <span class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">1–2 Guests · +1 Extra Bed</span>
+                <span data-room-extrabed class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">1–2 Guests · +1 Extra Bed</span>
               </div>
               <p class="text-xs sm:text-sm text-muted leading-relaxed">Expansive daylight opening onto a private balcony, framed in warm oak and minimalist stone tones for a restorative stay.</p>
               <p data-room-price class="hidden text-sm font-semibold text-primary pt-1"></p>
@@ -361,7 +366,7 @@
                 <span class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">2F Private Bath</span>
                 <span class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">1 King Bed</span>
                 <span class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">Quiet Retreat</span>
-                <span class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">1–2 Guests Only</span>
+                <span data-room-extrabed class="px-2.5 py-1 rounded-full bg-secondary border border-subtle">1–2 Guests Only</span>
               </div>
               <p class="text-xs sm:text-sm text-muted leading-relaxed">A serene, clutter-free double room with soft architectural lighting and workspace—tailored for solo business travelers and quiet stays.</p>
               <p data-room-price class="hidden text-sm font-semibold text-primary pt-1"></p>
@@ -504,7 +509,7 @@
         <i data-lucide="message-circle" class="w-4 h-4"></i>
         <span>LINE Inquiry</span>
       </button>
-      <button id="mobileCheckAvailBtn" type="button" class="col-span-3 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-primary hover:bg-accent text-bgbase text-xs font-semibold shadow-sm">
+      <button id="mobileCheckAvailBtn" type="button" data-scroll-search class="col-span-3 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-primary hover:bg-accent text-bgbase text-xs font-semibold shadow-sm">
         <i data-lucide="calendar-search" class="w-4 h-4"></i>
         <span>Check Availability</span>
       </button>
