@@ -12,7 +12,16 @@
   const STORAGE_PENDING_KEY = 'tsf_pending_booking';
 
   function buildLineDeepLink(message) {
+    if (window.TSFLineHelper) return window.TSFLineHelper.buildLineWebUrl(message);
     return `${LINE_URL}?${encodeURIComponent(message)}`;
+  }
+
+  function triggerLineAction(event, message, hintEl) {
+    if (window.TSFLineHelper) {
+      window.TSFLineHelper.handleLineButtonClick(event, message, hintEl);
+      return;
+    }
+    copyText(message, isEn ? 'Message copied' : '已自動複製訊息');
   }
 
   function isBookingFinalized(status) {
@@ -303,11 +312,13 @@
           ? `Hello The Second Floor, inquiring from the official website:\n・Preferred Room: ${roomText}\n・Check-in / Check-out: ${ciVal} ～ ${coVal}\n・Guests: 2`
           : `您好，從貳樓居官網詢問：\n・偏好房型：${roomText}\n・入住／退房：${ciVal} ～ ${coVal}\n・入住人數：2 位`;
         lineA.href = buildLineDeepLink(msg);
+        lineA.dataset.lineMessage = msg;
         lineA.target = '_blank';
         lineA.rel = 'noopener noreferrer';
         lineA.className =
           'shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-linegreen hover:bg-linegreenhover text-white text-xs font-semibold transition-colors';
         lineA.textContent = isEn ? `Message LINE ${LINE_ID}` : `聯繫官方 LINE ${LINE_ID}`;
+        lineA.addEventListener('click', (ev) => triggerLineAction(ev, lineA.dataset.lineMessage || msg, null));
         wrap.appendChild(lineA);
       }
       noticeBox.appendChild(wrap);
@@ -568,6 +579,7 @@
     const errorBox = document.getElementById('checkoutError');
     const submitBtn = document.getElementById('checkoutSubmitBtn');
     const checkoutLineBtn = document.getElementById('checkoutLineBtn');
+    const checkoutLineHint = document.getElementById('checkoutLineCopyHint');
     const guestNameInput = document.getElementById('guestName');
     const guestPhoneInput = document.getElementById('guestPhone');
 
@@ -594,12 +606,20 @@
           ];
       if (gName) lines.push(isEn ? `・Contact Name: ${gName}` : `・聯絡姓名：${gName}`);
       if (gPhone) lines.push(isEn ? `・Contact Phone: ${gPhone}` : `・聯絡電話：${gPhone}`);
-      checkoutLineBtn.href = buildLineDeepLink(lines.join('\n'));
+      const msg = lines.join('\n');
+      checkoutLineBtn.href = buildLineDeepLink(msg);
+      checkoutLineBtn.dataset.lineMessage = msg;
     }
 
     updateCheckoutLineLink();
     if (guestNameInput) guestNameInput.addEventListener('input', updateCheckoutLineLink);
     if (guestPhoneInput) guestPhoneInput.addEventListener('input', updateCheckoutLineLink);
+    if (checkoutLineBtn) {
+      checkoutLineBtn.addEventListener('click', (ev) => {
+        updateCheckoutLineLink();
+        triggerLineAction(ev, checkoutLineBtn.dataset.lineMessage || '', checkoutLineHint);
+      });
+    }
 
     function setCheckoutError(msg) {
       if (!errorBox) return;
@@ -809,8 +829,16 @@
     const reportStatusEl = document.getElementById('paymentReportStatus');
     const reportSubmitBtn = document.getElementById('paymentReportSubmitBtn');
     const payLineBtn = document.getElementById('payLineBtn');
+    const payLineHint = document.getElementById('payLineCopyHint');
 
     let bookingData = null;
+
+    if (payLineBtn) {
+      payLineBtn.addEventListener('click', (ev) => {
+        if (bookingData) updatePayLineLink(bookingData);
+        triggerLineAction(ev, payLineBtn.dataset.lineMessage || '', payLineHint);
+      });
+    }
 
     function updatePayLineLink(data, explicitDigits) {
       if (!payLineBtn || !data) return;
@@ -853,7 +881,9 @@
           );
         }
       }
-      payLineBtn.href = buildLineDeepLink(lines.join('\n'));
+      const msg = lines.join('\n');
+      payLineBtn.href = buildLineDeepLink(msg);
+      payLineBtn.dataset.lineMessage = msg;
     }
 
     function startCountdown(isoDeadline) {
