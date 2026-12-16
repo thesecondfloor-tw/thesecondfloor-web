@@ -33,6 +33,99 @@
     toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2200);
   }
 
+  // Shared LINE Deep Link + Clipboard Dual-Fallback Helper (iOS/Android native scheme + desktop web)
+  const LINE_WEB_BASE = 'https://line.me/R/oaMessage/%40tgg6256b/';
+  const LINE_NATIVE_BASE = 'line://oaMessage/%40tgg6256b/';
+  const LINE_COPY_HINT_TEXT = isEn
+    ? 'Message copied! If the LINE input box is empty after opening, simply tap and Paste to send.'
+    : '已自動複製訂單訊息，開啟 LINE 後若未自動帶入，請在輸入框長按「貼上」即可送出。';
+
+  function isMobileDevice() {
+    return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
+  }
+
+  function buildLineWebUrl(message) {
+    return `${LINE_WEB_BASE}?${encodeURIComponent(message)}`;
+  }
+
+  function buildLineNativeUrl(message) {
+    return `${LINE_NATIVE_BASE}?${encodeURIComponent(message)}`;
+  }
+
+  function copyMessageToClipboard(message) {
+    if (!message) return;
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(message).catch(() => {
+        fallbackCopyText(message);
+      });
+    } else {
+      fallbackCopyText(message);
+    }
+  }
+
+  function fallbackCopyText(message) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = message;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch {
+      // ignore
+    }
+  }
+
+  function handleLineButtonClick(event, message, hintEl) {
+    const text = String(message || '').trim();
+    if (!text) return;
+    copyMessageToClipboard(text);
+    if (hintEl) {
+      hintEl.textContent = LINE_COPY_HINT_TEXT;
+      hintEl.classList.remove('hidden');
+    }
+    showToast(isEn ? 'Message copied — opening LINE' : '已自動複製訊息，正在開啟 LINE');
+
+    if (isMobileDevice()) {
+      event.preventDefault();
+      const webUrl = buildLineWebUrl(text);
+      const nativeUrl = buildLineNativeUrl(text);
+      let cancelled = false;
+      const cleanup = () => {
+        cancelled = true;
+        clearTimeout(timer);
+        document.removeEventListener('visibilitychange', onVisibility);
+        window.removeEventListener('pagehide', cleanup);
+      };
+      const onVisibility = () => {
+        if (document.visibilityState === 'hidden') cleanup();
+      };
+      document.addEventListener('visibilitychange', onVisibility);
+      window.addEventListener('pagehide', cleanup);
+      const timer = setTimeout(() => {
+        document.removeEventListener('visibilitychange', onVisibility);
+        window.removeEventListener('pagehide', cleanup);
+        if (!cancelled && document.visibilityState !== 'hidden') {
+          window.location.href = webUrl;
+        }
+      }, 1200);
+      window.location.href = nativeUrl;
+    }
+  }
+
+  window.TSFLineHelper = {
+    isMobileDevice,
+    buildLineWebUrl,
+    buildLineNativeUrl,
+    copyMessageToClipboard,
+    handleLineButtonClick,
+    hintText: LINE_COPY_HINT_TEXT,
+  };
+
   // LINE Direct Inquiry Modal
   const lineModal = document.getElementById('lineModal');
   const inqRoom = document.getElementById('inqRoom');
@@ -112,7 +205,16 @@
       : `您好，從貳樓居官網詢問：\n・偏好房型：${roomLabel}\n・入住／退房：${ci} ～ ${co}\n・入住人數：${guestCount} 位`;
 
     inqPreview.value = msg;
-    openLineLink.href = `https://line.me/R/oaMessage/%40tgg6256b/?${encodeURIComponent(msg)}`;
+    openLineLink.href = buildLineWebUrl(msg);
+    openLineLink.dataset.lineMessage = msg;
+  }
+
+  if (openLineLink) {
+    const modalHintEl = document.getElementById('openLineCopyHint');
+    openLineLink.addEventListener('click', (e) => {
+      const msg = openLineLink.dataset.lineMessage || (inqPreview && inqPreview.value) || '';
+      handleLineButtonClick(e, msg, modalHintEl);
+    });
   }
 
   function openModal(presetRoom) {
