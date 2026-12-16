@@ -46,14 +46,38 @@
 
   let guests = 2;
 
+  function taipeiTomorrowDates() {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Taipei',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).formatToParts(new Date());
+    const map = {};
+    parts.forEach((p) => { map[p.type] = p.value; });
+    const base = new Date(Date.UTC(Number(map.year), Number(map.month) - 1, Number(map.day)));
+    const fmt = (delta) => {
+      const dt = new Date(base.getTime() + delta * 86400000);
+      return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
+    };
+    return { tomorrow: fmt(1), dayAfter: fmt(2) };
+  }
+
   function setDefaultDates() {
     if (!inqCheckin || !inqCheckout) return;
-    const today = new Date();
-    const d1 = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
-    const d2 = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 2);
-    const fmt = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    if (!inqCheckin.value) inqCheckin.value = fmt(d1);
-    if (!inqCheckout.value) inqCheckout.value = fmt(d2);
+    const { tomorrow, dayAfter } = taipeiTomorrowDates();
+    const heroCi = document.getElementById('searchCheckin');
+    const heroCo = document.getElementById('searchCheckout');
+    if (heroCi && heroCi.value) {
+      inqCheckin.value = heroCi.value;
+    } else if (!inqCheckin.value) {
+      inqCheckin.value = tomorrow;
+    }
+    if (heroCo && heroCo.value) {
+      inqCheckout.value = heroCo.value;
+    } else if (!inqCheckout.value) {
+      inqCheckout.value = dayAfter;
+    }
   }
 
   function renderGuestButtons() {
@@ -74,23 +98,34 @@
 
   function updateInquiryPreview() {
     if (!inqPreview || !openLineLink) return;
-    const roomLabel = inqRoom ? inqRoom.options[inqRoom.selectedIndex].text : '';
-    const ci = inqCheckin && inqCheckin.value ? inqCheckin.value : (isEn ? 'TBD' : '未定');
-    const co = inqCheckout && inqCheckout.value ? inqCheckout.value : (isEn ? 'TBD' : '未定');
+    const { tomorrow, dayAfter } = taipeiTomorrowDates();
+    const rawRoomVal = inqRoom ? inqRoom.value : 'any';
+    const roomLabel = (!inqRoom || rawRoomVal === 'any')
+      ? (isEn ? 'Not specified' : '尚未指定')
+      : inqRoom.options[inqRoom.selectedIndex].text;
+    const ci = (inqCheckin && inqCheckin.value) ? inqCheckin.value : tomorrow;
+    const co = (inqCheckout && inqCheckout.value) ? inqCheckout.value : dayAfter;
+    const guestCount = guests || 2;
 
     const msg = isEn
-      ? `Hello The Second Floor, I'd like to check availability & direct rates:\n• Room: ${roomLabel}\n• Dates: ${ci} to ${co}\n• Guests: ${guests}`
-      : `您好，想詢問貳樓居空房與直訂房價：\n・偏好房型：${roomLabel}\n・入住／退房：${ci} ～ ${co}\n・入住人數：${guests} 位`;
+      ? `Hello The Second Floor, inquiring from the official website:\n・Preferred Room: ${roomLabel}\n・Check-in / Check-out: ${ci} ～ ${co}\n・Guests: ${guestCount}`
+      : `您好，從貳樓居官網詢問：\n・偏好房型：${roomLabel}\n・入住／退房：${ci} ～ ${co}\n・入住人數：${guestCount} 位`;
 
     inqPreview.value = msg;
-    openLineLink.href = `https://line.me/R/oaMessage/@tgg6256b/?${encodeURIComponent(msg)}`;
+    openLineLink.href = `https://line.me/R/oaMessage/%40tgg6256b/?${encodeURIComponent(msg)}`;
   }
 
   function openModal(presetRoom) {
     if (!lineModal) return;
     setDefaultDates();
-    if (inqRoom && presetRoom) {
-      inqRoom.value = presetRoom;
+    if (inqRoom) {
+      if (presetRoom && presetRoom !== 'any') {
+        inqRoom.value = presetRoom;
+      } else if (window.__tsfSelectedRoomPreset) {
+        inqRoom.value = window.__tsfSelectedRoomPreset;
+      } else {
+        inqRoom.value = 'any';
+      }
     }
     renderGuestButtons();
     updateInquiryPreview();

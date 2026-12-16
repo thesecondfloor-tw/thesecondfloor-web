@@ -6,9 +6,76 @@
   const apiMeta = document.querySelector('meta[name="pms-api-base"]');
   const API_BASE = ((apiMeta && apiMeta.content) || window.PMS_API_BASE || '').trim().replace(/\/+$/, '');
   const LINE_ID = '@tgg6256b';
-  const LINE_URL = 'https://line.me/R/oaMessage/@tgg6256b/';
+  const LINE_URL = 'https://line.me/R/oaMessage/%40tgg6256b/';
   const STORAGE_DRAFT_KEY = 'tsf_booking_draft_v1';
   const STORAGE_BOOKING_PREFIX = 'tsf_booking_result_v1_';
+  const STORAGE_PENDING_KEY = 'tsf_pending_booking';
+
+  function buildLineDeepLink(message) {
+    return `${LINE_URL}?${encodeURIComponent(message)}`;
+  }
+
+  function isBookingFinalized(status) {
+    return status === 'paid' || status === 'confirmed' || status === 'cancelled';
+  }
+
+  function clearPendingBooking() {
+    try {
+      localStorage.removeItem(STORAGE_PENDING_KEY);
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  function readPendingBooking() {
+    try {
+      const raw = localStorage.getItem(STORAGE_PENDING_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object' || !parsed.code) {
+        clearPendingBooking();
+        return null;
+      }
+      if (parsed.expires_at) {
+        const expMs = Date.parse(parsed.expires_at);
+        if (!Number.isNaN(expMs) && Date.now() > expMs) {
+          clearPendingBooking();
+          return null;
+        }
+      }
+      return parsed;
+    } catch {
+      clearPendingBooking();
+      return null;
+    }
+  }
+
+  function savePendingBooking(data) {
+    if (!data || !data.booking_code) return;
+    if (isBookingFinalized(data.status)) {
+      clearPendingBooking();
+      return;
+    }
+    if (data.hold_expires_at) {
+      const expMs = Date.parse(data.hold_expires_at);
+      if (!Number.isNaN(expMs) && Date.now() > expMs) {
+        clearPendingBooking();
+        return;
+      }
+    }
+    const record = {
+      code: String(data.booking_code),
+      checkin: String(data.check_in || ''),
+      checkout: String(data.check_out || ''),
+      amount: String(data.total_amount_twd ?? ''),
+      expires_at: String(data.hold_expires_at || ''),
+    };
+    try {
+      localStorage.setItem(STORAGE_PENDING_KEY, JSON.stringify(record));
+    } catch {
+      // ignore storage quota errors
+    }
+  }
 
   const ROOM_META = {
     R1: {
@@ -85,6 +152,91 @@
   }
 
   // =========================================================================
+  // 0. Pending Booking Top Banner (Homepage & Checkout/Booking Pages)
+  // =========================================================================
+  function initPendingBookingBanner() {
+    if (document.getElementById('bookingPayRoot')) return;
+    const pending = readPendingBooking();
+    if (!pending) return;
+
+    const headerEl = document.querySelector('header');
+    if (!headerEl || !headerEl.parentNode) return;
+
+    const banner = document.createElement('div');
+    banner.id = 'tsfPendingBookingBanner';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', isEn ? 'Pending booking reminder' : '未付款訂房提醒');
+    banner.className = isDark
+      ? 'bg-amber-950/90 border-b border-amber-700/60 text-amber-100'
+      : 'bg-amber-50 border-b border-amber-300 text-amber-950';
+
+    const inner = document.createElement('div');
+    inner.className = 'max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs sm:text-sm';
+
+    const msgEl = document.createElement('p');
+    msgEl.className = 'leading-relaxed';
+    msgEl.textContent = isEn
+      ? `You have a held booking (Check-in: ${pending.checkin}, Code: ${pending.code}). Please complete payment and report your payment digits before the hold expires.`
+      : `您有一筆保留中的訂房（入住日：${pending.checkin}，編號：${pending.code}），請於保留期限內完成付款與後五碼回報。`;
+
+    const actions = document.createElement('div');
+    actions.className = 'flex items-center gap-2 shrink-0';
+
+    const payLink = document.createElement('a');
+    const payPath = isEn ? '/en/booking/pay/' : '/booking/pay/';
+    payLink.href = `${payPath}?code=${encodeURIComponent(pending.code)}`;
+    payLink.className = isDark
+      ? 'inline-flex items-center px-3.5 py-1.5 rounded-full bg-amber-300 hover:bg-amber-200 text-amber-950 text-xs font-semibold transition-colors'
+      : 'inline-flex items-center px-3.5 py-1.5 rounded-full bg-charcoal hover:bg-oak text-warmwhite text-xs font-semibold transition-colors';
+    payLink.textContent = isEn ? 'Proceed to Payment →' : '前往付款 / 回報後五碼 →';
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', isEn ? 'Dismiss reminder' : '關閉提醒');
+    closeBtn.className = isDark
+      ? 'p-1.5 rounded-lg text-amber-200 hover:bg-amber-900/80 transition-colors leading-none text-base font-semibold'
+      : 'p-1.5 rounded-lg text-amber-900 hover:bg-amber-200/70 transition-colors leading-none text-base font-semibold';
+    closeBtn.textContent = '×';
+    closeBtn.addEventListener('click', () => {
+      clearPendingBooking();
+      banner.remove();
+    });
+
+    actions.appendChild(payLink);
+    actions.appendChild(closeBtn);
+    inner.appendChild(msgEl);
+    inner.appendChild(actions);
+    banner.appendChild(inner);
+    headerEl.insertAdjacentElement('afterend', banner);
+
+    // Background lightweight status verification so paid/cancelled orders auto-clear.
+    fetch(apiUrl(`/api/public/bookings/${encodeURIComponent(pending.code)}`), {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+    })
+      .then((resp) => {
+        if (resp.status === 404) {
+          clearPendingBooking();
+          banner.remove();
+          return null;
+        }
+        return resp.ok ? resp.json() : null;
+      })
+      .then((live) => {
+        if (!live) return;
+        if (isBookingFinalized(live.status)) {
+          clearPendingBooking();
+          banner.remove();
+        }
+      })
+      .catch(() => {
+        // Keep banner if offline/unreachable; expiry check still guards locally.
+      });
+  }
+
+  initPendingBookingBanner();
+
+  // =========================================================================
   // 1. Homepage: Availability Search + Multi-Room Selection
   // =========================================================================
   const searchForm = document.getElementById('heroSearchForm');
@@ -140,7 +292,17 @@
 
       if (showLineBtn) {
         const lineA = document.createElement('a');
-        lineA.href = LINE_URL;
+        const ciVal = (ciInput && ciInput.value) || minCheckIn;
+        const coVal = (coInput && coInput.value) || defaultCheckOut;
+        const selectedNames = Array.from(selectedRooms)
+          .map((c) => (ROOM_META[c] ? (isEn ? ROOM_META[c].en : ROOM_META[c].zh) : ''))
+          .filter(Boolean)
+          .join('、');
+        const roomText = selectedNames || (isEn ? 'Not specified' : '尚未指定');
+        const msg = isEn
+          ? `Hello The Second Floor, inquiring from the official website:\n・Preferred Room: ${roomText}\n・Check-in / Check-out: ${ciVal} ～ ${coVal}\n・Guests: 2`
+          : `您好，從貳樓居官網詢問：\n・偏好房型：${roomText}\n・入住／退房：${ciVal} ～ ${coVal}\n・入住人數：2 位`;
+        lineA.href = buildLineDeepLink(msg);
         lineA.target = '_blank';
         lineA.rel = 'noopener noreferrer';
         lineA.className =
@@ -258,6 +420,9 @@
         }
       });
       updateSummaryBar();
+      const presetMap = { R1: 'twin', R2: 'deluxe', R3: 'double' };
+      const pickedArr = Array.from(selectedRooms);
+      window.__tsfSelectedRoomPreset = pickedArr.length === 1 ? (presetMap[pickedArr[0]] || 'any') : 'any';
     }
 
     async function runAvailabilitySearch(options) {
@@ -443,6 +608,39 @@
     const termsCheckbox = document.getElementById('termsAccepted');
     const errorBox = document.getElementById('checkoutError');
     const submitBtn = document.getElementById('checkoutSubmitBtn');
+    const checkoutLineBtn = document.getElementById('checkoutLineBtn');
+    const guestNameInput = document.getElementById('guestName');
+    const guestPhoneInput = document.getElementById('guestPhone');
+
+    function updateCheckoutLineLink() {
+      if (!checkoutLineBtn) return;
+      const roomNames = roomCodes
+        .map((c) => (ROOM_META[c] ? (isEn ? ROOM_META[c].en : ROOM_META[c].zh) : ''))
+        .filter(Boolean)
+        .join('、');
+      const gName = (guestNameInput && guestNameInput.value || '').trim();
+      const gPhone = (guestPhoneInput && guestPhoneInput.value || '').trim();
+      const lines = isEn
+        ? [
+            'Hello The Second Floor, inquiring from the booking page:',
+            `・Preferred Room: ${roomNames || 'Not specified'}`,
+            `・Check-in / Check-out: ${checkIn || 'TBD'} ～ ${checkOut || 'TBD'}`,
+            '・Guests: 2',
+          ]
+        : [
+            '您好，從貳樓居官網預訂頁詢問：',
+            `・偏好房型：${roomNames || '尚未指定'}`,
+            `・入住／退房：${checkIn || '尚未選擇'} ～ ${checkOut || '尚未選擇'}`,
+            '・入住人數：2 位',
+          ];
+      if (gName) lines.push(isEn ? `・Contact Name: ${gName}` : `・聯絡姓名：${gName}`);
+      if (gPhone) lines.push(isEn ? `・Contact Phone: ${gPhone}` : `・聯絡電話：${gPhone}`);
+      checkoutLineBtn.href = buildLineDeepLink(lines.join('\n'));
+    }
+
+    updateCheckoutLineLink();
+    if (guestNameInput) guestNameInput.addEventListener('input', updateCheckoutLineLink);
+    if (guestPhoneInput) guestPhoneInput.addEventListener('input', updateCheckoutLineLink);
 
     function setCheckoutError(msg) {
       if (!errorBox) return;
@@ -610,6 +808,7 @@
         } catch {
           // ignore
         }
+        savePendingBooking(data);
 
         const qs = new URLSearchParams({ code: data.booking_code });
         window.location.href = isEn ? `/en/booking/pay/?${qs.toString()}` : `/booking/pay/?${qs.toString()}`;
@@ -650,8 +849,53 @@
     const digitsLabel = document.getElementById('reportDigitsLabel');
     const reportStatusEl = document.getElementById('paymentReportStatus');
     const reportSubmitBtn = document.getElementById('paymentReportSubmitBtn');
+    const payLineBtn = document.getElementById('payLineBtn');
 
     let bookingData = null;
+
+    function updatePayLineLink(data, explicitDigits) {
+      if (!payLineBtn || !data) return;
+      const roomNames = Array.isArray(data.rooms)
+        ? data.rooms.map((r) => (isEn ? r.name_en : r.name_zh)).filter(Boolean).join('、')
+        : '';
+      const amountNum = data.total_amount_twd !== undefined && data.total_amount_twd !== null
+        ? Number(data.total_amount_twd).toLocaleString('en-US')
+        : '—';
+      const lastDigits = (explicitDigits || data.payment_last_digits || '').trim();
+      const lines = isEn
+        ? [
+            'Hello The Second Floor, here are my website booking details:',
+            `・Booking Code: ${data.booking_code || ''}`,
+            `・Guest Name: ${data.guest_name || ''}`,
+            `・Check-in / Check-out: ${data.check_in || ''} ～ ${data.check_out || ''}`,
+            `・Room(s): ${roomNames || '—'}`,
+            `・Amount Due: NT$ ${amountNum}`,
+          ]
+        : [
+            '您好，我已在官網預訂貳樓居，提供我的訂單資訊：',
+            `・訂單編號：${data.booking_code || ''}`,
+            `・訂房姓名：${data.guest_name || ''}`,
+            `・入住／退房：${data.check_in || ''} ～ ${data.check_out || ''}`,
+            `・預訂房型：${roomNames || '—'}`,
+            `・應付金額：NT$ ${amountNum}`,
+          ];
+      if (lastDigits) {
+        if (isEn) {
+          lines.push(
+            data.payment_method === 'credit_card_easypay'
+              ? `I have completed card payment. Last 4 card digits: ${lastDigits}. Please verify, thank you!`
+              : `I have completed the bank transfer. Last 5 account digits: ${lastDigits}. Please verify, thank you!`
+          );
+        } else {
+          lines.push(
+            data.payment_method === 'credit_card_easypay'
+              ? `我已完成刷卡，卡號後四碼為：${lastDigits}，請協助核帳，謝謝！`
+              : `我已完成轉帳，帳號後五碼為：${lastDigits}，請協助核帳，謝謝！`
+          );
+        }
+      }
+      payLineBtn.href = buildLineDeepLink(lines.join('\n'));
+    }
 
     function startCountdown(isoDeadline) {
       if (!countdownEl || !isoDeadline) return;
@@ -675,6 +919,8 @@
 
     function renderBooking(data) {
       bookingData = data;
+      savePendingBooking(data);
+      updatePayLineLink(data);
       if (bookingCodeEl) bookingCodeEl.textContent = data.booking_code;
       if (stayDatesEl) {
         stayDatesEl.textContent = isEn
@@ -812,6 +1058,9 @@
               ? 'Payment report submitted! Our host will verify your payment and issue your Check-in link.'
               : '已成功送出付款回報！管家核帳確認收款後，將為您開通線上 Check-in 連結。';
           }
+          bookingData.payment_reported = true;
+          bookingData.payment_last_digits = digits;
+          updatePayLineLink(bookingData, digits);
           if (reportSubmitBtn) {
             reportSubmitBtn.textContent = isEn ? 'Submitted ✓' : '已完成回報 ✓';
           }
