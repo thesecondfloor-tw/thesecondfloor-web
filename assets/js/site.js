@@ -189,15 +189,61 @@
     });
   }
 
+  const INQ_ROOM_TO_CODE = { twin: 'R1', deluxe: 'R2', double: 'R3' };
+  const inqPriceCache = {};
+
+  function lookupModalRoomPrice(roomKey, ci, co) {
+    const code = INQ_ROOM_TO_CODE[roomKey];
+    if (!code || !ci || !co) return null;
+    const avail = window.__tsfLatestAvailability;
+    const source = (avail && avail.check_in === ci && avail.check_out === co && Array.isArray(avail.rooms))
+      ? avail
+      : inqPriceCache[`${ci}|${co}`];
+    if (!source || !Array.isArray(source.rooms)) return null;
+    const matched = source.rooms.find((r) => r.room_code === code);
+    if (!matched || matched.total_price_twd === null || matched.total_price_twd === undefined) return null;
+    const num = Number(matched.total_price_twd);
+    return Number.isNaN(num) || num <= 0 ? null : num;
+  }
+
+  function prefetchModalPrices(ci, co) {
+    if (!ci || !co || co <= ci) return;
+    const cacheKey = `${ci}|${co}`;
+    const avail = window.__tsfLatestAvailability;
+    if ((avail && avail.check_in === ci && avail.check_out === co) || inqPriceCache[cacheKey]) return;
+    const apiMeta = document.querySelector('meta[name="pms-api-base"]');
+    const apiBase = ((apiMeta && apiMeta.content) || window.PMS_API_BASE || '').trim().replace(/\/+$/, '');
+    const qs = new URLSearchParams({ check_in: ci, check_out: co });
+    fetch(`${apiBase}/api/public/availability?${qs.toString()}`, { headers: { Accept: 'application/json' } })
+      .then((resp) => (resp.ok ? resp.json() : null))
+      .then((data) => {
+        if (data && data.status === 'ok' && Array.isArray(data.rooms)) {
+          inqPriceCache[cacheKey] = data;
+          updateInquiryPreview();
+        }
+      })
+      .catch(() => {
+        // ignore network errors in modal price prefetch
+      });
+  }
+
   function updateInquiryPreview() {
     if (!inqPreview || !openLineLink) return;
     const { tomorrow, dayAfter } = taipeiTomorrowDates();
     const rawRoomVal = inqRoom ? inqRoom.value : 'any';
-    const roomLabel = (!inqRoom || rawRoomVal === 'any')
-      ? (isEn ? 'Not specified' : '尚未指定')
-      : inqRoom.options[inqRoom.selectedIndex].text;
     const ci = (inqCheckin && inqCheckin.value) ? inqCheckin.value : tomorrow;
     const co = (inqCheckout && inqCheckout.value) ? inqCheckout.value : dayAfter;
+    let roomLabel = (!inqRoom || rawRoomVal === 'any')
+      ? (isEn ? 'Not specified' : '尚未指定')
+      : inqRoom.options[inqRoom.selectedIndex].text;
+    if (rawRoomVal !== 'any') {
+      const roomPrice = lookupModalRoomPrice(rawRoomVal, ci, co);
+      if (roomPrice !== null) {
+        roomLabel = `${roomLabel} (NT$ ${roomPrice.toLocaleString('en-US')})`;
+      } else {
+        prefetchModalPrices(ci, co);
+      }
+    }
     const guestCount = guests || 2;
 
     const msg = isEn
