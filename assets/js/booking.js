@@ -794,6 +794,7 @@
             extra_bed_requested: extraBedRequested,
             payment_method: paymentMethod,
             lang: isEn ? 'en' : 'zh',
+            locale: isEn ? 'en' : 'zh',
             terms_accepted: true,
           }),
         });
