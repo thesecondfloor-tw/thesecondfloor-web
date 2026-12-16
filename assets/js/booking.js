@@ -517,6 +517,7 @@
         }
 
         latestAvailability = data;
+        window.__tsfLatestAvailability = data;
         selectedRooms.clear();
 
         if (roomsBanner) {
@@ -582,28 +583,54 @@
     const checkoutLineHint = document.getElementById('checkoutLineCopyHint');
     const guestNameInput = document.getElementById('guestName');
     const guestPhoneInput = document.getElementById('guestPhone');
+    let checkoutRoomsData = (draft && draft.check_in === checkIn && draft.check_out === checkOut && Array.isArray(draft.rooms))
+      ? draft.rooms
+      : null;
 
     function updateCheckoutLineLink() {
       if (!checkoutLineBtn) return;
-      const roomNames = roomCodes
-        .map((c) => (ROOM_META[c] ? (isEn ? ROOM_META[c].en : ROOM_META[c].zh) : ''))
-        .filter(Boolean)
-        .join('、');
+      const roomItems = (Array.isArray(checkoutRoomsData) && checkoutRoomsData.length > 0)
+        ? checkoutRoomsData
+        : roomCodes.map((c) => ({
+            room_code: c,
+            name_zh: ROOM_META[c] ? ROOM_META[c].zh : '',
+            name_en: ROOM_META[c] ? ROOM_META[c].en : '',
+            total_price_twd: null,
+          }));
+      const formattedRooms = roomItems
+        .map((r) => {
+          const name = isEn ? r.name_en : r.name_zh;
+          if (!name) return '';
+          if (r.total_price_twd !== null && r.total_price_twd !== undefined && !Number.isNaN(Number(r.total_price_twd)) && Number(r.total_price_twd) > 0) {
+            return `${name} (NT$ ${Number(r.total_price_twd).toLocaleString('en-US')})`;
+          }
+          return name;
+        })
+        .filter(Boolean);
+      const roomText = formattedRooms.join(isEn ? ', ' : '、');
+      const totalAmount = roomItems.reduce((acc, r) => acc + (Number(r.total_price_twd) || 0), 0);
       const gName = (guestNameInput && guestNameInput.value || '').trim();
       const gPhone = (guestPhoneInput && guestPhoneInput.value || '').trim();
       const lines = isEn
         ? [
             'Hello The Second Floor, inquiring from the booking page:',
-            `・Preferred Room: ${roomNames || 'Not specified'}`,
+            `・Preferred Room: ${roomText || 'Not specified'}`,
             `・Check-in / Check-out: ${checkIn || 'TBD'} ～ ${checkOut || 'TBD'}`,
             '・Guests: 2',
           ]
         : [
             '您好，從貳樓居官網預訂頁詢問：',
-            `・偏好房型：${roomNames || '尚未指定'}`,
+            `・偏好房型：${roomText || '尚未指定'}`,
             `・入住／退房：${checkIn || '尚未選擇'} ～ ${checkOut || '尚未選擇'}`,
             '・入住人數：2 位',
           ];
+      if (totalAmount > 0) {
+        lines.push(
+          isEn
+            ? `・Estimated Total: NT$ ${totalAmount.toLocaleString('en-US')}`
+            : `・預估總金額：NT$ ${totalAmount.toLocaleString('en-US')}`
+        );
+      }
       if (gName) lines.push(isEn ? `・Contact Name: ${gName}` : `・聯絡姓名：${gName}`);
       if (gPhone) lines.push(isEn ? `・Contact Phone: ${gPhone}` : `・聯絡電話：${gPhone}`);
       const msg = lines.join('\n');
@@ -714,6 +741,8 @@
       if (summaryTotal) {
         summaryTotal.textContent = total > 0 ? formatTwd(total) : '—';
       }
+      checkoutRoomsData = roomsData;
+      updateCheckoutLineLink();
     }
 
     loadCheckoutSummary();
