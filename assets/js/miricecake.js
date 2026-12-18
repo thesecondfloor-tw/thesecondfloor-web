@@ -11,7 +11,7 @@ const SHIPPING_FEE_PER_BOX = 290;
 const COD_FEE = 60;
 const FUTURE_ORDER_API_ENDPOINT = '/api/public/miricecake/orders';
 const ENABLE_REMOTE_ORDER_API = false;
-const FB_PAGE_URL = 'https://www.facebook.com/MIricecake/';
+const FB_PAGE_URL = 'https://www.facebook.com/MIricecake/?locale=zh_TW';
 
 const REMITTANCE_INFO = {
   bank: '臺灣銀行（004）南科分行',

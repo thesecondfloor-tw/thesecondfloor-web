@@ -1069,6 +1069,37 @@ textarea {
   text-underline-offset: 4px;
 }
 
+.footer-social {
+  margin-top: 4px;
+}
+
+.footer-inner .footer-fb-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 239, 228, 0.36);
+  background-color: rgba(245, 239, 228, 0.08);
+  color: #F5EFE4;
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-inner .footer-fb-link:hover,
+.footer-inner .footer-fb-link:focus-visible {
+  background-color: rgba(245, 239, 228, 0.18);
+  border-color: rgba(245, 239, 228, 0.72);
+  color: #FFFFFF;
+}
+
+.fb-icon {
+  flex-shrink: 0;
+}
+
 .footer-copy {
   margin-top: 6px;
   font-size: 0.84rem;
@@ -1229,6 +1260,12 @@ textarea {
   gap: 10px;
 }
 
+.modal-actions .btn {
+  padding: 12px 16px;
+  font-size: 0.92rem;
+  text-align: center;
+}
+
 .toast {
   position: fixed;
   left: 50%;
@@ -1269,7 +1306,7 @@ textarea {
   }
 
   .modal-actions {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 0.82fr 1.18fr;
   }
 }
 
