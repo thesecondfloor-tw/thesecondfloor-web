@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/miricecake.css?v=20261218" />
+  <link rel="stylesheet" href="../assets/css/miricecake.css?v=20261218-v2" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,20 +45,40 @@
 </head>
 <body>
   <!-- ======================================================================
+       Section 00: Top Announcement Bar (Facebook Official Page)
+       ====================================================================== -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <a
+        href="https://www.facebook.com/MIricecake/?locale=zh_TW"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="top-bar-link"
+      >
+        <span class="top-bar-text">臺南麻豆老店・黑貓低溫宅配</span>
+        <span class="top-bar-sep" aria-hidden="true">｜</span>
+        <span class="top-bar-cta">追蹤 Facebook 粉專確認最新出貨日 <span class="top-bar-arrow" aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ======================================================================
        Section 01: Sticky Top Navigation
        ====================================================================== -->
   <header class="site-header">
     <div class="container nav-inner">
       <a href="#top" class="brand-mark" aria-label="南方米造 秈稻碗粿（麻豆老店）回頂部">
-        <span class="brand-emblem" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 11h16a8 8 0 0 1-16 0Z" />
-            <path d="M8 19h8" />
-            <path d="M9 7c0-1.2 1-1.8 1-3" />
-            <path d="M15 7c0-1.2 1-1.8 1-3" />
-          </svg>
-        </span>
-        <span>南方米造 秈稻碗粿（麻豆老店）</span>
+        <picture class="brand-logo-picture">
+          <source srcset="../assets/images/miricecake/miricecake-logo.webp" type="image/webp" />
+          <img
+            src="../assets/images/miricecake/miricecake-logo.png"
+            alt="南方米造 秈稻碗粿（麻豆老店）"
+            class="brand-logo-img"
+            width="811"
+            height="283"
+            decoding="async"
+          />
+        </picture>
       </a>
 
       <nav aria-label="主導覽列">
@@ -72,7 +92,19 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="#preorder" class="btn btn-primary btn-sm">限量預購</a>
+        <a
+          href="https://www.facebook.com/MIricecake/?locale=zh_TW"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline-ink btn-sm nav-fb-btn"
+          aria-label="追蹤南方米造 Facebook 粉專"
+        >
+          <svg class="fb-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94Z" />
+          </svg>
+          <span class="nav-fb-label">Facebook</span>
+        </a>
+        <a href="#preorder" class="btn btn-primary btn-sm nav-cta-btn">立即預購</a>
         <button
           type="button"
           id="nav-toggle-btn"
@@ -81,7 +113,7 @@
           aria-expanded="false"
           aria-controls="mobile-drawer"
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
             <line x1="4" y1="7" x2="20" y2="7" />
             <line x1="4" y1="12" x2="20" y2="12" />
             <line x1="4" y1="17" x2="20" y2="17" />
@@ -97,49 +129,72 @@
         <li><a href="#menu">宅配碗粿</a></li>
         <li><a href="#guide">食用指南</a></li>
         <li><a href="#store">麻豆門市</a></li>
-        <li><a href="#preorder">限量預購</a></li>
+        <li><a href="#preorder">立即預購</a></li>
+        <li>
+          <a
+            href="https://www.facebook.com/MIricecake/?locale=zh_TW"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mobile-drawer-fb"
+          >追蹤 Facebook 粉專 →</a>
+        </li>
       </ul>
     </div>
   </header>
 
   <main id="top">
     <!-- ====================================================================
-         Section 02: Hero Section
+         Section 02: Hero Section (Contemporary Taiwanese Editorial)
          ==================================================================== -->
     <section class="hero" aria-labelledby="hero-heading">
       <div class="container hero-grid">
-        <div>
-          <span class="hero-eyebrow">臺南麻豆・家傳五代秈稻碗粿工藝</span>
-          <h1 id="hero-heading" class="hero-title">傳承阿嬤三十年手藝，一碗用四感品嚐的麻豆碗粿</h1>
-          <p class="hero-subtitle">100% 臺南在地秈稻老米純米磨漿、無化學添加。從麻豆新生南路的溫潤木桌，黑貓低溫冷藏新鮮直送您家餐桌。</p>
-          <div class="hero-actions">
-            <a href="#preorder" class="btn btn-primary">立即預購宅配碗粿</a>
-            <a href="#story" class="btn btn-secondary">認識阿嬌姨的碗粿故事</a>
-          </div>
-          <div class="hero-trust" aria-label="品牌工藝特色">
-            <span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              100% 純米磨漿無修飾澱粉
-            </span>
-            <span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              180 天日曬靜釀黑豆醬油
-            </span>
-            <span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              黑貓低溫冷藏新鮮直送
-            </span>
+        <div class="hero-editorial">
+          <aside class="hero-vertical-meta" aria-hidden="true">
+            <span class="hero-seal">秈稻<br />碗粿</span>
+            <span class="hero-vertical-text">臺南麻豆・家傳五代</span>
+            <span class="hero-vertical-rule"></span>
+          </aside>
+
+          <div class="hero-copy">
+            <span class="hero-eyebrow">臺南麻豆・純米古法工藝</span>
+            <h1 id="hero-heading" class="hero-title">傳承阿嬤三十年手藝，一碗用四感品嚐的麻豆碗粿</h1>
+            <p class="hero-subtitle">100% 臺南在地秈稻老米純米磨漿、無化學添加。從麻豆新生南路的溫潤木桌，黑貓低溫冷藏新鮮直送您家餐桌。</p>
+            <div class="hero-actions">
+              <a href="#preorder" class="btn btn-primary">立即預購宅配碗粿</a>
+              <a href="#story" class="btn btn-secondary">認識阿嬌姨的碗粿故事</a>
+            </div>
+            <div class="hero-trust" aria-label="品牌工藝特色">
+              <span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                100% 純米磨漿無修飾澱粉
+              </span>
+              <span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                180 天日曬靜釀黑豆醬油
+              </span>
+              <span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                黑貓低溫冷藏新鮮直送
+              </span>
+            </div>
           </div>
         </div>
 
-        <div class="photo-slot photo-slot--hero">
-          <img
-            src="../assets/images/miricecake/grandma-hero.webp"
-            alt="南方米造阿嬤「阿嬌姨」笑容滿面手捧剛炊好的麻豆秈稻碗粿與大蒸籠"
-            class="photo-slot__img photo-slot__img--portrait"
-            loading="eager"
-          />
-        </div>
+        <figure class="hero-figure">
+          <div class="photo-slot photo-slot--hero">
+            <img
+              src="../assets/images/miricecake/grandma-hero.webp"
+              alt="南方米造阿嬤「阿嬌姨」笑容滿面手捧剛炊好的麻豆秈稻碗粿與大蒸籠"
+              class="photo-slot__img photo-slot__img--portrait"
+              loading="eager"
+            />
+          </div>
+          <figcaption class="hero-caption">
+            <span class="hero-caption-index">NO. 01</span>
+            <span class="hero-caption-text">麻豆創始老店・阿嬌姨與每日現炊秈稻碗粿</span>
+            <span class="hero-caption-stamp">純米磨漿</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -627,7 +682,21 @@
        ====================================================================== -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>商號名稱：南方米造商舖｜統一編號：40706670</p>
+      <a href="#top" class="footer-brand" aria-label="南方米造 秈稻碗粿（麻豆老店）回頂部">
+        <picture class="footer-logo-picture">
+          <source srcset="../assets/images/miricecake/miricecake-logo.webp" type="image/webp" />
+          <img
+            src="../assets/images/miricecake/miricecake-logo.png"
+            alt="南方米造 秈稻碗粿（麻豆老店）"
+            class="footer-logo-img"
+            width="811"
+            height="283"
+            loading="lazy"
+          />
+        </picture>
+      </a>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p class="footer-meta">商號名稱：南方米造商舖｜統一編號：40706670｜臺南市麻豆區新生南路 7 號</p>
       <p class="footer-social">
         <a
           href="https://www.facebook.com/MIricecake/?locale=zh_TW"
@@ -635,7 +704,7 @@
           rel="noopener noreferrer"
           class="footer-fb-link"
         >
-          <svg class="fb-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg class="fb-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94Z" />
           </svg>
           <span>追蹤南方米造 Facebook 粉專</span>
@@ -709,6 +778,6 @@
   <!-- Toast feedback -->
   <div id="site-toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="../assets/js/miricecake.js?v=20261218" defer></script>
+  <script src="../assets/js/miricecake.js?v=20261218-v2" defer></script>
 </body>
 </html>
