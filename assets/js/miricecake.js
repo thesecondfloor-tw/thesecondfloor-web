@@ -11,7 +11,8 @@ const SHIPPING_FEE_PER_BOX = 290;
 const COD_FEE = 60;
 const FUTURE_ORDER_API_ENDPOINT = '/api/public/miricecake/orders';
 const ENABLE_REMOTE_ORDER_API = false;
-const FB_PAGE_URL = 'https://www.facebook.com/MIricecake/?locale=zh_TW';
+const FB_PAGE_URL = 'https://www.facebook.com/MIricecake';
+const TRUSTPAY_URL = 'https://trustpay.hitrust.com.tw/TRUSTPAY/EasyPay2?checktoken=&storeid=68704';
 
 const REMITTANCE_INFO = {
   bank: '臺灣銀行（004）南科分行',
@@ -159,13 +160,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalOrderIdEl = document.getElementById('modal-order-id');
   const modalSummaryTextEl = document.getElementById('modal-summary-text');
   const modalRemittanceBox = document.getElementById('modal-remittance-box');
+  const modalCreditCardBox = document.getElementById('modal-credit-card-box');
+  const modalCcAmountEl = document.getElementById('modal-cc-amount');
+  const modalCcOrderRefEl = document.getElementById('modal-cc-order-ref');
+  const modalTrustpayLink = document.getElementById('modal-trustpay-link');
+  const copyAmountBtn = document.getElementById('copy-amount-btn');
   const modalCodHint = document.getElementById('modal-cod-hint');
+  const creditCardFormHint = document.getElementById('credit-card-form-hint');
   const copyAccountBtn = document.getElementById('copy-account-btn');
   const copyOrderBtn = document.getElementById('copy-order-btn');
   const fbMessengerLink = document.getElementById('modal-fb-link');
+  const fbMessengerLabel = document.getElementById('modal-fb-label');
   const toastEl = document.getElementById('site-toast');
 
   let latestOrderText = '';
+  let latestGrandTotal = 0;
   let toastTimer = null;
 
   function showToast(message) {
@@ -249,6 +258,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (codRowEl && codFeeEl) {
       codRowEl.hidden = calc.codFee === 0;
       codFeeEl.textContent = formatTWD(calc.codFee);
+    }
+    if (creditCardFormHint) {
+      creditCardFormHint.hidden = calc.paymentType !== 'credit_card';
     }
     grandTotalEl.textContent = formatTWD(calc.grandTotal);
 
@@ -377,6 +389,12 @@ document.addEventListener('DOMContentLoaded', () => {
         `戶名：${REMITTANCE_INFO.accountName}`,
         '（匯款後請私訊告知帳號後五碼並確認出貨日期）'
       );
+    } else if (payload.paymentType === 'credit_card') {
+      lines.push(
+        '--------------------',
+        `線上刷卡：永豐銀行 TrustPay（${TRUSTPAY_URL}）`,
+        '（刷卡完成後請私訊告知「訂單編號 ＋ 刷卡卡號後四碼 ＋ 應付金額」，以確認出貨／取貨日期）'
+      );
     }
 
     return lines.join('\n');
@@ -432,8 +450,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  if (copyAmountBtn) {
+    copyAmountBtn.addEventListener('click', async () => {
+      const amountStr = String(latestGrandTotal);
+      const ok = await copyTextToClipboard(amountStr);
+      if (ok) {
+        copyAmountBtn.textContent = '已複製';
+        showToast(`已複製應付總金額 ${amountStr}（${formatTWD(latestGrandTotal)}）`);
+        setTimeout(() => {
+          copyAmountBtn.textContent = '複製金額';
+        }, 2000);
+      }
+    });
+  }
+
   if (fbMessengerLink) {
     fbMessengerLink.href = FB_PAGE_URL;
+  }
+
+  if (modalTrustpayLink) {
+    modalTrustpayLink.href = TRUSTPAY_URL;
   }
 
   // Form submission
@@ -487,7 +523,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const paymentMethod =
       paymentType === 'bank_transfer'
         ? '銀行匯款（先匯款後出貨）'
-        : '黑貓冷藏貨到付款（另加收代收手續費 NT$ 60）';
+        : paymentType === 'credit_card'
+          ? '線上信用卡付款（待回報卡號後四碼）'
+          : '黑貓冷藏貨到付款（另加收代收手續費 NT$ 60）';
 
     const orderId = generateOrderId();
     const payload = {
@@ -520,15 +558,28 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     latestOrderText = buildOrderCopyText(payload);
+    latestGrandTotal = calc.grandTotal;
     modalOrderIdEl.textContent = orderId;
     modalSummaryTextEl.textContent = latestOrderText;
 
     if (paymentType === 'bank_transfer') {
       modalRemittanceBox.hidden = false;
+      if (modalCreditCardBox) modalCreditCardBox.hidden = true;
       modalCodHint.hidden = true;
+      if (fbMessengerLabel) fbMessengerLabel.textContent = '前往 FB 粉專私訊確認宅配日期';
+    } else if (paymentType === 'credit_card') {
+      modalRemittanceBox.hidden = true;
+      if (modalCreditCardBox) modalCreditCardBox.hidden = false;
+      modalCodHint.hidden = true;
+      if (modalCcAmountEl) modalCcAmountEl.textContent = formatTWD(calc.grandTotal);
+      if (modalCcOrderRefEl) modalCcOrderRefEl.textContent = `訂單編號 ${orderId}`;
+      if (copyAmountBtn) copyAmountBtn.textContent = '複製金額';
+      if (fbMessengerLabel) fbMessengerLabel.textContent = '前往 FB 粉專私訊回報卡號後四碼';
     } else {
       modalRemittanceBox.hidden = true;
+      if (modalCreditCardBox) modalCreditCardBox.hidden = true;
       modalCodHint.hidden = false;
+      if (fbMessengerLabel) fbMessengerLabel.textContent = '前往 FB 粉專私訊確認宅配日期';
     }
 
     openModal();

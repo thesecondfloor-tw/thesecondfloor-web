@@ -15,7 +15,7 @@
   --border-strong: #C4B9A7;
   --text-primary: #1E1C1A;
   --text-body: #3B3630;
-  --text-muted: #6E665C;
+  --text-muted: #5C554C;
   --accent: #B84A27;
   --accent-hover: #993B1D;
   --accent-soft: rgba(184, 74, 39, 0.08);
@@ -85,6 +85,10 @@ button,
 input,
 textarea {
   font-family: var(--font-sans);
+}
+
+[hidden] {
+  display: none !important;
 }
 
 .sr-only {
@@ -298,17 +302,18 @@ textarea {
 }
 
 .nav-inner {
-  min-height: 64px;
+  min-height: 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .brand-mark {
   display: inline-flex;
   align-items: center;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-width: 0;
   padding: 4px 0;
 }
 
@@ -318,7 +323,8 @@ textarea {
 }
 
 .brand-logo-img {
-  height: 36px;
+  height: 32px;
+  max-width: 148px;
   width: auto;
   object-fit: contain;
   display: block;
@@ -370,16 +376,17 @@ textarea {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
 .nav-fb-btn {
   padding: 0;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: var(--radius-sm);
   color: var(--text-primary);
+  white-space: nowrap;
   flex-shrink: 0;
 }
 
@@ -388,17 +395,19 @@ textarea {
 }
 
 .nav-cta-btn {
-  padding: 7px 12px;
+  padding: 7px 11px;
   font-size: 0.82rem;
+  line-height: 1.25;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background-color: transparent;
@@ -471,6 +480,29 @@ textarea {
   border-radius: var(--radius-xs);
 }
 
+.hero-photo-watermark {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1.5px solid rgba(184, 74, 39, 0.78);
+  border-radius: var(--radius-xs);
+  background-color: rgba(246, 243, 236, 0.76);
+  color: rgba(184, 74, 39, 0.88);
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0.04em;
+  text-align: center;
+  pointer-events: none;
+}
+
 .photo-slot--story {
   aspect-ratio: 4 / 3;
 }
@@ -510,21 +542,21 @@ textarea {
    Section 02: Hero — Contemporary Taiwanese Editorial Layout
    ========================================================================== */
 .hero {
-  padding: 40px 0 64px;
+  padding: 20px 0 48px;
   position: relative;
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 32px;
+  gap: 20px;
   align-items: center;
 }
 
 .hero-editorial {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 10px;
   min-width: 0;
 }
 
@@ -581,34 +613,41 @@ textarea {
 }
 
 .hero-title {
-  font-size: clamp(1.75rem, 4.2vw, 2.7rem);
-  line-height: 1.38;
+  font-size: clamp(1.52rem, 5.2vw, 2.7rem);
+  line-height: 1.35;
   letter-spacing: 0.06em;
-  margin-bottom: 18px;
+  margin-bottom: 10px;
 }
 
 .hero-subtitle {
-  font-size: 1rem;
+  font-size: 0.92rem;
   color: var(--text-body);
-  margin-bottom: 28px;
+  margin-bottom: 16px;
   max-width: 540px;
-  line-height: 1.85;
+  line-height: 1.72;
 }
 
 .hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hero-actions .btn {
+  padding: 10px 8px;
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
 }
 
 .hero-trust {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 22px;
-  margin-top: 28px;
-  padding-top: 20px;
+  gap: 6px 14px;
+  margin-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid var(--border-warm);
-  font-size: 0.86rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
   letter-spacing: 0.03em;
 }
@@ -1031,6 +1070,18 @@ textarea {
   flex-shrink: 0;
 }
 
+.payment-method-hint {
+  margin-top: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-warm);
+  border-left: 3px solid var(--accent);
+  font-size: 0.86rem;
+  color: var(--text-body);
+  line-height: 1.65;
+}
+
 .field-grid {
   display: grid;
   gap: 16px;
@@ -1255,6 +1306,17 @@ textarea {
   color: var(--text-body);
 }
 
+.store-method-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.store-method-list li {
+  line-height: 1.65;
+}
+
 .store-link {
   color: var(--text-primary);
   font-weight: 600;
@@ -1312,6 +1374,12 @@ textarea {
 }
 
 .footer-meta {
+  letter-spacing: 0.04em;
+}
+
+.footer-submeta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
   letter-spacing: 0.04em;
 }
 
@@ -1464,6 +1532,8 @@ textarea {
   margin-bottom: 18px;
   font-size: 0.91rem;
   white-space: pre-line;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   color: var(--text-body);
 }
 
@@ -1506,6 +1576,68 @@ textarea {
   margin-top: 10px;
   margin-bottom: 0;
   background-color: rgba(251, 249, 244, 0.9);
+}
+
+.trustpay-box {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-warm);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.trustpay-box h4 {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--text-primary);
+  margin: 0 0 10px;
+  letter-spacing: 0.06em;
+}
+
+.trustpay-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.92rem;
+  color: var(--text-body);
+  margin-bottom: 8px;
+}
+
+.trustpay-amount-row {
+  padding: 8px 10px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-xs);
+}
+
+.trustpay-amount-value {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  color: var(--accent);
+}
+
+.trustpay-notice {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin: 10px 0 12px;
+}
+
+.trustpay-cta {
+  margin-bottom: 12px;
+}
+
+.trustpay-fb-step {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-body);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-xs);
+  padding: 10px 12px;
+  line-height: 1.65;
 }
 
 .modal-actions {
@@ -1586,6 +1718,7 @@ textarea {
 
   .brand-logo-img {
     height: 48px;
+    max-width: none;
   }
 
   .nav-links {
@@ -1639,6 +1772,35 @@ textarea {
     flex-direction: row;
     align-items: flex-start;
     gap: 28px;
+  }
+
+  .hero-title {
+    margin-bottom: 18px;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    margin-bottom: 28px;
+    line-height: 1.85;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .hero-actions .btn {
+    padding: 12px 24px;
+    font-size: 0.94rem;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-trust {
+    gap: 12px 22px;
+    margin-top: 28px;
+    padding-top: 20px;
+    font-size: 0.86rem;
   }
 
   .hero-vertical-meta {
