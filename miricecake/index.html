@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/miricecake.css?v=20261218-v3" />
+  <link rel="stylesheet" href="../assets/css/miricecake.css?v=20261221-rcs" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -323,8 +323,9 @@
               <span class="product-badge">經典招牌・五代傳承</span>
               <div class="product-head">
                 <h3>古早味碗粿</h3>
-                <span class="product-price">NT$ 40 / 碗</span>
+                <span class="product-price" data-price-label="traditional">NT$ 40 / 碗</span>
               </div>
+              <div class="product-quota" data-quota-badge="traditional" hidden></div>
               <p class="product-desc">承襲阿嬤三十年古法比例，純米磨漿包裹豬肉塊、蛋黃、香菇與油蔥酥，淋上 180 天靜釀油膏，是記憶中最道地的麻豆老滋味。</p>
               <button type="button" class="btn btn-secondary btn-sm btn-block" data-quick-add="traditional">加入預購單（+1 碗）</button>
             </div>
@@ -343,8 +344,9 @@
               <span class="product-badge">批次限量・中西合璧</span>
               <div class="product-head">
                 <h3>義式香草碗粿</h3>
-                <span class="product-price">NT$ 40 / 碗</span>
+                <span class="product-price" data-price-label="herbs">NT$ 40 / 碗</span>
               </div>
+              <div class="product-quota" data-quota-badge="herbs" hidden></div>
               <p class="product-desc">以傳統秈稻米漿為基底，揉入迷迭香、羅勒等多種西式香草與辛香料。清雅草本香氣襯托純米甘甜，建議不加醬料直接品嚐原味。</p>
               <button type="button" class="btn btn-secondary btn-sm btn-block" data-quick-add="herbs">加入預購單（+1 碗）</button>
             </div>
@@ -363,8 +365,9 @@
               <span class="product-badge">批次限量・香麻開胃</span>
               <div class="product-head">
                 <h3>川辣碗粿</h3>
-                <span class="product-price">NT$ 55 / 碗</span>
+                <span class="product-price" data-price-label="spicy">NT$ 55 / 碗</span>
               </div>
+              <div class="product-quota" data-quota-badge="spicy" hidden></div>
               <p class="product-desc">嚴選四川貢椒與多種辛香料慢火煉製，香麻微辣、層次豐富，與綿密米粿交織出令人驚豔的過癮風味。</p>
               <button type="button" class="btn btn-secondary btn-sm btn-block" data-quick-add="spicy">加入預購單（+1 碗）</button>
             </div>
@@ -394,16 +397,21 @@
           <p class="section-subtitle">純米新鮮現炊、黑貓低溫冷藏宅配。送出預購單後系統將產生專屬訂單編號，請於 FB 粉專私訊確認實際出貨與到貨日期。</p>
         </div>
 
+        <div id="rcs-menu-notice" class="rcs-notice-banner" role="status" hidden>
+          即時庫存連線忙碌中，您仍可先填寫預購清單並透過 FB 私訊確認。
+        </div>
+
         <form id="preorder-form" class="preorder-wrap" novalidate>
           <div class="form-card">
             <!-- 1. Item Quantities -->
             <div class="form-group">
               <span class="form-label-heading">1. 選擇宅配碗粿數量<span class="required-mark">*</span></span>
               <div class="qty-list">
-                <div class="qty-row">
+                <div class="qty-row" data-qty-row="traditional">
                   <div class="qty-info">
                     <strong>古早味碗粿</strong>
-                    <span>NT$ 40 / 碗</span>
+                    <span data-qty-price="traditional">NT$ 40 / 碗</span>
+                    <span class="qty-quota-tag" data-qty-quota="traditional" hidden></span>
                   </div>
                   <div class="stepper" role="group" aria-label="古早味碗粿數量">
                     <button type="button" class="stepper-btn" data-target="traditional" data-delta="-1" aria-label="減少古早味碗粿">−</button>
@@ -422,10 +430,11 @@
                   </div>
                 </div>
 
-                <div class="qty-row">
+                <div class="qty-row" data-qty-row="herbs">
                   <div class="qty-info">
                     <strong>義式香草碗粿</strong>
-                    <span>NT$ 40 / 碗</span>
+                    <span data-qty-price="herbs">NT$ 40 / 碗</span>
+                    <span class="qty-quota-tag" data-qty-quota="herbs" hidden></span>
                   </div>
                   <div class="stepper" role="group" aria-label="義式香草碗粿數量">
                     <button type="button" class="stepper-btn" data-target="herbs" data-delta="-1" aria-label="減少義式香草碗粿">−</button>
@@ -444,10 +453,11 @@
                   </div>
                 </div>
 
-                <div class="qty-row">
+                <div class="qty-row" data-qty-row="spicy">
                   <div class="qty-info">
                     <strong>川辣碗粿</strong>
-                    <span>NT$ 55 / 碗</span>
+                    <span data-qty-price="spicy">NT$ 55 / 碗</span>
+                    <span class="qty-quota-tag" data-qty-quota="spicy" hidden></span>
                   </div>
                   <div class="stepper" role="group" aria-label="川辣碗粿數量">
                     <button type="button" class="stepper-btn" data-target="spicy" data-delta="-1" aria-label="減少川辣碗粿">−</button>
@@ -580,7 +590,15 @@
 
             <div id="form-global-error" class="form-global-error" role="alert"></div>
 
-            <button type="submit" class="btn btn-primary btn-block">送出宅配預購單</button>
+            <div id="rcs-submit-fallback" class="rcs-fallback-box" role="alert" hidden>
+              <p class="rcs-fallback-text">目前無法連線至線上接單系統（尚未預扣配額）。您可以重試送出，或改以離線預購單私訊 FB 粉專確認。</p>
+              <div class="rcs-fallback-actions">
+                <button type="button" id="btn-retry-submit" class="btn btn-primary btn-sm btn-block">重試送出</button>
+                <button type="button" id="btn-offline-fallback" class="btn btn-secondary btn-sm btn-block">降級為離線預購單（複製明細私訊 FB）</button>
+              </div>
+            </div>
+
+            <button type="submit" id="preorder-submit-btn" class="btn btn-primary btn-block">送出宅配預購單</button>
           </aside>
         </form>
       </div>
@@ -735,6 +753,7 @@
       <button type="button" id="modal-close-btn" class="modal-close" aria-label="關閉視窗">×</button>
       <span id="modal-order-id" class="modal-badge">MRC-00000000-0000</span>
       <h3 id="modal-title" class="modal-title">宅配預購單已建立</h3>
+      <p id="modal-mode-note" class="modal-mode-note" hidden></p>
 
       <div id="modal-summary-text" class="modal-summary-box"></div>
 
@@ -807,6 +826,6 @@
   <!-- Toast feedback -->
   <div id="site-toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="../assets/js/miricecake.js?v=20261218-v3" defer></script>
+  <script src="../assets/js/miricecake.js?v=20261221-rcs" defer></script>
 </body>
 </html>
