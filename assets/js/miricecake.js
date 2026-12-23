@@ -374,7 +374,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (qtyRowEl) qtyRowEl.classList.remove('is-soldout');
         if (quickAddBtn) {
           quickAddBtn.disabled = false;
-          quickAddBtn.textContent = '加入預購單（+1 碗）';
+          quickAddBtn.textContent = '加入預購單';
         }
         if (input) {
           input.disabled = false;
@@ -408,7 +408,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ? '目前暫停接單'
           : !prod.available
             ? '暫時停售'
-            : '加入預購單（+1 碗）';
+            : '加入預購單';
       }
 
       if (input) {
