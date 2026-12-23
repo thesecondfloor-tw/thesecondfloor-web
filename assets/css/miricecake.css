@@ -1933,6 +1933,14 @@ textarea {
   font-weight: 500;
 }
 
+.rcs-notice-banner.is-closed {
+  border-color: rgba(153, 59, 29, 0.35);
+  border-left-color: #993B1D;
+  background-color: rgba(153, 59, 29, 0.08);
+  color: #7D2D14;
+  font-weight: 600;
+}
+
 .rcs-fallback-box {
   margin-bottom: 14px;
   padding: 14px;

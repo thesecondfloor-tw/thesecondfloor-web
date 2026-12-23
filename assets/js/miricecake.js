@@ -9,7 +9,6 @@
 const DEFAULT_RCS_API_BASE = 'https://rcs.secondfloorstay.com';
 const MENU_REQUEST_TIMEOUT_MS = 5000;
 const ORDER_REQUEST_TIMEOUT_MS = 10000;
-const LOW_STOCK_THRESHOLD = 15;
 
 let BOWLS_PER_BOX = 32;
 let SHIPPING_FEE_PER_BOX = 290;
@@ -26,9 +25,9 @@ const REMITTANCE_INFO = {
 
 // 前端欄位 ID 與 RCS 後端 SKU 對照（維持純碗粿宅配三口味）
 const DELIVERY_PRODUCTS = [
-  { id: 'traditional', sku: 'classic_bowl', name: '古早味碗粿', price: 40, remaining: null, soldOut: false },
-  { id: 'herbs', sku: 'herb_bowl', name: '義式香草碗粿', price: 40, remaining: null, soldOut: false },
-  { id: 'spicy', sku: 'spicy_bowl', name: '川辣碗粿', price: 55, remaining: null, soldOut: false }
+  { id: 'traditional', sku: 'classic_bowl', name: '古早味碗粿', price: 40, available: true },
+  { id: 'herbs', sku: 'herb_bowl', name: '義式香草碗粿', price: 40, available: true },
+  { id: 'spicy', sku: 'spicy_bowl', name: '川辣碗粿', price: 55, available: true }
 ];
 
 // ============================================================================
@@ -204,6 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileBarCountEl = document.getElementById('mobile-bar-count');
 
   const menuNoticeEl = document.getElementById('rcs-menu-notice');
+  const deliveryClosedBannerEl = document.getElementById('rcs-delivery-closed-banner');
   const submitFallbackEl = document.getElementById('rcs-submit-fallback');
   const retrySubmitBtn = document.getElementById('btn-retry-submit');
   const offlineFallbackBtn = document.getElementById('btn-offline-fallback');
@@ -243,6 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let toastTimer = null;
 
   let menuOnline = false;
+  let deliveryOpen = true;
   let isSubmitting = false;
   let currentIdempotencyKey = null;
   let pendingOfflineDraft = null;
@@ -263,12 +264,30 @@ document.addEventListener('DOMContentLoaded', () => {
     if (submitFallbackEl) submitFallbackEl.hidden = true;
   }
 
+  function syncSubmitButtonState() {
+    if (!submitBtn) return;
+    if (isSubmitting) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = '訂單傳送中...';
+      return;
+    }
+    if (menuOnline && !deliveryOpen) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = '目前暫停接單中';
+      return;
+    }
+    if (menuOnline && DELIVERY_PRODUCTS.every((p) => !p.available)) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = '目前暫無可預購品項';
+      return;
+    }
+    submitBtn.disabled = false;
+    submitBtn.textContent = '送出宅配預購單';
+  }
+
   function setSubmittingState(submitting) {
     isSubmitting = submitting;
-    if (submitBtn) {
-      submitBtn.disabled = submitting;
-      submitBtn.textContent = submitting ? '訂單傳送中...' : '送出宅配預購單';
-    }
+    syncSubmitButtonState();
     if (retrySubmitBtn) {
       retrySubmitBtn.disabled = submitting;
       retrySubmitBtn.textContent = submitting ? '重試傳送中...' : '重試送出';
@@ -310,14 +329,30 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function getProductMaxQty(prod) {
-    if (menuOnline && prod.soldOut) return 0;
-    if (menuOnline && typeof prod.remaining === 'number') {
-      return Math.max(0, Math.min(200, prod.remaining));
-    }
+    if (menuOnline && (!deliveryOpen || !prod.available)) return 0;
     return 200;
   }
 
-  function renderQuotaUI() {
+  function renderAvailabilityUI() {
+    if (deliveryClosedBannerEl) {
+      deliveryClosedBannerEl.hidden = !menuOnline || deliveryOpen;
+    }
+
+    if (menuNoticeEl) {
+      if (!menuOnline) {
+        menuNoticeEl.hidden = false;
+        menuNoticeEl.classList.remove('is-closed');
+        menuNoticeEl.textContent = '線上接單系統連線忙碌中，您仍可先填寫預購清單並透過 FB 私訊確認出貨排程。';
+      } else if (!deliveryOpen) {
+        menuNoticeEl.hidden = false;
+        menuNoticeEl.classList.add('is-closed');
+        menuNoticeEl.textContent = '目前官網宅配暫停接單中，暫無法線上送出預購單；最新開放接單與出貨日期請追蹤南方米造 Facebook 粉專。';
+      } else {
+        menuNoticeEl.hidden = true;
+        menuNoticeEl.classList.remove('is-closed');
+      }
+    }
+
     DELIVERY_PRODUCTS.forEach((prod) => {
       const cardPriceEl = document.querySelector(`[data-price-label="${prod.id}"]`);
       if (cardPriceEl) cardPriceEl.textContent = `${formatTWD(prod.price)} / 碗`;
@@ -350,41 +385,44 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      const maxQty = getProductMaxQty(prod);
-      const isSoldOut = prod.soldOut || maxQty <= 0;
-      const isLow = !isSoldOut && maxQty <= LOW_STOCK_THRESHOLD;
-      const labelText = isSoldOut
-        ? '本批次已售完'
-        : isLow
-          ? `本批次僅剩 ${maxQty} 碗`
-          : `本批次可預購 ${maxQty} 碗`;
+      const isClosed = !deliveryOpen;
+      const isUnavailable = isClosed || !prod.available;
+      const labelText = isClosed
+        ? '目前暫停接單'
+        : !prod.available
+          ? '暫時停售'
+          : '開放排程預購';
 
       [cardBadgeEl, qtyBadgeEl].forEach((el) => {
         if (!el) return;
         el.hidden = false;
         el.textContent = labelText;
-        el.classList.toggle('is-soldout', isSoldOut);
-        el.classList.toggle('is-low', isLow);
+        el.classList.toggle('is-soldout', isUnavailable);
+        el.classList.remove('is-low');
       });
 
-      if (qtyRowEl) qtyRowEl.classList.toggle('is-soldout', isSoldOut);
+      if (qtyRowEl) qtyRowEl.classList.toggle('is-soldout', isUnavailable);
       if (quickAddBtn) {
-        quickAddBtn.disabled = isSoldOut;
-        quickAddBtn.textContent = isSoldOut ? '本批次已售完' : '加入預購單（+1 碗）';
+        quickAddBtn.disabled = isUnavailable;
+        quickAddBtn.textContent = isClosed
+          ? '目前暫停接單'
+          : !prod.available
+            ? '暫時停售'
+            : '加入預購單（+1 碗）';
       }
 
       if (input) {
-        input.max = String(maxQty);
-        input.disabled = isSoldOut;
-        const curVal = parseInt(input.value || '0', 10) || 0;
-        if (curVal > maxQty) {
-          input.value = String(maxQty);
+        input.max = isUnavailable ? '0' : '200';
+        input.disabled = isUnavailable;
+        if (isUnavailable) {
+          input.value = '0';
         }
       }
-      if (incBtn) incBtn.disabled = isSoldOut;
-      if (decBtn) decBtn.disabled = isSoldOut;
+      if (incBtn) incBtn.disabled = isUnavailable;
+      if (decBtn) decBtn.disabled = isUnavailable;
     });
 
+    syncSubmitButtonState();
     updateSummaryUI();
   }
 
@@ -415,31 +453,30 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
+      deliveryOpen = data.delivery_open !== false;
       const bySku = new Map(data.items.map((item) => [item.sku, item]));
-      const remainingMap = data.remaining || {};
 
       DELIVERY_PRODUCTS.forEach((prod) => {
         const remote = bySku.get(prod.sku);
         if (!remote) {
-          prod.remaining = 0;
-          prod.soldOut = true;
+          prod.available = false;
           return;
         }
         if (Number.isFinite(Number(remote.price))) {
           prod.price = Number(remote.price);
         }
-        const rem = Number(remainingMap[prod.sku] ?? 0);
-        prod.remaining = Number.isFinite(rem) ? Math.max(0, rem) : 0;
-        prod.soldOut = prod.remaining <= 0;
+        prod.available = deliveryOpen && remote.available !== false;
       });
 
       menuOnline = true;
-      if (menuNoticeEl) menuNoticeEl.hidden = true;
-      renderQuotaUI();
+      renderAvailabilityUI();
     } catch (_) {
       menuOnline = false;
-      if (menuNoticeEl) menuNoticeEl.hidden = false;
-      renderQuotaUI();
+      deliveryOpen = true;
+      DELIVERY_PRODUCTS.forEach((prod) => {
+        prod.available = true;
+      });
+      renderAvailabilityUI();
     }
   }
 
@@ -563,7 +600,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const maxQty = getProductMaxQty(prod);
         const current = parseInt(input.value || '0', 10) || 0;
         if (current >= maxQty) {
-          showToast(`「${prod.name}」已達本批次可預購上限（${maxQty} 碗）`);
+          showToast(`「${prod.name}」單筆預購上限為 ${maxQty} 碗`);
         } else {
           input.value = String(current + 1);
           invalidateIdempotencyKey();
@@ -675,8 +712,8 @@ document.addEventListener('DOMContentLoaded', () => {
       modalModeNoteEl.hidden = false;
       modalModeNoteEl.classList.toggle('is-offline', Boolean(payload.isOffline));
       modalModeNoteEl.textContent = payload.isOffline
-        ? '此為離線預購暫存單（尚未寫入線上配額），請務必複製明細私訊 FB 粉專，由專人為您確認庫存與出貨日。'
-        : '已寫入南方米造線上宅配系統並為您保留本批次配額，請依下方指引完成付款與出貨確認。';
+        ? '此為離線預購暫存單（尚未寫入線上系統），請務必複製明細私訊 FB 粉專，由專人為您確認出貨排程。'
+        : '已寫入南方米造線上宅配系統，將依訂單順序安排出貨排程；請依下方指引完成付款與出貨日確認。';
     }
 
     if (payload.paymentType === 'bank_transfer') {
@@ -809,7 +846,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ? '銀行匯款（先匯款後出貨）'
         : paymentType === 'credit_card'
           ? '線上信用卡付款（永豐銀行 TrustPay）'
-          : '黑貓冷藏貨到付款（另加收代收手續費 NT$ 60）';
+          : `黑貓冷藏貨到付款（另加收代收手續費 ${formatTWD(COD_FEE)}）`;
 
     return {
       createdAt: new Date().toISOString(),
@@ -836,6 +873,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   async function submitOrderToRcs(reuseKey = false) {
     if (isSubmitting) return;
+    if (menuOnline && !deliveryOpen) {
+      globalErrorEl.textContent = '目前官網宅配暫停接單中，暫無法送出預購單。';
+      globalErrorEl.classList.add('is-visible');
+      return;
+    }
     const draft = validateAndBuildDraft();
     if (!draft) return;
 
@@ -872,9 +914,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const data = await parseJsonSafe(response);
 
       if (response.status === 409) {
-        // 配額不足：不產生假單號，清楚顯示缺貨口味並自動刷新最新配額
+        // 暫停接單或品項狀態異動：不產生假單號，清楚顯示原因並自動刷新最新菜單狀態
         currentIdempotencyKey = null;
-        globalErrorEl.textContent = formatShortageError(data);
+        globalErrorEl.textContent =
+          data && Array.isArray(data.shortages) && data.shortages.length > 0
+            ? formatShortageError(data)
+            : (data && data.detail) || '目前官網宅配暫停接單，請稍後再試。';
         globalErrorEl.classList.add('is-visible');
         await loadDeliveryMenu();
         return;
@@ -925,7 +970,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (submitFallbackEl) {
         submitFallbackEl.hidden = false;
       } else {
-        globalErrorEl.textContent = '目前無法連線至線上接單系統（尚未預扣配額），請稍後重試或私訊 FB 粉專。';
+        globalErrorEl.textContent = '目前無法連線至線上接單系統，請稍後重試或私訊 FB 粉專。';
         globalErrorEl.classList.add('is-visible');
       }
     } finally {
