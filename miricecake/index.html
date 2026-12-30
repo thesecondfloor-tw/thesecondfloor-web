@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/miricecake.css?v=20261223-rcs2" />
+  <link rel="stylesheet" href="../assets/css/miricecake.css?v=20261230-media1" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -88,6 +88,7 @@
           <li><a href="#menu">宅配碗粿</a></li>
           <li><a href="#guide">食用指南</a></li>
           <li><a href="#store">麻豆門市</a></li>
+          <li><a href="#media-awards">媒體與榮譽</a></li>
         </ul>
       </nav>
 
@@ -129,6 +130,7 @@
         <li><a href="#menu">宅配碗粿</a></li>
         <li><a href="#guide">食用指南</a></li>
         <li><a href="#store">麻豆門市</a></li>
+        <li><a href="#media-awards">媒體與榮譽</a></li>
         <li><a href="#preorder">立即預購</a></li>
         <li>
           <a
@@ -700,6 +702,75 @@
         </div>
       </div>
     </section>
+
+    <!-- ====================================================================
+         Section 09: Media Coverage & Awards (#media-awards)
+         ==================================================================== -->
+    <section id="media-awards" class="section section--alt" aria-labelledby="media-awards-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">媒體與榮譽</span>
+          <h2 id="media-awards-heading" class="section-title">媒體報導與得獎認證</h2>
+          <p class="section-subtitle">自 2014 年轉型至今，累積數十家電視、廣播、平面與海外媒體專訪，並獲經濟部與臺南市政府多項肯定。</p>
+        </div>
+
+        <div id="media-awards-tablist" class="media-tablist" role="tablist" aria-label="媒體報導與得獎認證分頁">
+          <button
+            type="button"
+            id="tab-videos"
+            class="media-tab is-active"
+            role="tab"
+            aria-selected="true"
+            aria-controls="media-panel-videos"
+            tabindex="0"
+          >精選專訪影音</button>
+          <button
+            type="button"
+            id="tab-timeline"
+            class="media-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="media-panel-timeline"
+            tabindex="-1"
+          >完整媒體報導年表</button>
+          <button
+            type="button"
+            id="tab-awards"
+            class="media-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="media-panel-awards"
+            tabindex="-1"
+          >得獎與認證</button>
+        </div>
+
+        <div
+          id="media-panel-videos"
+          class="media-tabpanel"
+          role="tabpanel"
+          aria-labelledby="tab-videos"
+          tabindex="0"
+        ></div>
+
+        <div
+          id="media-panel-timeline"
+          class="media-tabpanel"
+          role="tabpanel"
+          aria-labelledby="tab-timeline"
+          tabindex="0"
+          hidden
+        ></div>
+
+        <div
+          id="media-panel-awards"
+          class="media-tabpanel"
+          role="tabpanel"
+          aria-labelledby="tab-awards"
+          tabindex="0"
+          hidden
+        ></div>
+      </div>
+    </section>
   </main>
 
   <!-- ======================================================================
@@ -831,5 +902,7 @@
   <div id="site-toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="../assets/js/miricecake.js?v=20261223-rcs2" defer></script>
+  <script src="../assets/js/miricecake-media-data.js?v=20261230-media1" defer></script>
+  <script src="../assets/js/miricecake-media.js?v=20261230-media1" defer></script>
 </body>
 </html>
