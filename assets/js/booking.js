@@ -5,6 +5,9 @@
   const isDark = document.documentElement.dataset.theme === 'dark';
   const apiMeta = document.querySelector('meta[name="pms-api-base"]');
   const API_BASE = ((apiMeta && apiMeta.content) || window.PMS_API_BASE || '').trim().replace(/\/+$/, '');
+  const guestMeta = document.querySelector('meta[name="pms-guest-base"]');
+  const GUEST_BASE = ((guestMeta && guestMeta.content) || 'https://checkin.secondfloorstay.com').trim().replace(/\/+$/, '');
+  const DEFAULT_ORDER_LOOKUP_URL = `${GUEST_BASE}/order/lookup?lang=${isEn ? 'en' : 'zh'}`;
   const LINE_ID = '@tgg6256b';
   const LINE_URL = 'https://line.me/R/oaMessage/%40tgg6256b/';
   const STORAGE_DRAFT_KEY = 'tsf_booking_draft_v1';
@@ -901,8 +904,27 @@
     const reportSubmitBtn = document.getElementById('paymentReportSubmitBtn');
     const payLineBtn = document.getElementById('payLineBtn');
     const payLineHint = document.getElementById('payLineCopyHint');
+    const openOrderPortalBtn = document.getElementById('openOrderPortalBtn');
+    const copyOrderPortalBtn = document.getElementById('copyOrderPortalBtn');
+    const copyOrderPortalLabel = document.getElementById('copyOrderPortalLabel');
+    const orderPortalUrlPreview = document.getElementById('orderPortalUrlPreview');
 
     let bookingData = null;
+    let currentOrderPortalUrl = DEFAULT_ORDER_LOOKUP_URL;
+    let copyPortalResetTimer = null;
+
+    if (copyOrderPortalBtn) {
+      copyOrderPortalBtn.addEventListener('click', () => {
+        copyText(currentOrderPortalUrl, isEn ? 'Booking portal link copied' : '已複製專屬訂單頁連結');
+        if (copyOrderPortalLabel) {
+          copyOrderPortalLabel.textContent = isEn ? 'Copied ✓' : '已複製 ✓';
+          if (copyPortalResetTimer) clearTimeout(copyPortalResetTimer);
+          copyPortalResetTimer = setTimeout(() => {
+            copyOrderPortalLabel.textContent = isEn ? 'Copy Link' : '複製連結';
+          }, 2500);
+        }
+      });
+    }
 
     if (payLineBtn) {
       payLineBtn.addEventListener('click', (ev) => {
@@ -992,6 +1014,11 @@
       }
       if (totalEl) totalEl.textContent = formatTwd(data.total_amount_twd);
       startCountdown(data.hold_expires_at);
+
+      const portalUrl = (data.order_portal_url || data.order_lookup_url || DEFAULT_ORDER_LOOKUP_URL).trim();
+      currentOrderPortalUrl = portalUrl;
+      if (openOrderPortalBtn) openOrderPortalBtn.href = portalUrl;
+      if (orderPortalUrlPreview) orderPortalUrlPreview.textContent = portalUrl;
 
       copyAmountBtns.forEach((btn) => {
         btn.addEventListener('click', () => {

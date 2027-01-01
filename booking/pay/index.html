@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="pms-api-base" content="https://api.secondfloorstay.com" />
+  <meta name="pms-guest-base" content="https://checkin.secondfloorstay.com" />
   <title>付款引導與後碼回報｜貳樓居 The Second Floor</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -46,7 +47,10 @@
         <img src="/assets/img/logo-light.png" alt="貳樓居 THE SECOND FLOOR" class="h-7 sm:h-8 w-auto" />
         <span class="font-serifzh text-sm tracking-[0.22em] text-muted border-l border-concrete pl-3 hidden sm:inline">貳樓居</span>
       </a>
-      <a href="/" class="text-xs text-muted hover:text-charcoal underline underline-offset-4">返回官網首頁</a>
+      <div class="flex items-center gap-4">
+        <a href="https://checkin.secondfloorstay.com/order/lookup?lang=zh" target="_blank" rel="noopener noreferrer" class="text-xs text-muted hover:text-charcoal underline underline-offset-4">查詢訂單</a>
+        <a href="/" class="text-xs text-muted hover:text-charcoal underline underline-offset-4">返回官網首頁</a>
+      </div>
     </div>
   </header>
 
@@ -156,13 +160,38 @@
       </div>
     </section>
 
+    <!-- Dedicated Booking Portal Card (No LINE Required) -->
+    <section id="orderPortalCard" class="bg-cardbg rounded-2xl border border-concrete p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="font-serif text-[11px] uppercase tracking-[0.2em] text-oak font-medium mb-1">BOOKING PORTAL</p>
+          <h2 class="text-base font-semibold text-charcoal">專屬訂單頁（免加 LINE 備援入口）</h2>
+        </div>
+        <i data-lucide="bookmark" class="w-5 h-5 text-oak shrink-0 mt-0.5"></i>
+      </div>
+      <p class="text-xs sm:text-sm text-muted leading-relaxed">
+        不方便加 LINE？建議將專屬訂單頁<strong class="text-charcoal">加入書籤</strong>，之後可直接辦理線上 Check-in，並於入住當日 12:00 查看住房說明。
+      </p>
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <a id="openOrderPortalBtn" href="https://checkin.secondfloorstay.com/order/lookup?lang=zh" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-xl bg-charcoal hover:bg-oak text-warmwhite text-sm font-semibold transition-colors">
+          <span>前往專屬訂單頁</span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+        <button id="copyOrderPortalBtn" type="button" class="sm:w-auto inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl border border-concrete bg-warmwhite hover:bg-stonecard text-xs sm:text-sm font-medium text-charcoal transition-colors">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span id="copyOrderPortalLabel">複製連結</span>
+        </button>
+      </div>
+      <p id="orderPortalUrlPreview" class="text-[11px] font-mono text-muted break-all bg-stonecard/70 rounded-lg px-3 py-2 border border-concrete">https://checkin.secondfloorstay.com/order/lookup?lang=zh</p>
+    </section>
+
     <div class="p-4 rounded-xl bg-stonecard border border-concrete text-xs text-muted leading-relaxed">
       <strong class="text-charcoal">重要提醒：</strong>入住日前 3 天內（含入住當日）恕不接受取消或改期；入住前 3 天以上如需異動，請聯繫官方 LINE <span class="font-medium text-charcoal">@tgg6256b</span>。
     </div>
   </main>
 
   <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-charcoal text-warmwhite text-xs font-medium shadow-lg"></div>
-  <script src="/assets/js/site.js?v=20261216d"></script>
-  <script src="/assets/js/booking.js?v=20261216d"></script>
+  <script src="/assets/js/site.js?v=20270101a"></script>
+  <script src="/assets/js/booking.js?v=20270101a"></script>
 </body>
 </html>
