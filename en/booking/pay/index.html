@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="pms-api-base" content="https://api.secondfloorstay.com" />
+  <meta name="pms-guest-base" content="https://checkin.secondfloorstay.com" />
   <title>Payment Guidance | The Second Floor (貳樓居)</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,7 +48,10 @@
         <img src="/assets/img/logo-dark.png" alt="貳樓居 THE SECOND FLOOR" class="h-7 sm:h-8 w-auto" />
         <span class="font-serifzh text-xs sm:text-sm tracking-[0.22em] text-muted border-l border-subtle pl-3 hidden sm:inline">貳樓居</span>
       </a>
-      <a href="/en/" class="text-xs text-muted hover:text-primary underline underline-offset-4">Back to Home</a>
+      <div class="flex items-center gap-4">
+        <a href="https://checkin.secondfloorstay.com/order/lookup?lang=en" target="_blank" rel="noopener noreferrer" class="text-xs text-muted hover:text-primary underline underline-offset-4">Manage Booking</a>
+        <a href="/en/" class="text-xs text-muted hover:text-primary underline underline-offset-4">Back to Home</a>
+      </div>
     </div>
   </header>
 
@@ -157,13 +161,38 @@
       </div>
     </section>
 
+    <!-- Dedicated Booking Portal Card (No LINE Required) -->
+    <section id="orderPortalCard" class="bg-card rounded-2xl border border-subtle p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="font-serif text-[11px] uppercase tracking-[0.2em] text-accent font-medium mb-1">BOOKING PORTAL</p>
+          <h2 class="text-base font-semibold text-primary">Dedicated Booking Portal (No LINE Required)</h2>
+        </div>
+        <i data-lucide="bookmark" class="w-5 h-5 text-accent shrink-0 mt-0.5"></i>
+      </div>
+      <p class="text-xs sm:text-sm text-muted leading-relaxed">
+        Prefer not to use LINE? <strong class="text-primary">Bookmark your Booking Portal</strong> to complete online check-in and view your stay guide starting at 12:00 PM on your check-in date.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <a id="openOrderPortalBtn" href="https://checkin.secondfloorstay.com/order/lookup?lang=en" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-xl bg-primary hover:bg-accent text-bgbase text-sm font-semibold transition-colors">
+          <span>Open Booking Portal</span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+        <button id="copyOrderPortalBtn" type="button" class="sm:w-auto inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl border border-subtle bg-bgbase hover:bg-secondary text-xs sm:text-sm font-medium text-primary transition-colors">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span id="copyOrderPortalLabel">Copy Link</span>
+        </button>
+      </div>
+      <p id="orderPortalUrlPreview" class="text-[11px] font-mono text-muted break-all bg-secondary rounded-lg px-3 py-2 border border-subtle">https://checkin.secondfloorstay.com/order/lookup?lang=en</p>
+    </section>
+
     <div class="p-4 rounded-xl bg-secondary border border-subtle text-xs text-muted leading-relaxed">
       <strong class="text-primary">Important Policy:</strong> No cancellations or date changes are accepted within 3 days of check-in (including check-in day). For changes more than 3 days prior, please contact official LINE <span class="font-medium text-primary">@tgg6256b</span>.
     </div>
   </main>
 
   <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-primary text-bgbase text-xs font-medium shadow-lg"></div>
-  <script src="/assets/js/site.js?v=20261216d"></script>
-  <script src="/assets/js/booking.js?v=20261216d"></script>
+  <script src="/assets/js/site.js?v=20270101a"></script>
+  <script src="/assets/js/booking.js?v=20270101a"></script>
 </body>
 </html>
