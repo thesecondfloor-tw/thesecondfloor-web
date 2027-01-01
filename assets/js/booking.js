@@ -27,8 +27,24 @@
     copyText(message, isEn ? 'Message copied' : '已自動複製訊息');
   }
 
+  const FINALIZED_BOOKING_STATUSES = new Set([
+    'PAID',
+    'CONFIRMED',
+    'CHECKED_OUT',
+    'CANCELLED',
+    'CANCELED',
+    'EXPIRED',
+    'NO_SHOW',
+  ]);
+
   function isBookingFinalized(status) {
-    return status === 'paid' || status === 'confirmed' || status === 'cancelled';
+    return FINALIZED_BOOKING_STATUSES.has(String(status || '').trim().toUpperCase());
+  }
+
+  function isHoldExpired(isoStr) {
+    if (!isoStr) return false;
+    const expMs = Date.parse(isoStr);
+    return !Number.isNaN(expMs) && Date.now() > expMs;
   }
 
   function clearPendingBooking() {
@@ -48,12 +64,9 @@
         clearPendingBooking();
         return null;
       }
-      if (parsed.expires_at) {
-        const expMs = Date.parse(parsed.expires_at);
-        if (!Number.isNaN(expMs) && Date.now() > expMs) {
-          clearPendingBooking();
-          return null;
-        }
+      if (isHoldExpired(parsed.expires_at)) {
+        clearPendingBooking();
+        return null;
       }
       return parsed;
     } catch {
@@ -64,16 +77,9 @@
 
   function savePendingBooking(data) {
     if (!data || !data.booking_code) return;
-    if (isBookingFinalized(data.status)) {
+    if (isBookingFinalized(data.status) || isHoldExpired(data.hold_expires_at)) {
       clearPendingBooking();
       return;
-    }
-    if (data.hold_expires_at) {
-      const expMs = Date.parse(data.hold_expires_at);
-      if (!Number.isNaN(expMs) && Date.now() > expMs) {
-        clearPendingBooking();
-        return;
-      }
     }
     const record = {
       code: String(data.booking_code),
@@ -221,13 +227,13 @@
     banner.appendChild(inner);
     headerEl.insertAdjacentElement('afterend', banner);
 
-    // Background lightweight status verification so paid/cancelled orders auto-clear.
+    // Background lightweight status verification so finalized/expired/missing orders auto-clear.
     fetch(apiUrl(`/api/public/bookings/${encodeURIComponent(pending.code)}`), {
       method: 'GET',
       headers: { Accept: 'application/json' },
     })
       .then((resp) => {
-        if (resp.status === 404) {
+        if (resp.status === 404 || resp.status === 410) {
           clearPendingBooking();
           banner.remove();
           return null;
@@ -236,7 +242,7 @@
       })
       .then((live) => {
         if (!live) return;
-        if (isBookingFinalized(live.status)) {
+        if (isBookingFinalized(live.status) || isHoldExpired(live.hold_expires_at)) {
           clearPendingBooking();
           banner.remove();
         }
@@ -1087,11 +1093,22 @@
 
       try {
         const resp = await fetch(apiUrl(`/api/public/bookings/${encodeURIComponent(code)}`));
-        if (resp.ok) {
+        if (resp.status === 404 || resp.status === 410) {
+          clearPendingBooking();
+          try {
+            sessionStorage.removeItem(`${STORAGE_BOOKING_PREFIX}${code}`);
+          } catch {
+            // ignore storage errors
+          }
+          if (!cached && errorEl) {
+            errorEl.textContent = isEn ? 'Booking not found.' : '查無此訂單查詢碼，請確認或聯繫官方 LINE @tgg6256b。';
+            errorEl.classList.remove('hidden');
+          }
+        } else if (resp.ok) {
           const live = await resp.json();
           renderBooking(live);
         } else if (!cached && errorEl) {
-          errorEl.textContent = isEn ? 'Booking not found.' : '查無此訂單查詢碼，請確認或聯繫官方 LINE @tgg6256b。';
+          errorEl.textContent = isEn ? 'Unable to load booking details.' : '暫時無法讀取訂單資訊，請稍後重試。';
           errorEl.classList.remove('hidden');
         }
       } catch {
