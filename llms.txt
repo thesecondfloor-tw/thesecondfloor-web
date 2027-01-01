@@ -22,6 +22,7 @@
 - Check-in: After 15:00 (24/7 community security desk key-card self check-in; please notify via LINE if arriving after 21:00)
 - Check-out: Before 11:00 (Late check-out NT$100/hour, subject to prior LINE confirmation)
 - Direct Booking Hold: 24 hours pending payment verification
+- Self-Service Check-in (No LINE Required): Direct and OTA guests can use "查詢訂單" / "Manage Booking" in the header or footer with check-in date + booking reference number (or guest name) to access their booking portal and complete online check-in without LINE. The stay guide unlocks on the same page at 12:00 PM on check-in day; direct bookings without LINE also receive the stay guide link by email at 12:00 PM on check-in day.
 - Parking: Free roadside parking along the non-red-line area on the farmland side (do not park across from the kindergarten or on red lines)
 - Travel Times: Tainan Science Park 10–15 min drive; Shanhua town center dining ~5 min drive; Shanhua Train Station ~9 min drive (3.1 km) or ~12 min bicycle (3.3 km)
 - Policies: No whole-house bookings, no smoking indoors, no parties, no pets, quiet hours after 22:00, no breakfast, no disposable toothbrushes/toothpaste (eco-lodging policy).
